@@ -16,3 +16,13 @@
 - **Verification**:
   - Validated plugin imports and definitions via Bun test suite.
   - Verified mock execution of `setup(ctx)` across all 5 plugins registering 10 tools and all lifecycle hooks.
+
+## Iteration 2 - T3 MCP orchestration rules in global AGENTS.md
+- **Status**: Done
+- **Timestamp**: 2026-11-17
+- **Changes**:
+  - Rewrote the `No Blocking Polling Loops` guardrail to require T3 MCP wait services (`watch_pull_request`, `t3_background_wait`) and forbid RLS wait services (Anti-Gravity, Open Code), `sleep`, `gh --watch`, Monitor, and ScheduleWakeup.
+  - Added a mandatory `T3 MCP — Mandatory for Orchestration & Waiting` section covering `delegate_task`, `orchestrator_capabilities`, `t3_thread_launch`, PR waiting, background/tool-call waiting, `schedule_task`, no RLS fallback, and no mixed orchestration.
+  - Scoped OpenCode inbuilt `subagent` use to simple in-process helper work; T3 MCP is the only orchestration provider.
+  - Copied the updated file to `personal-skills/AGENTS.md` as a personal backup.
+- **Verification**: `git diff --check` clean; `cmp` confirmed the global file and personal-skills copy are byte-identical.
