@@ -24,6 +24,7 @@ For Python package management, always prefer **uv**.
 - **Gradle Daemons & Timeouts**: Always invoke Gradle with `--no-daemon` and bounded timeouts (`timeout: 900000`) to prevent lingering Gradle daemons that lock file handles or exhaust host memory.
 - **Targeted Code Searches**: Prefer `rg` or `explore` over recursive root searches. Always specify paths or file globs to avoid traversal of build artifacts and large caches.
 - **Background Dev Servers**: Whenever spinning up a dev server or long-running process, always run it as a background process (`background: true`) so execution does not get stuck in the thread.
+- **Android emulator routing**: The user's laptop `DESKTOP-IJO3ROS` (T3 environment `0f8b5665-9725-4688-948d-a35d93fddeb9`) is the only Android device host. Never run an emulator, ADB server, or install emulator tooling on a low-RAM Debian/worker box. When Android testing is needed there, ask the user to re-enable/re-link the laptop if its T3 link is `expired`/`unreachable`, then `delegate_task` with `target.environmentId` = the laptop id and drive the device there with `device_open` + the returned `agent-device` CLI. No local fallback.
 
 ## Verification
 
