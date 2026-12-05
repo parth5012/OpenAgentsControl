@@ -26,3 +26,9 @@
   - Scoped OpenCode inbuilt `subagent` use to simple in-process helper work; T3 MCP is the only orchestration provider.
   - Copied the updated file to `personal-skills/AGENTS.md` as a personal backup.
 - **Verification**: `git diff --check` clean; `cmp` confirmed the global file and personal-skills copy are byte-identical.
+
+## 2026-12-05 — Prompt Library T3/OpenCode bridge moved here
+- **Status**: Done
+- **Changes**: Added `.opencode/command/prompt.md`, `prompt-task.md`, `prompt-thread.md`, `scripts/prompt_library/client.py`, `references/prompt-library-t3.md`, and E2E/static checks under `docs/wayfinder/15/`. Original AI-OS PR #16 was closed unmerged.
+- **Verification**: `python3 docs/wayfinder/15/e2e/test_bridge.py` E2E 8/8; `python3 docs/wayfinder/15/e2e/check_static.py` 8/8 in this repo.
+- **Not committed**: existing `.opencode/AGENTS.md` and `.opencode/plugins/open-code-review.ts` changes were left untouched.
