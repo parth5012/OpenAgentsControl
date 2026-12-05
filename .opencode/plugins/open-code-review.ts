@@ -424,7 +424,7 @@ async function setupV2(ctx: PluginV2.Context): Promise<void> {
         const cwd = await resolveSessionCwd(ctx, toolCtx.sessionID)
         const [version, llm] = await Promise.allSettled([
           runOcr(["version"], { cwd, timeoutMs: 30_000 }),
-          runOcr(["llm", "test"], { cwd, timeoutMs: 60_000 }),
+          runOcr(["llm", "test"], { cwd, timeoutMs: 120_000 }),
         ])
         const parts: string[] = []
         if (version.status === "fulfilled") {
