@@ -30,11 +30,16 @@ For Python package management, always prefer **uv**.
 
 Test all changes before declaring a task complete. Ensure linting, compilation, and any existing test suites pass successfully.
 
+## Testing — E2E First
+
+- Never write unit tests after you write code.
+- Highly prefer E2E tests as the sole testing mechanism. Use them to verify complex features work. At the end of E2E tests, produce a verifiable and repeatable artifact.
+
 ## Definition of Done
 
 A task is **DONE** only when all of the following are true:
 
-1. Relevant tests are green (unit + integration)
+1. Relevant E2E tests are green, with a verifiable artifact
 2. Typecheck passes cleanly
 3. User-facing flows have been exercised end-to-end (e.g. Playwright for web)
 4. Changes are committed with a detailed commit message
@@ -42,16 +47,6 @@ A task is **DONE** only when all of the following are true:
 6. Status and iteration notes are logged in `LOG.md`
 
 **Never report "done" without running verification. If verification was skipped, say so plainly.**
-
-## TDD — Mandatory
-
-Every change follows the **red → green → refactor** cycle:
-
-1. Write test(s) that capture the desired behavior and watch them **fail** (red).
-2. Implement the minimum code required to make them pass.
-3. Run the full suite and typecheck to confirm green.
-
-Do not write implementation before a failing test exists. When fixing a bug, reproduce it with a failing test first. refer to `tdd` skill for more guidelines regarding this.
 
 ## Context Re-entry (Multi-project Juggling)
 
@@ -98,7 +93,7 @@ OpenCode provides specialized, in-process subagents. Spawn them to keep the main
 - **Codebase Exploration (`explore`)**: Use before touching unfamiliar files. Finds files by pattern, searches keywords, maps structures. Do not spam raw `grep` or large file reads in the main thread.
 - **Deep Technical Research (`researcher` / `Researcher`)**: Offload reading documentation, graphify queries, API analysis, and architecture exploration. Runs in read-only mode and returns crisp synthesized findings.
 - **Code Implementation (`coder-agent` / `ship-coder`)**: Hand off atomic, well-specified coding tasks. The subagent writes the code, iterates on syntax, and reports completion without polluting the main turn history.
-- **TDD & Test Engineering (`test-engineer` / `ship-tester`)**: Delegate writing failing tests (red), verifying fixes (green), and regression test generation.
+- **E2E Test Engineering (`test-engineer` / `ship-tester`)**: Delegate E2E verification of complex features and the repeatable artifact that proves them; no unit-test-first step.
 - **Independent Code Review (`reviewer` / `CodeReviewer` / `ship-reviewer`)**: Spin up dedicated reviewer agents to audit diffs, check security, verify conventions, and catch logic flaws before finalizing work.
 - **Typecheck & Build Validation (`build-agent`)**: Delegate compilation, linting, or type verification.
 - **Documentation (`doc-writer` / `documentation`)**: Authoring docs, ADRs, READMEs, or practical manuals.
@@ -126,7 +121,7 @@ Leverage T3 Code orchestration when tasks require app-owned lifecycle, cross-pro
 | Exploring unfamiliar codebase / symbols | OpenCode Subagent | `explore` (`subagent`) | Avoids dumping large file searches into main context |
 | Researching docs, libraries, APIs | OpenCode Subagent | `researcher` / `general` | Read-only, focused research without context bloat |
 | Implementing discrete feature/ticket | OpenCode Subagent or T3 | `coder-agent` / `delegate_task` | Keeps coding iterations isolated; reports clean intent |
-| Writing tests (TDD) & verification | OpenCode Subagent | `test-engineer` / `ship-tester` | Enforces red-green-refactor without thread noise |
+| E2E verification & artifacts | OpenCode Subagent | `test-engineer` / `ship-tester` | Verifies complex features end-to-end and produces a repeatable artifact |
 | Code review & quality gate | OpenCode Subagent | `reviewer` / `CodeReviewer` | Independent, unbiased review against standards |
 | Multi-model task delegation | T3 Orchestration | `delegate_task` | Optimal model selection per problem difficulty |
 | Independent PR branch / stack | T3 Orchestration | `t3_thread_launch` | Dedicated git worktree, isolated lifecycle |
