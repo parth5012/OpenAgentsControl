@@ -270,12 +270,12 @@ agent:openagent - General purpose agent
 agent:opencoder - Coding agent
 agent:frontend-specialist - Frontend development
 agent:devops-specialist - DevOps automation
-agent:copywriter - Persuasive writing
+agent:general - Persuasive writing
 ```
 
 **Marcus's Thoughts**:
 - 😰 "What's the difference between these?"
-- 😰 "Do I need 'openagent' AND 'copywriter'?"
+- 😰 "Do I need 'openagent' AND 'general'?"
 - 😰 "What's a 'specialist'?"
 - 😰 "Will this work for landing pages?"
 - 😰 "Can I try before installing?"
@@ -296,7 +296,7 @@ What kind of content do you want to create?
    Good for: blogs, Medium posts, newsletters
 
 2. 📢 Marketing Copy
-   → Copywriter agent
+   → general agent
    Good for: landing pages, ads, email campaigns, product descriptions
 
 3. 📚 Documentation
@@ -309,7 +309,7 @@ What kind of content do you want to create?
 
 ? Choose: 2
 
-Perfect! The Copywriter agent can help with:
+Perfect! The general agent can help with:
 - Landing page copy
 - Email campaigns
 - Ad copy (Google, Facebook, LinkedIn)
@@ -317,7 +317,7 @@ Perfect! The Copywriter agent can help with:
 - Sales pages
 
 Would you like to:
-  > Install Copywriter agent
+  > Install general agent
     See example outputs first
     Try it without installing
 ```
@@ -337,7 +337,7 @@ Would you like to:
 
 **Current Experience**:
 ```bash
-$ oac customize agent:copywriter
+$ oac customize agent:general
 
 ? What would you like to customize?
   > Create personal preset (recommended)
@@ -619,7 +619,7 @@ Alex updates brand voice:
 
 #### Solution 2: Natural Language Interface
 ```
-Instead of: oac add agent:copywriter --local
+Instead of: oac add agent:general --local
 
 User types: "I need help writing marketing copy"
 
@@ -697,7 +697,7 @@ Use arrow keys to navigate, Enter to select
 
 **Before**:
 ```bash
-oac add agent:copywriter --local
+oac add agent:general --local
 ```
 
 **After**:
@@ -901,16 +901,16 @@ Previous version:
 **Scenario 2**: Accidentally deleted agent
 ```
 Current (scary):
-$ oac add agent:copywriter --restore
+$ oac add agent:general --restore
 
 Better:
-⚠️  You deleted the copywriter agent.
+⚠️  You deleted the general agent.
 
 [Undo Delete] [Keep Deleted]
 
 (Click Undo Delete)
 
-✓ Copywriter agent restored
+✓ general agent restored
 ```
 
 **Solutions**:
@@ -1238,7 +1238,7 @@ One click: Create blog post for Client A
 
 | ❌ Technical | ✅ Plain Language |
 |-------------|-------------------|
-| "Install agent:copywriter --local" | "Add writing assistant to this project" |
+| "Install agent:general --local" | "Add writing assistant to this project" |
 | "Context resolution failed" | "Can't find your brand guidelines" |
 | "Fork preset to new agent" | "Make a copy you can customize" |
 | "Global vs local install" | "Use everywhere vs just this project" |
@@ -1267,7 +1267,7 @@ One click: Create blog post for Client A
    ✅ Content calendar
 
 📧 Email Marketer  
-   ✅ Email copywriter
+   ✅ Email general
    ✅ Subject line tester
    ✅ Campaign templates
    ✅ A/B test variations
@@ -1284,8 +1284,8 @@ One click: Create blog post for Client A
    ✅ Hashtag suggestions
    ✅ Content calendar
 
-📢 Marketing Copywriter
-   ✅ Copywriter agent
+📢 Marketing general
+   ✅ general agent
    ✅ Landing page creator
    ✅ Ad copy generator
    ✅ Conversion optimizer
@@ -1757,7 +1757,7 @@ Result: ✅ Sarah has working setup and first blog post
 1. Has OAC set up for blog writing
 2. Needs landing page copy
 3. Searches docs: "how to change tone"
-4. Finds: "oac customize agent:copywriter"
+4. Finds: "oac customize agent:general"
 5. Runs command
 6. Confusing prompts about "presets"
 7. Tries to edit .md file
@@ -1865,7 +1865,7 @@ Result: ✅ Marcus can easily switch between content types
 **Current Experience**:
 ```
 1. Reads docs about "presets"
-2. Runs: oac customize agent:copywriter
+2. Runs: oac customize agent:general
 3. Gets file path: ~/.config/oac/presets/client-a.md
 4. Tries to find file in Finder
 5. Can't find .config folder (it's hidden)
@@ -1885,7 +1885,7 @@ Result: ✅ Marcus can easily switch between content types
 ```
 1. Opens OpenAgents
 
-   Currently: Copywriter mode
+   Currently: general mode
    
    [Create copy]
    [Customize voice] ← clicks here
@@ -2320,7 +2320,7 @@ Based on all scenarios and pain points, here's the complete feature set needed f
 
 ✅ Use Case Selection
    • Blog writer
-   • Marketing copywriter
+   • Marketing general
    • Technical writer
    • Social media manager
    • Content creator (all types)

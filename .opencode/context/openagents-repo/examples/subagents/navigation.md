@@ -11,8 +11,8 @@
 ```
 subagents/
 ├── navigation.md (this file)
-├── code-reviewer.md
-├── db-validator.md
+├── general.md
+├── db-general.md
 └── debugger.md
 ```
 
@@ -22,8 +22,8 @@ subagents/
 
 | Task | Path |
 |------|------|
-| **Code reviewer** | `code-reviewer.md` |
-| **DB validator** | `db-validator.md` |
+| **Code reviewer** | `general.md` |
+| **DB validator** | `db-general.md` |
 | **Debugger** | `debugger.md` |
 | **Subagent concepts** | `../../concepts/subagents.md` |
 

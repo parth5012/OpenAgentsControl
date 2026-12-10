@@ -51,7 +51,7 @@
 
 **Context loading matters**
 - Reading standards BEFORE coding prevents rework
-- ContextScout saves discovery time
+- explore saves discovery time
 - Persistent session context enables handoffs
 
 **Approval gates prevent mistakes**

@@ -166,12 +166,12 @@ ERROR: Missing dependency: subagent:nonexistent
 - frontend-specialist: React, Vue, CSS architecture
 - devops-specialist: CI/CD, infrastructure, deployment
 
-- task-manager: Feature breakdown and planning
+- general: Feature breakdown and planning
 - documentation: Create and update docs
-- coder-agent: Execute coding subtasks
+- general: Execute coding subtasks
 - reviewer: Code review and security
 - tester: Write unit and integration tests
-- build-agent: Type checking and validation
+- general: Type checking and validation
 - image-specialist: Generate and edit images
 
 **Commands** (7 in Developer profile):
@@ -247,8 +247,8 @@ Profiles are pre-configured component bundles for quick installation.
   "description": "Content and product focus",
   "components": [
     "agent:openagent",
-    "agent:copywriter",
-    "agent:technical-writer",
+    "agent:general",
+    "agent:general",
     "context:core/*",
     "context:content/*"
   ]

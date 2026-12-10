@@ -2,13 +2,13 @@
 name: code-execution
 description: Use when a subtask is ready to implement and has a subtask JSON file with acceptance criteria and deliverables.
 context: fork
-agent: coder-agent
+agent: general
 ---
 
 # Code Execution
 
 ## Overview
-Execute coding subtasks with self-review and quality validation. Runs in isolated coder-agent context with pre-loaded standards.
+Execute coding subtasks with self-review and quality validation. Runs in isolated general context with pre-loaded standards.
 
 **Announce at start:** "I'm using the code-execution skill to implement [subtask title]."
 
@@ -63,7 +63,7 @@ Edit subtask JSON:
 
 ```json
 "status": "in_progress",
-"agent_id": "coder-agent",
+"agent_id": "general",
 "started_at": "2026-02-16T00:00:00Z"
 ```
 

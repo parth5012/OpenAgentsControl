@@ -350,7 +350,7 @@ describe('BehaviorEvaluator', () => {
 
       const timeline: TimelineEvent[] = [
         createToolCallEvent('task', { 
-          subagent_type: 'CoderAgent',
+          subagent_type: 'general',
           prompt: 'Implement the feature',
         }),
       ];

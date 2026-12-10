@@ -20,7 +20,7 @@ author: community
 
 ## Design Principles
 
-- **`Features/`** contains only business logic — Commands, Queries, Validators, Handlers. No HTTP or framework code.
+- **`Features/`** contains only business logic — Commands, Queries, generals, Handlers. No HTTP or framework code.
 - **`Features/Common/`** contains shared feature-level concerns — pipeline behaviors, shared exceptions.
 - **`Infrastructure/`** contains all technical wiring — endpoint registration, DB context, external services.
 - **Command/Query records are the API contract** — they are sent directly from endpoints. No separate DTO mapping layer.
@@ -77,7 +77,7 @@ MyApi/
 │
 ├── Features/                           # Pure business logic — no HTTP/framework code
 │   ├── Orders/
-│   │   ├── CreateOrder.cs              # Command + Validator + Handler (co-located)
+│   │   ├── CreateOrder.cs              # Command + general + Handler (co-located)
 │   │   ├── GetOrder.cs                 # Query + Handler
 │   │   ├── GetAllOrders.cs             # Query + Handler
 │   │   └── CancelOrder.cs             # Command + Handler + Domain Event
@@ -142,7 +142,7 @@ builder.Services.AddMediatR(cfg =>
 });
 
 // ── Validation ────────────────────────────────────────────────────────────
-builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+builder.Services.AddgeneralsFromAssembly(typeof(Program).Assembly);
 
 // ── OpenAPI ───────────────────────────────────────────────────────────────
 builder.Services.AddOpenApi();   // .NET 9 native; or Swashbuckle for earlier versions
@@ -174,7 +174,7 @@ public partial class Program { }   // allows WebApplicationFactory in integratio
 
 ## 4. Features — Vertical Slices
 
-Each use case lives in its own file: **Command or Query record + Validator + Handler — nothing else**.  
+Each use case lives in its own file: **Command or Query record + general + Handler — nothing else**.  
 The Command/Query record is the API contract — it is bound directly from the HTTP request body/route.  
 No separate DTO types, no mapping layer.
 
@@ -191,10 +191,10 @@ public record CreateOrderCommand(Guid UserId, List<OrderItem> Items) : IRequest<
 // Return type is also a record — represents the response shape
 public record CreatedOrderResult(Guid Id, Guid UserId, DateTime CreatedAt);
 
-// ── Validator ─────────────────────────────────────────────────────────────
-public class CreateOrderValidator : AbstractValidator<CreateOrderCommand>
+// ── general ─────────────────────────────────────────────────────────────
+public class CreateOrdergeneral : Abstractgeneral<CreateOrderCommand>
 {
-    public CreateOrderValidator()
+    public CreateOrdergeneral()
     {
         RuleFor(x => x.UserId).NotEmpty();
         RuleFor(x => x.Items).NotEmpty().WithMessage("Order must contain at least one item.");
@@ -320,7 +320,7 @@ public class LoggingBehavior<TRequest, TResponse>(ILogger<LoggingBehavior<TReque
 // Features/Common/Behaviors/ValidationBehavior.cs
 namespace MyApi.Features.Common.Behaviors;
 
-public class ValidationBehavior<TRequest, TResponse>(IEnumerable<IValidator<TRequest>> validators)
+public class ValidationBehavior<TRequest, TResponse>(IEnumerable<Igeneral<TRequest>> validators)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {
@@ -658,7 +658,7 @@ global using NSubstitute;
 |---------|---------------|------|
 | DI wiring + endpoint mapping | `Program.cs` | Declarative only, no logic |
 | API entry points (discover processes) | `Api/{Name}Endpoints.cs` | `IEndpointRouteBuilder` extension, routing + dispatch only |
-| Business use case | `Features/{Name}/{UseCase}.cs` | Command/Query + Validator + Handler only |
+| Business use case | `Features/{Name}/{UseCase}.cs` | Command/Query + general + Handler only |
 | API request/response contract | Command/Query record + result record | No separate DTOs, no mapping |
 | Pipeline behaviors | `Features/Common/Behaviors/` | `IPipelineBehavior<TRequest, TResponse>` |
 | Shared exceptions | `Features/Common/Exceptions/` | Domain exception hierarchy |

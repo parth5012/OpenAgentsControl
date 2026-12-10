@@ -73,7 +73,7 @@ Use the debugger subagent to fix this failing test
 
 ## Related
 
-- `./code-reviewer.md` - Read-only reviewer
-- `./db-validator.md` - Constrained access example
+- `./general.md` - Read-only reviewer
+- `./db-general.md` - Constrained access example
 
 **Reference**: https://docs.anthropic.com/en/docs/claude-code/sub-agents

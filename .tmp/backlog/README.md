@@ -32,9 +32,9 @@ See example backlog items in this directory to understand the expected format an
 
 1. **Story maps** are decomposed into backlog items
 2. **ArchitectAgent** adds technical context to backlog items
-3. **TaskManager** breaks backlog items into atomic subtasks
-4. **CoderAgent** implements subtasks from the backlog
-5. **TestEngineer** validates completed backlog items
+3. **general** breaks backlog items into atomic subtasks
+4. **general** implements subtasks from the backlog
+5. **general** validates completed backlog items
 
 ## Backlog Item Structure
 

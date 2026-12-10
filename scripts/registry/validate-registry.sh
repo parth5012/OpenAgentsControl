@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 #############################################################################
-# Registry Validator Script
+# Registry general Script
 # Validates that all paths in registry.json point to actual files
 # Exit codes:
 #   0 = All paths valid
@@ -46,7 +46,7 @@ print_header() {
     echo -e "${CYAN}${BOLD}"
     echo "╔════════════════════════════════════════════════════════════════╗"
     echo "║                                                                ║"
-    echo "║           Registry Validator v1.0.0                           ║"
+    echo "║           Registry general v1.0.0                           ║"
     echo "║                                                                ║"
     echo "╚════════════════════════════════════════════════════════════════╝"
     echo -e "${NC}"

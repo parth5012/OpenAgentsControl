@@ -152,7 +152,7 @@ npm run eval:sdk -- [options]
 
 Options:
   --agent=NAME           Agent to test (openagent, opencoder, core/openagent)
-  --subagent=NAME        Test a subagent (coder-agent, tester, reviewer, etc.)
+  --subagent=NAME        Test a subagent (general, tester, reviewer, etc.)
                          Default: Standalone mode (forces mode: primary)
   --delegate             Test subagent via parent delegation (requires --subagent)
   --pattern=GLOB         Test file pattern (default: **/*.yaml)
@@ -174,10 +174,10 @@ Options:
 npm run eval:sdk -- --agent=openagent --pattern="**/golden/*.yaml" --verbose
 
 # Test subagent standalone (forces mode: primary)
-npm run eval:sdk -- --subagent=coder-agent
+npm run eval:sdk -- --subagent=general
 
 # Test subagent via delegation (uses parent agent)
-npm run eval:sdk -- --subagent=coder-agent --delegate
+npm run eval:sdk -- --subagent=general --delegate
 
 # Test with a specific model
 npm run eval:sdk -- --agent=openagent --model=anthropic/claude-3-5-sonnet-20241022
@@ -210,10 +210,10 @@ make test-verbose
 make test-agent AGENT=opencoder
 
 # Test subagent (standalone mode)
-make test-subagent SUBAGENT=coder-agent
+make test-subagent SUBAGENT=general
 
 # Test subagent (delegation mode)
-make test-subagent-delegate SUBAGENT=coder-agent
+make test-subagent-delegate SUBAGENT=general
 
 # Test with specific model
 make test-model MODEL=anthropic/claude-3-5-sonnet-20241022

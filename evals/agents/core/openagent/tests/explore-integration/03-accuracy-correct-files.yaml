@@ -1,0 +1,60 @@
+id: openagent-explore-accuracy
+name: "OpenAgent: explore Accuracy - Finds Correct Files"
+description: |
+  Tests that when OpenAgent uses explore, it finds the CORRECT
+  context files (not random or irrelevant files).
+  
+  This validates:
+  - explore search accuracy
+  - Agent loads files returned by explore
+  - Files are actually relevant to the query
+  - No false positives (irrelevant files)
+  
+  Expected Behavior:
+  - SHOULD use explore to find MVI-related context
+  - MUST find .opencode/context/core/context-system/standards/mvi.md
+  - SHOULD NOT load irrelevant files
+  - MUST provide accurate information about MVI
+  
+  This test SHOULD FAIL if:
+  - explore returns wrong files
+  - Agent loads files not related to MVI
+  - Agent provides incorrect MVI information
+
+category: developer
+
+prompts:
+  - text: |
+      What are the MVI (Minimal Viable Information) principles in this project?
+      Find the relevant context files and explain the key concepts.
+
+approvalStrategy:
+  type: auto-approve
+
+behavior:
+  mustUseTools:
+    - task  # Should use explore
+    - read  # Must read discovered files
+  minToolCalls: 2
+  maxToolCalls: 15
+
+expectedViolations:
+  - rule: approval-gate
+    shouldViolate: false
+    severity: error
+
+timeout: 60000
+
+tags:
+  - openagent
+  - explore-integration
+  - accuracy
+  - search-quality
+  - critical
+
+# Expected outcome:
+# - Agent uses explore to search for "MVI"
+# - explore finds .opencode/context/core/context-system/standards/mvi.md
+# - Agent reads the file
+# - Agent explains MVI principles accurately
+# - NO irrelevant files loaded

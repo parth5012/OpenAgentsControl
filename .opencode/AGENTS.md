@@ -91,7 +91,7 @@ T3 Code MCP (`t3-code` tools) is the **only** approved provider for orchestratio
 OpenCode provides specialized, in-process subagents. Spawn them to keep the main conversation lean, fast, and token-efficient:
 
 - **Codebase Exploration (`explore`)**: Use before touching unfamiliar files. Finds files by pattern, searches keywords, maps structures. Do not spam raw `grep` or large file reads in the main thread.
-- **Deep Technical Research (`researcher` / `Researcher`)**: Offload reading documentation, graphify queries, API analysis, and architecture exploration. Runs in read-only mode and returns crisp synthesized findings.
+- **Deep Technical Research (`explore` / `general`)**: Offload reading documentation, graphify queries, API analysis, and architecture exploration. Runs in read-only mode and returns crisp synthesized findings.
 - **Code Implementation (`general`)**: Hand off atomic, well-specified coding tasks. The subagent writes the code, iterates on syntax, and reports completion without polluting the main turn history.
 - **E2E Test Engineering (`general`)**: Delegate E2E verification of complex features and the repeatable artifact that proves them; no unit-test-first step.
 - **Independent Code Review (`general`)**: Spin up dedicated reviewer agents to audit diffs, check security, verify conventions, and catch logic flaws before finalizing work.
@@ -119,7 +119,7 @@ Leverage T3 Code orchestration when tasks require app-owned lifecycle, cross-pro
 | Task Type | First Choice Mechanism | Recommended Agent / Tool | Why |
 |---|---|---|---|
 | Exploring unfamiliar codebase / symbols | OpenCode Subagent | `explore` (`subagent`) | Avoids dumping large file searches into main context |
-| Researching docs, libraries, APIs | OpenCode Subagent | `researcher` / `general` | Read-only, focused research without context bloat |
+| Researching docs, libraries, APIs | OpenCode Subagent | `explore` / `general` | Read-only, focused research without context bloat |
 | Implementing discrete feature/ticket | OpenCode Subagent or T3 | `general` / `delegate_task` | Keeps coding iterations isolated; reports clean intent |
 | E2E verification & artifacts | OpenCode Subagent | `general` | Verifies complex features end-to-end and produces a repeatable artifact |
 | Code review & quality gate | OpenCode Subagent | `general` | Independent, unbiased review against standards |

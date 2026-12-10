@@ -13,17 +13,17 @@
 ### Run All Standalone Tests
 ```bash
 cd evals/framework
-npm run eval:sdk -- --subagent=ContextScout --pattern="standalone/*.yaml"
+npm run eval:sdk -- --subagent=explore --pattern="standalone/*.yaml"
 ```
 
 ### Run Single Test
 ```bash
-npm run eval:sdk -- --subagent=ContextScout --pattern="standalone/01-simple-discovery.yaml"
+npm run eval:sdk -- --subagent=explore --pattern="standalone/01-simple-discovery.yaml"
 ```
 
 ### Debug Mode
 ```bash
-npm run eval:sdk -- --subagent=ContextScout --pattern="standalone/*.yaml" --debug
+npm run eval:sdk -- --subagent=explore --pattern="standalone/*.yaml" --debug
 ```
 
 ---
@@ -37,7 +37,7 @@ npm run eval:sdk -- --agent=core/openagent --pattern="delegation/*.yaml"
 
 ### Test Specific Delegation
 ```bash
-npm run eval:sdk -- --agent=core/openagent --pattern="delegation/01-contextscout-delegation.yaml"
+npm run eval:sdk -- --agent=core/openagent --pattern="delegation/01-explore-delegation.yaml"
 ```
 
 ---
@@ -47,15 +47,15 @@ npm run eval:sdk -- --agent=core/openagent --pattern="delegation/01-contextscout
 ### Check Agent File
 ```bash
 # View agent frontmatter
-head -30 .opencode/agent/subagents/core/contextscout.md
+head -30 .opencode/agent/subagents/core/explore.md
 
 # Check tool permissions
-grep -A 10 "^tools:" .opencode/agent/subagents/core/contextscout.md
+grep -A 10 "^tools:" .opencode/agent/subagents/core/explore.md
 ```
 
 ### Check Test Config
 ```bash
-cat evals/agents/ContextScout/config/config.yaml
+cat evals/agents/explore/config/config.yaml
 ```
 
 ### View Latest Results
@@ -79,17 +79,17 @@ cat evals/results/latest.json | jq '.tests[0].violations'
 
 ### Smoke Test
 ```bash
-npm run eval:sdk -- --subagent=ContextScout --pattern="smoke-test.yaml"
+npm run eval:sdk -- --subagent=explore --pattern="smoke-test.yaml"
 ```
 
 ### Specific Test Suite
 ```bash
-npm run eval:sdk -- --subagent=ContextScout --pattern="discovery/*.yaml"
+npm run eval:sdk -- --subagent=explore --pattern="discovery/*.yaml"
 ```
 
 ### All Tests for Subagent
 ```bash
-npm run eval:sdk -- --subagent=ContextScout
+npm run eval:sdk -- --subagent=explore
 ```
 
 ---
@@ -98,7 +98,7 @@ npm run eval:sdk -- --subagent=ContextScout
 
 | Flag | Purpose | Example |
 |------|---------|---------|
-| `--subagent` | Test subagent in standalone mode | `--subagent=ContextScout` |
+| `--subagent` | Test subagent in standalone mode | `--subagent=explore` |
 | `--agent` | Test primary agent (or delegation) | `--agent=core/openagent` |
 | `--pattern` | Filter test files | `--pattern="standalone/*.yaml"` |
 | `--debug` | Show detailed output | `--debug` |
@@ -167,7 +167,7 @@ evals/results/
 
 ### Is Agent Loaded Correctly?
 ```bash
-# Should show: "agent": "ContextScout"
+# Should show: "agent": "explore"
 cat evals/results/latest.json | jq '.meta.agent'
 ```
 

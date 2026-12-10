@@ -14,7 +14,7 @@ Profiles are pre-configured component bundles in `registry.json` that users inst
 - **developer** - Full dev environment (all dev agents + tools)
 - **business** - Content/product focus (content agents + tools)
 - **full** - Everything (all agents, subagents, tools)
-- **advanced** - Full + meta-level (system-builder, repo-manager)
+- **advanced** - Full + meta-level (system-builder, general)
 
 ---
 
@@ -99,21 +99,21 @@ cat registry.json | jq '.profiles.full.components[] | select(. == "agent:your-ag
 **Include**:
 - Core agents (openagent, opencoder)
 - Development specialist subagents (frontend, devops)
-- All code subagents (tester, reviewer, coder-agent, build-agent)
+- All code subagents (tester, reviewer, general, general)
 - Dev commands (commit, test, validate-repo, analyze-patterns)
 - Dev context (standards/code, standards/tests, workflows/*)
 - Utility subagents (image-specialist for website images)
 - Tools (env, gemini for image generation)
 
 **Exclude**:
-- Content agents (copywriter, technical-writer)
+- Content agents (general, general)
 - Data agents (data-analyst)
-- Meta agents (system-builder, repo-manager)
+- Meta agents (system-builder, general)
 
 ### Business Profile
 **Include**:
 - Core agent (openagent)
-- Content specialists (copywriter, technical-writer)
+- Content specialists (general, general)
 - Data specialists (data-analyst)
 - Image tools (gemini, image-specialist)
 - Notification tools (notify)
@@ -130,12 +130,12 @@ cat registry.json | jq '.profiles.full.components[] | select(. == "agent:your-ag
 - All agents except meta agents
 
 **Exclude**:
-- Meta agents (system-builder, repo-manager)
+- Meta agents (system-builder, general)
 
 ### Advanced Profile
 **Include**:
 - Everything from full profile
-- Meta agents (system-builder, repo-manager)
+- Meta agents (system-builder, general)
 - Meta subagents (domain-analyzer, agent-generator, etc.)
 - Meta commands (build-context-system)
 

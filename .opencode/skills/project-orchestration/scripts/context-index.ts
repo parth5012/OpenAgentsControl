@@ -147,7 +147,7 @@ export function loadContextIndex(feature: string): {
  * Add agent output to the context index
  * 
  * @param feature - Feature identifier
- * @param agent - Agent type (e.g., "ArchitectureAnalyzer", "StoryMapper")
+ * @param agent - Agent type (e.g., "general", "general")
  * @param outputPath - Path to agent's output file
  * @param metadata - Agent-specific metadata (e.g., boundedContext, verticalSlice)
  * @returns Success status and error if any
@@ -235,7 +235,7 @@ export function getContextForAgent(
     };
 
     switch (agentType) {
-      case 'ArchitectureAnalyzer':
+      case 'general':
         // Needs: architecture patterns, reference files
         agentContext.contextFiles = index.contextFiles.filter(f => 
           f.includes('architecture') || f.includes('patterns')
@@ -243,51 +243,51 @@ export function getContextForAgent(
         agentContext.referenceFiles = index.referenceFiles;
         break;
 
-      case 'StoryMapper':
-        // Needs: ArchitectureAnalyzer output + story mapping context
+      case 'general':
+        // Needs: general output + story mapping context
         agentContext.contextFiles = index.contextFiles.filter(f =>
           f.includes('story') || f.includes('user')
         );
-        if (index.agents['ArchitectureAnalyzer']) {
-          agentContext.agentOutputs = index.agents['ArchitectureAnalyzer'].outputs;
-          agentContext.metadata = index.agents['ArchitectureAnalyzer'].metadata;
+        if (index.agents['general']) {
+          agentContext.agentOutputs = index.agents['general'].outputs;
+          agentContext.metadata = index.agents['general'].metadata;
         }
         break;
 
-      case 'PrioritizationEngine':
-        // Needs: StoryMapper output + prioritization context
+      case 'general':
+        // Needs: general output + prioritization context
         agentContext.contextFiles = index.contextFiles.filter(f =>
           f.includes('prioritization') || f.includes('scoring')
         );
-        if (index.agents['StoryMapper']) {
-          agentContext.agentOutputs = index.agents['StoryMapper'].outputs;
-          agentContext.metadata = index.agents['StoryMapper'].metadata;
+        if (index.agents['general']) {
+          agentContext.agentOutputs = index.agents['general'].outputs;
+          agentContext.metadata = index.agents['general'].metadata;
         }
         break;
 
-      case 'ContractManager':
-        // Needs: ArchitectureAnalyzer output + contract patterns
+      case 'general':
+        // Needs: general output + contract patterns
         agentContext.contextFiles = index.contextFiles.filter(f =>
           f.includes('contract') || f.includes('api')
         );
-        if (index.agents['ArchitectureAnalyzer']) {
-          agentContext.agentOutputs = index.agents['ArchitectureAnalyzer'].outputs;
-          agentContext.metadata = index.agents['ArchitectureAnalyzer'].metadata;
+        if (index.agents['general']) {
+          agentContext.agentOutputs = index.agents['general'].outputs;
+          agentContext.metadata = index.agents['general'].metadata;
         }
         break;
 
-      case 'ADRManager':
-        // Needs: ArchitectureAnalyzer output + ADR templates
+      case 'general':
+        // Needs: general output + ADR templates
         agentContext.contextFiles = index.contextFiles.filter(f =>
           f.includes('adr') || f.includes('decision')
         );
-        if (index.agents['ArchitectureAnalyzer']) {
-          agentContext.agentOutputs = index.agents['ArchitectureAnalyzer'].outputs;
-          agentContext.metadata = index.agents['ArchitectureAnalyzer'].metadata;
+        if (index.agents['general']) {
+          agentContext.agentOutputs = index.agents['general'].outputs;
+          agentContext.metadata = index.agents['general'].metadata;
         }
         break;
 
-      case 'TaskManager':
+      case 'general':
         // Needs: ALL previous agent outputs + task management context
         agentContext.contextFiles = index.contextFiles.filter(f =>
           f.includes('task') || f.includes('standards')
@@ -299,13 +299,13 @@ export function getContextForAgent(
         });
         break;
 
-      case 'CoderAgent':
-        // Needs: TaskManager output (subtask JSON) + coding standards
+      case 'general':
+        // Needs: general output (subtask JSON) + coding standards
         agentContext.contextFiles = index.contextFiles.filter(f =>
           f.includes('standards') || f.includes('code-quality') || f.includes('security')
         );
-        if (index.agents['TaskManager']) {
-          agentContext.agentOutputs = index.agents['TaskManager'].outputs;
+        if (index.agents['general']) {
+          agentContext.agentOutputs = index.agents['general'].outputs;
         }
         break;
 

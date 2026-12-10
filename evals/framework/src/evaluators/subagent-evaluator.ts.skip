@@ -8,7 +8,7 @@
  * 4. Validates subagent completed successfully
  * 
  * Uses the new delegationExpectations from test schema:
- * - subagentType: Expected subagent (e.g., 'subagents/code/coder-agent')
+ * - subagentType: Expected subagent (e.g., 'subagents/code/general')
  * - subagentMustUseTools: Tools the subagent must use
  * - subagentMinToolCalls: Minimum tool calls by subagent
  * - subagentMustComplete: Subagent must complete successfully

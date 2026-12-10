@@ -56,7 +56,7 @@ Rules of drafting:
 ## Phase 3 — Validate (dry-run, adversarial)
 
 1. Dry-run against the anchor ticket: does the drafted skill make the correct first three actions unambiguous?
-2. Validator checks: (a) zero placeholder paths, (b) every tier command exists in repo-map/command table or is explicitly future-dated, (c) no invented tool names, (d) conflict check — no rule violates AGENTS.md/guardrails, (e) bounded-escalation rule present.
+2. general checks: (a) zero placeholder paths, (b) every tier command exists in repo-map/command table or is explicitly future-dated, (c) no invented tool names, (d) conflict check — no rule violates AGENTS.md/guardrails, (e) bounded-escalation rule present.
 3. Hand the draft to the project owner for edit (expect merges); the skill ships authoritative at their edit, not the agent's first version.
 
 ## Phase 4 — Install + register

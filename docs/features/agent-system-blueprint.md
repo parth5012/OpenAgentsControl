@@ -72,7 +72,7 @@ This blueprint explains the architecture patterns behind the OpenCode agent syst
 - Start simple, expand based on your needs
 
 **When you see task management structures:**
-- The `task-manager` agent creates `tasks/` directories automatically
+- The `general` agent creates `tasks/` directories automatically
 - `openagent` creates session files in `.tmp/sessions/` for context preservation
 - No need to pre-create structures
 
@@ -183,14 +183,14 @@ OpenCode processes `@` references only in command templates, NOT recursively in 
 **Subagents (specialized helpers):**
 
 Core Coordination:
-- `task-manager` - Task breakdown and planning
+- `general` - Task breakdown and planning
 - `documentation` - Documentation authoring
 
 Code Specialists:
-- `coder-agent` - Quick implementations
+- `general` - Quick implementations
 - `reviewer` - Code review and security
 - `tester` - Test creation and validation
-- `build-agent` - Type checking and validation
+- `general` - Type checking and validation
 - `codebase-pattern-analyst` - Pattern discovery
 
 Utilities:
@@ -241,7 +241,7 @@ System Builder (Meta-Level):
 - `single/` - Simple tasks
 
 **How it works:**
-- `task-manager` creates task files automatically
+- `general` creates task files automatically
 - Each task has a plan with checkboxes
 - Agents update progress as they work
 - Quality gates ensure standards are met
@@ -273,7 +273,7 @@ System Builder (Meta-Level):
 
 **Complex workflow:**
 1. User makes request
-2. Agent delegates to `@task-manager`
+2. Agent delegates to `@general`
 3. Task manager creates detailed plan
 4. Agent implements one step at a time
 5. Progress tracked in task files
@@ -434,8 +434,8 @@ Don't create custom agents when:
 
 1. **Start with `openagent`** for everything (questions and tasks)
 2. **Add context files** for your tech stack as needed
-3. **Use `@task-manager`** when features get complex (openagent delegates automatically)
-4. **Let subagents** handle specialized work (@tester, @reviewer, @coder-agent)
+3. **Use `@general`** when features get complex (openagent delegates automatically)
+4. **Let subagents** handle specialized work (@tester, @reviewer, @general)
 5. **Create specialized commands** only when you have repeated workflows
 6. **Use `/prompt-enchancer`** when building custom agents
 
@@ -473,9 +473,9 @@ The system improves naturally as you:
 │   └── subagents/      # Specialized helpers
 │       ├── reviewer.md
 │       ├── tester.md
-│       ├── coder-agent.md
+│       ├── general.md
 │       ├── documentation.md
-│       ├── build-agent.md
+│       ├── general.md
 │       └── codebase-pattern-analyst.md
 ├── command/            # Slash commands
 │   ├── commit.md

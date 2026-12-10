@@ -81,7 +81,7 @@ interface Registry {
 
 // Critical files that must be in registry
 const CRITICAL_FILES = [
-  { id: 'root-navigation', path: '.opencode/context/navigation.md', description: 'Root navigation file - ContextScout starts here' },
+  { id: 'root-navigation', path: '.opencode/context/navigation.md', description: 'Root navigation file - explore starts here' },
   { id: 'context-paths-config', path: '.opencode/context/core/config/paths.json', description: 'Context paths configuration - loaded via @ reference' },
   { id: 'context-system', path: '.opencode/context/core/context-system.md', description: 'Context system guide' },
 ];

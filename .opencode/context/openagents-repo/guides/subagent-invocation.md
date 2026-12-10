@@ -13,7 +13,7 @@
 
 **Error**:
 ```
-Unknown agent type: ContextScout is not a valid agent type
+Unknown agent type: explore is not a valid agent type
 ```
 
 **Root Cause**: The `subagent_type` parameter in the task tool must match the registered agent type in the OpenCode CLI, not the file path.
@@ -29,11 +29,11 @@ Based on the OpenCode CLI registration, use these exact strings for `subagent_ty
 **Core Subagents**:
 - `"Task Manager"` - Task breakdown and planning
 - `"Documentation"` - Documentation generation
-- `"ContextScout"` - Context file discovery
+- `"explore"` - Context file discovery
 
 **Code Subagents**:
 - `"Coder Agent"` - Code implementation
-- `"TestEngineer"` - Test authoring
+- `"general"` - Test authoring
 - `"Reviewer"` - Code review
 - `"Build Agent"` - Build validation
 
@@ -66,19 +66,19 @@ task(
 ```javascript
 // ❌ Using file path
 task(
-  subagent_type="TaskManager",
+  subagent_type="general",
   ...
 )
 
 // ❌ Using kebab-case ID
 task(
-  subagent_type="task-manager",
+  subagent_type="general",
   ...
 )
 
 // ❌ Using registry path
 task(
-  subagent_type=".opencode/agent/subagents/core/task-manager.md",
+  subagent_type=".opencode/agent/subagents/core/general.md",
   ...
 )
 ```
@@ -99,7 +99,7 @@ cat registry.json | jq -r '.components.subagents[] | "\(.name)"'
 Task Manager
 Image Specialist
 Reviewer
-TestEngineer
+general
 Documentation Writer
 Coder Agent
 Build Agent
@@ -108,7 +108,7 @@ Agent Generator
 Context Organizer
 Workflow Designer
 Command Creator
-ContextScout
+explore
 ```
 
 ### Method 2: Check OpenCode CLI
@@ -124,7 +124,7 @@ Look at the `name` field in the subagent's frontmatter:
 
 ```yaml
 ---
-id: task-manager
+id: general
 name: Task Manager  # ← Use this for subagent_type
 type: subagent
 ---
@@ -170,11 +170,11 @@ task(
 )
 ```
 
-### TestEngineer
+### general
 
 ```javascript
 task(
-  subagent_type="TestEngineer",
+  subagent_type="general",
   description="Write tests for feature",
   prompt="Write comprehensive tests for {feature}:
           
@@ -229,20 +229,20 @@ task(
 
 ---
 
-## ContextScout Special Case
+## explore Special Case
 
 **Status**: ⚠️ May not be registered in OpenCode CLI yet
 
-The `ContextScout` subagent exists in the repository but may not be registered in the OpenCode CLI's available agent types.
+The `explore` subagent exists in the repository but may not be registered in the OpenCode CLI's available agent types.
 
 ### Workaround
 
-Until ContextScout is properly registered, use direct file operations instead:
+Until explore is properly registered, use direct file operations instead:
 
 ```javascript
 // ❌ This may fail
 task(
-  subagent_type="ContextScout",
+  subagent_type="explore",
   description="Find context files",
   prompt="Search for context related to {topic}"
 )
@@ -264,7 +264,7 @@ read(filePath=".opencode/context/openagents-repo/core-concepts/registry.md")
 
 ### Agents That Need Fixing
 
-1. **repo-manager.md** - Uses `ContextScout`
+1. **general.md** - Uses `explore`
 2. **opencoder.md** - Check if uses incorrect format
 
 ### Fix Process
@@ -276,8 +276,8 @@ read(filePath=".opencode/context/openagents-repo/core-concepts/registry.md")
 
 2. **Replace with correct format**:
    ```bash
-   # Example: Fix task-manager invocation
-   # Old: subagent_type="TaskManager"
+   # Example: Fix general invocation
+   # Old: subagent_type="general"
    # New: subagent_type="Task Manager"
    ```
 
@@ -298,7 +298,7 @@ read(filePath=".opencode/context/openagents-repo/core-concepts/registry.md")
 available_types = [
   "Task Manager",
   "Documentation",
-  "TestEngineer",
+  "general",
   "Reviewer",
   "Coder Agent",
   "Build Agent",

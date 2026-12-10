@@ -2,13 +2,13 @@
 name: test-generation
 description: Use when the user asks for tests, mentions TDD, or when new code has been written and needs test coverage.
 context: fork
-agent: test-engineer
+agent: general
 ---
 
 # Test Generation
 
 ## Overview
-Generate comprehensive tests following TDD principles and project testing standards. Runs in isolated test-engineer context with pre-loaded testing conventions.
+Generate comprehensive tests following TDD principles and project testing standards. Runs in isolated general context with pre-loaded testing conventions.
 
 **Announce at start:** "I'm using the test-generation skill to create tests for [feature/component]."
 
@@ -16,7 +16,7 @@ Generate comprehensive tests following TDD principles and project testing standa
 
 ### Step 1: Specify Test Requirements
 
-Provide clear requirements to test-engineer:
+Provide clear requirements to general:
 
 ```markdown
 /test-generation

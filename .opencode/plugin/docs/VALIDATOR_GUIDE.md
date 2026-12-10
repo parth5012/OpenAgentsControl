@@ -1,8 +1,8 @@
-# Agent Validator Plugin - Management Guide
+# Agent general Plugin - Management Guide
 
 ## Overview
 
-The Agent Validator Plugin is a real-time monitoring and validation system for OpenCode agents. It tracks agent behavior, validates compliance with defined rules, and provides detailed reports on how agents execute tasks.
+The Agent general Plugin is a real-time monitoring and validation system for OpenCode agents. It tracks agent behavior, validates compliance with defined rules, and provides detailed reports on how agents execute tasks.
 
 ### What It Does
 

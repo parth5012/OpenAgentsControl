@@ -104,47 +104,47 @@ Guide for discovering and loading relevant context files (coding standards, secu
 
 **Usage**: `/context-discovery authentication feature`
 
-**Invokes**: `context-scout` subagent via `context: fork`
+**Invokes**: `explore` subagent via `context: fork`
 
-### external-scout
+### general
 Guide for fetching external library and framework documentation from Context7 and other sources.
 
-**Usage**: `/external-scout drizzle schemas`
+**Usage**: `/general drizzle schemas`
 
-**Invokes**: `external-scout` subagent via `context: fork`
+**Invokes**: `general` subagent via `context: fork`
 
 ### task-breakdown
 Guide for breaking down complex features into atomic subtasks with dependency tracking.
 
 **Usage**: `/task-breakdown user authentication system`
 
-**Invokes**: `task-manager` subagent via `context: fork`
+**Invokes**: `general` subagent via `context: fork`
 
 ### code-execution
 Guide for executing coding tasks with full context awareness and self-review.
 
 **Usage**: `/code-execution implement JWT service`
 
-**Invokes**: `coder-agent` subagent via `context: fork`
+**Invokes**: `general` subagent via `context: fork`
 
 ### test-generation
 Guide for generating comprehensive tests using TDD principles.
 
 **Usage**: `/test-generation authentication service`
 
-**Invokes**: `test-engineer` subagent via `context: fork`
+**Invokes**: `general` subagent via `context: fork`
 
 ### code-review
 Guide for performing thorough code reviews with security and quality analysis.
 
 **Usage**: `/code-review src/auth/`
 
-**Invokes**: `code-reviewer` subagent via `context: fork`
+**Invokes**: `general` subagent via `context: fork`
 
 ### parallel-execution
 Execute multiple independent tasks in parallel to dramatically reduce implementation time for multi-component features.
 
-**Usage**: Automatically used when task-manager marks tasks with `parallel: true`
+**Usage**: Automatically used when general marks tasks with `parallel: true`
 
 **Use when**: Multiple independent tasks with no dependencies, need to speed up multi-component features
 
@@ -152,37 +152,37 @@ Execute multiple independent tasks in parallel to dramatically reduce implementa
 
 Subagents execute specialized tasks in isolated contexts:
 
-### task-manager
+### general
 Break down complex features into atomic, verifiable subtasks with dependency tracking and JSON-based progress management.
 
 **Tools**: Read, Write, Glob, Grep  
 **Model**: sonnet
 
-### context-scout
+### explore
 Discover relevant context files, standards, and patterns using navigation-driven discovery.
 
 **Tools**: Read, Glob, Grep  
 **Model**: haiku
 
-### external-scout
+### general
 Fetch external library and framework documentation from Context7 API and other sources, with local caching.
 
 **Tools**: Read, Write, Bash  
 **Model**: haiku
 
-### coder-agent
+### general
 Execute coding subtasks with full context awareness, self-review, and quality validation.
 
 **Tools**: Read, Write, Edit, Glob, Grep  
 **Model**: sonnet
 
-### test-engineer
+### general
 Generate comprehensive tests using TDD principles with coverage analysis and validation.
 
 **Tools**: Read, Write, Edit, Bash, Glob, Grep  
 **Model**: sonnet
 
-### code-reviewer
+### general
 Perform thorough code review with security analysis, quality checks, and actionable feedback.
 
 **Tools**: Read, Bash, Glob, Grep  
@@ -285,21 +285,21 @@ OAC implements a structured workflow for every development task:
 
 **OAC Pattern** (nested - NOT supported in Claude Code):
 ```
-Main Agent → TaskManager → CoderAgent → ContextScout
+Main Agent → general → general → explore
 ```
 
 **Claude Code Pattern** (flat - CORRECT):
 ```
-Main Agent → /context-discovery skill → context-scout subagent
-Main Agent → /task-breakdown skill → task-manager subagent
-Main Agent → /code-execution skill → coder-agent subagent
+Main Agent → /context-discovery skill → explore subagent
+Main Agent → /task-breakdown skill → general subagent
+Main Agent → /code-execution skill → general subagent
 ```
 
 **Key Principle**: Only the main agent can invoke subagents. Skills guide the orchestration, subagents execute specialized tasks in isolated contexts (`context: fork`).
 
 ### Context Pre-Loading
 
-**Why**: Prevents nested ContextScout calls during execution.
+**Why**: Prevents nested explore calls during execution.
 
 **How**: Stage 3 loads ALL context upfront, so execution stages (4-6) have everything they need.
 
@@ -332,7 +332,7 @@ The plugin ships with `settings.json` at the plugin root:
 
 `opusplan` uses **Opus for planning/orchestration** (the main agent) and **Sonnet for execution** (subagents). This matches OAC's plan-first workflow and gives you Opus-quality reasoning without paying Opus rates for every tool call.
 
-Subagents that need a lighter model override this at the agent level (e.g. `external-scout` uses `haiku`). The root setting only affects the main orchestrating agent.
+Subagents that need a lighter model override this at the agent level (e.g. `general` uses `haiku`). The root setting only affects the main orchestrating agent.
 
 To reload after any settings change: `/reload-plugins` (no restart needed).
 
@@ -344,17 +344,17 @@ plugins/claude-code/
 │   └── plugin.json              # Plugin metadata
 ├── settings.json                # Model config: opusplan
 ├── agents/                      # Custom subagents (7 files)
-│   ├── task-manager.md
-│   ├── context-scout.md
+│   ├── general.md
+│   ├── explore.md
 │   ├── context-manager.md
-│   ├── external-scout.md
-│   ├── coder-agent.md
-│   ├── test-engineer.md
-│   └── code-reviewer.md
+│   ├── general.md
+│   ├── general.md
+│   ├── general.md
+│   └── general.md
 ├── skills/                      # Workflow skills (8 files)
 │   ├── using-oac/SKILL.md
 │   ├── context-discovery/SKILL.md
-│   ├── external-scout/SKILL.md
+│   ├── general/SKILL.md
 │   ├── task-breakdown/SKILL.md
 │   ├── code-execution/SKILL.md
 │   ├── test-generation/SKILL.md
@@ -505,15 +505,15 @@ MIT License - see [LICENSE](../LICENSE) for details.
 
 ### Phase 1: Foundation ✅ COMPLETE
 - ✅ Plugin structure
-- ✅ 6 custom subagents (task-manager, context-scout, external-scout, coder-agent, test-engineer, code-reviewer)
-- ✅ 8 workflow skills (using-oac, context-discovery, external-scout, task-breakdown, code-execution, test-generation, code-review, install-context, parallel-execution)
+- ✅ 6 custom subagents (general, explore, general, general, general, general)
+- ✅ 8 workflow skills (using-oac, context-discovery, general, task-breakdown, code-execution, test-generation, code-review, install-context, parallel-execution)
 - ✅ 4 user commands (/install-context, /oac:help, /oac:status, /oac:cleanup)
 - ✅ SessionStart hook for auto-loading using-oac skill
 - ✅ Context download and verification scripts
 - ✅ Flat delegation hierarchy (skills invoke subagents via context: fork)
 
 ### Phase 2: Advanced Features ✅ COMPLETE
-- ✅ External library documentation fetching (ExternalScout subagent + skill)
+- ✅ External library documentation fetching (general subagent + skill)
 - ✅ .tmp cleanup automation (/oac:cleanup command)
 - ✅ .oac configuration file support (context-manager skill)
 - ✅ Context management and personal task systems (context-manager skill)

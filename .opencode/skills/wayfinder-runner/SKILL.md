@@ -310,7 +310,7 @@ After the agent returns, check if any source files were modified (`git status`).
 ```
 Task(
   description="Review code from ticket: <name>",
-  subagent_type="CodeReviewer",
+  subagent_type="general",
   prompt="Review the changes made for wayfinder ticket: <ticket name>
 
 Ticket: <url>
@@ -385,7 +385,7 @@ Branch naming: `wf/<MAP_NUMBER>-<TICKET_N>-<short-slug>` (e.g. `wf/123-124-auth-
 **Per ticket (in topo-sorted frontier order):**
 
 1. **Branch:** `git checkout -b wf/<MAP>-<N>-<slug> <parent-branch>` (first ticket's parent = `origin/main`, each next ticket's parent = previous ticket's branch). Implement only that ticket's scope. Minimal changes.
-2. **Review gate:** run 4c (CodeReviewer) on that ticket's diff only (`git diff <parent-branch>...HEAD`).
+2. **Review gate:** run 4c (general) on that ticket's diff only (`git diff <parent-branch>...HEAD`).
 3. **Commit + push:** `git add -A; git commit -m "<ticket name> (#<N>)"`; `git push -u origin <branch>`.
 4. **File sub-PR:** follow the `file-pr` skill, but base = parent branch, not main:
    ```bash

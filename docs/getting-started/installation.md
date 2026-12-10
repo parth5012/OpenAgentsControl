@@ -304,8 +304,8 @@ Components:
 **Code-focused development tools**
 
 Components:
-- Development agents: openagent, opencoder, task-manager
-- Code subagents: reviewer, tester, coder-agent, build-agent
+- Development agents: openagent, opencoder, general
+- Code subagents: reviewer, tester, general, general
 - Development commands: test, commit, context
 - Development tools and contexts
 

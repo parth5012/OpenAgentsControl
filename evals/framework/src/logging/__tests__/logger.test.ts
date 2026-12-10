@@ -255,10 +255,10 @@ describe('MultiAgentLogger', () => {
     
     it('handles 3-level hierarchy', () => {
       logger.logSessionStart('root', 'openagent');
-      logger.logSessionStart('level-1', 'task-manager', 'root');
+      logger.logSessionStart('level-1', 'general', 'root');
       consoleLogSpy.mockClear();
       
-      logger.logSessionStart('level-2', 'coder-agent', 'level-1');
+      logger.logSessionStart('level-2', 'general', 'level-1');
       
       const output = consoleLogSpy.mock.calls[0][0];
       // Level 2 should have more indentation

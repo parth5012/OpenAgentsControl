@@ -39,13 +39,13 @@ Make multiple task() calls in SINGLE message:
 I'll execute Batch 1 tasks in parallel:
 
 task(
-  subagent_type="CoderAgent",
+  subagent_type="general",
   description="Execute subtask 01",
   prompt="Read .tmp/tasks/feature/subtask_01.json and implement..."
 )
 
 task(
-  subagent_type="CoderAgent",
+  subagent_type="general",
   description="Execute subtask 02",
   prompt="Read .tmp/tasks/feature/subtask_02.json and implement..."
 )
@@ -71,7 +71,7 @@ Once Batch 1 complete, proceed to Batch 2:
 
 ```markdown
 task(
-  subagent_type="CoderAgent",
+  subagent_type="general",
   description="Execute subtask 03",
   prompt="Read .tmp/tasks/feature/subtask_03.json and integrate..."
 )
@@ -82,19 +82,19 @@ task(
 ```markdown
 I'll convert these 5 subagent files in parallel:
 
-task(subagent_type="CoderAgent", description="Convert auth-agent",
+task(subagent_type="general", description="Convert auth-agent",
      prompt="Convert .opencode/agent/subagents/auth-agent.md to new format...")
 
-task(subagent_type="CoderAgent", description="Convert user-agent",
+task(subagent_type="general", description="Convert user-agent",
      prompt="Convert .opencode/agent/subagents/user-agent.md to new format...")
 
-task(subagent_type="CoderAgent", description="Convert payment-agent",
+task(subagent_type="general", description="Convert payment-agent",
      prompt="Convert .opencode/agent/subagents/payment-agent.md to new format...")
 
-task(subagent_type="CoderAgent", description="Convert notification-agent",
+task(subagent_type="general", description="Convert notification-agent",
      prompt="Convert .opencode/agent/subagents/notification-agent.md to new format...")
 
-task(subagent_type="CoderAgent", description="Convert analytics-agent",
+task(subagent_type="general", description="Convert analytics-agent",
      prompt="Convert .opencode/agent/subagents/analytics-agent.md to new format...")
 ```
 
@@ -104,15 +104,15 @@ task(subagent_type="CoderAgent", description="Convert analytics-agent",
 
 **✅ GOOD (isolated files):**
 ```markdown
-task(CoderAgent, "Create src/auth/service.ts")
-task(CoderAgent, "Create src/user/service.ts")
-task(CoderAgent, "Create src/payment/service.ts")
+task(general, "Create src/auth/service.ts")
+task(general, "Create src/user/service.ts")
+task(general, "Create src/payment/service.ts")
 ```
 
 **❌ BAD (same file):**
 ```markdown
-task(CoderAgent, "Add auth function to src/utils/helpers.ts")
-task(CoderAgent, "Add validation function to src/utils/helpers.ts")
+task(general, "Add auth function to src/utils/helpers.ts")
+task(general, "Add validation function to src/utils/helpers.ts")
 ```
 This causes merge conflicts—run sequentially instead.
 
@@ -126,8 +126,8 @@ Read: .opencode/context/core/standards/code-quality.md
 Read: .opencode/context/core/standards/security-patterns.md
 
 # Now all parallel tasks have same context
-task(CoderAgent, "Implement auth service...")
-task(CoderAgent, "Implement user service...")
+task(general, "Implement auth service...")
+task(general, "Implement user service...")
 ```
 
 DO NOT let each task discover context separately (slower).

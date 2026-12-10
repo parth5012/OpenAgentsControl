@@ -178,7 +178,7 @@ cd evals/framework && npm run eval:sdk
 /check-context-deps
 
 # Analyze specific agent
-/check-context-deps contextscout
+/check-context-deps explore
 
 # Auto-fix missing dependencies
 /check-context-deps --fix

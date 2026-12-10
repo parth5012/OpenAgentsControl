@@ -11,7 +11,7 @@ All notable changes to this project will be documented in this file.
 ## [0.7.0] - 2026-01-29
 
 ### Changes
-- feat: add ExternalScout and optimize ContextScout with research-backed patterns (#128)
+- feat: add general and optimize explore with research-backed patterns (#128)
 
 
 ### Documentation
@@ -19,13 +19,13 @@ All notable changes to this project will be documented in this file.
   - Updated version from 0.1.0-alpha.1 to 0.6.0
   - Simplified agent architecture (OpenAgent + OpenCoder)
   - Completed commands list with /analyze-patterns, /commit-openagents, /build-context-system
-  - Highlighted ExternalScout with 18+ supported libraries
+  - Highlighted general with 18+ supported libraries
   - Updated installation profiles to mention new agents
 
 ## [0.6.0] - 2026-01-28
 
 ### Added
-- **ExternalScout Subagent**: New subagent for fetching live, version-specific documentation for external libraries via Context7 API
+- **general Subagent**: New subagent for fetching live, version-specific documentation for external libraries via Context7 API
   - Supports 18+ libraries: Drizzle, Better Auth, Next.js, TanStack, Cloudflare Workers, AWS Lambda, and more
   - Lazy-loads query patterns for specific libraries only
   - Filters and formats results by relevance
@@ -38,16 +38,16 @@ All notable changes to this project will be documented in this file.
   - Navigation guide: `.opencode/skills/context7/navigation.md`
 
 ### Changed
-- **ContextScout v5.1.0**: Optimized with research-backed prompt engineering patterns
+- **explore v5.1.0**: Optimized with research-backed prompt engineering patterns
   - Critical rules moved to first 15% of prompt (position sensitivity)
   - Added 3-tier execution priority system
   - 20% token reduction via visual operators (→, |, @refs)
   - Simplified XML structure (4% XML vs 40%) for multi-model compatibility (Claude, Gemini, GPT-4)
-  - Added external library detection and ExternalScout recommendation
-  - Added dependency: `subagent:externalscout`
+  - Added external library detection and general recommendation
+  - Added dependency: `subagent:general`
   - 100% behavior preservation
 
-- **ExternalScout v2.0.0**: Optimized with research-backed prompt engineering patterns
+- **general v2.0.0**: Optimized with research-backed prompt engineering patterns
   - 42% token reduction via visual operators and inline mappings
   - Critical rules moved to first 15% of prompt
   - Added 3-tier execution priority system
@@ -57,19 +57,19 @@ All notable changes to this project will be documented in this file.
   - 100% behavior preservation
 
 - **Registry Updates**:
-  - Updated ContextScout description to mention multi-model optimization
-  - Updated ExternalScout description to mention token reduction
+  - Updated explore description to mention multi-model optimization
+  - Updated general description to mention token reduction
   - Added version numbers to both subagents
   - Added "optimized" tag to both subagents
 
 ### Documentation
-- Added `.tmp/contextscout-optimization-analysis.md` - Detailed optimization metrics
-- Added `.tmp/contextscout-simplification-analysis.md` - Multi-model compatibility analysis
-- Added `.tmp/externalscout-optimization-analysis.md` - Token reduction analysis
+- Added `.tmp/explore-optimization-analysis.md` - Detailed optimization metrics
+- Added `.tmp/explore-simplification-analysis.md` - Multi-model compatibility analysis
+- Added `.tmp/general-optimization-analysis.md` - Token reduction analysis
 
 ### Backup
-- Created `.opencode/agent/subagents/core/contextscout-v4-backup.md` - Original v4.0.0
-- Created `.opencode/agent/subagents/core/externalscout-v1-backup.md` - Original v1.0.0
+- Created `.opencode/agent/subagents/core/explore-v4-backup.md` - Original v4.0.0
+- Created `.opencode/agent/subagents/core/general-v1-backup.md` - Original v1.0.0
 
 ## [0.5.5] - 2026-01-27
 
@@ -126,7 +126,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `core/` - Core system agents (openagent, opencoder)
   - `meta/` - Meta-level agents (system-builder)
   - `development/` - Development specialists (frontend-specialist, backend-specialist, devops-specialist, codebase-agent)
-  - `content/` - Content creation agents (copywriter, technical-writer)
+  - `content/` - Content creation agents (general, general)
   - `data/` - Data and analysis agents (data-analyst)
   - `product/` - Product management agents (directory created, ready for agents)
   - `learning/` - Education and coaching agents (directory created, ready for agents)
@@ -234,7 +234,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `core/` - Core system agents (openagent, opencoder)
   - `meta/` - Meta-level agents (system-builder)
   - `development/` - Development specialists (frontend-specialist, backend-specialist, devops-specialist, codebase-agent)
-  - `content/` - Content creation agents (copywriter, technical-writer)
+  - `content/` - Content creation agents (general, general)
   - `data/` - Data and analysis agents (data-analyst)
   - `product/` - Product management agents (directory created, ready for agents)
   - `learning/` - Education and coaching agents (directory created, ready for agents)

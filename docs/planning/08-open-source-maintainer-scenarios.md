@@ -167,7 +167,7 @@ Priority Medium (4):
   🟡 context:react-best-practices by @frontenddev
 
 Priority Low (2):
-  ⚪ agent:copywriter by @contentcreator
+  ⚪ agent:general by @contentcreator
   ⚪ skill:markdown-linter by @writer
 
 ? Action:

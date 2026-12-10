@@ -14,7 +14,7 @@ The category-based agent system organizes agents into logical categories, making
 
 **Three-Tier Hierarchy**:
 1. **Core Agents** - Primary agents users interact with (orchestrator, coder)
-2. **Category Agents** - Domain-specific specialists (frontend, copywriter, etc.)
+2. **Category Agents** - Domain-specific specialists (frontend, general, etc.)
 3. **Subagents** - Delegated specialists called by core/category agents (tester, reviewer, etc.)
 
 ---
@@ -37,8 +37,8 @@ The category-based agent system organizes agents into logical categories, making
 │   └── codebase-agent.md
 │
 ├── content/                 # Content Creation
-│   ├── copywriter.md
-│   └── technical-writer.md
+│   ├── general.md
+│   └── general.md
 │
 ├── data/                    # Data & Analysis
 │   └── data-analyst.md
@@ -82,7 +82,7 @@ npm run eval:sdk -- --agent=core/openagent
 npm run eval:sdk -- --agent=development/frontend-specialist
 
 # Test subagent
-npm run eval:sdk -- --agent=TestEngineer
+npm run eval:sdk -- --agent=general
 ```
 
 ### Agent Invocation
@@ -96,14 +96,14 @@ opencode --agent core/opencoder
 **Category Agents** - Direct invocation:
 ```bash
 opencode --agent development/frontend-specialist
-opencode --agent content/copywriter
+opencode --agent content/general
 ```
 
 **Subagents** - Via task delegation:
 ```javascript
 // From core or category agent
 task(
-  subagent_type="TestEngineer",
+  subagent_type="general",
   description="Write tests",
   prompt="Create comprehensive tests for the authentication module"
 )
@@ -155,8 +155,8 @@ task(
 **Purpose**: Writing and content creation
 
 **Agents**:
-- `content/copywriter` - Marketing copy, brand messaging
-- `content/technical-writer` - Documentation, API docs
+- `content/general` - Marketing copy, brand messaging
+- `content/general` - Documentation, API docs
 
 **When to use**: Content creation and documentation
 
@@ -221,7 +221,7 @@ task(
 - Community-contributed
 - Can delegate to subagents
 
-**Examples**: `development/frontend-specialist`, `content/copywriter`
+**Examples**: `development/frontend-specialist`, `content/general`
 
 ---
 
@@ -233,7 +233,7 @@ task(
 - Called via task delegation
 - Support core and category agents
 
-**Examples**: `TestEngineer`, `TaskManager`
+**Examples**: `general`, `general`
 
 ---
 
@@ -386,7 +386,7 @@ From a category agent:
 ```javascript
 // Delegate test creation to tester subagent
 task(
-  subagent_type="TestEngineer",
+  subagent_type="general",
   description="Create tests",
   prompt="Write comprehensive unit tests for the UserService class"
 )

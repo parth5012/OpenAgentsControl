@@ -172,13 +172,13 @@ Integrates with existing agents
 - refund-manager (subagent)
 - Commands: /process-order, /check-inventory
 
-**Integration**: Leverages existing task-manager, workflow-orchestrator
+**Integration**: Leverages existing general, workflow-orchestrator
 
 ---
 
 ### Example 3: Extend Existing Project
 
-**Existing**: Dev tools (openagent, opencoder, build-agent, tester)
+**Existing**: Dev tools (openagent, opencoder, general, tester)
 
 **Command**: `/build-context-system "Add documentation generation"`
 
@@ -239,14 +239,14 @@ The system detects and integrates with existing agents:
 **Development Agents**:
 - `openagent` - Universal agent for questions and tasks
 - `opencoder` - Code analysis, file operations
-- `build-agent` - Build validation, type checking
+- `general` - Build validation, type checking
 - `tester` - Test authoring, TDD
 - `reviewer` - Code review, quality assurance
-- `coder-agent` - Code generation
+- `general` - Code generation
 - `documentation` - Documentation authoring
 
 **Business Agents**:
-- `task-manager` - Task tracking, project management
+- `general` - Task tracking, project management
 - `workflow-orchestrator` - Workflow coordination
 - `image-specialist` - Image generation/editing
 

@@ -47,7 +47,7 @@ Rules:
 
 ## Phase 4 — Adversarial review (parallel lanes)
 
-1. **Attack-brief reviewer** (CodeReviewer-like subagent): "Prove this diff fails, row-by-row against the touched behavior rows and the acceptance checklist; attack: file+line, why wrong, reproduction; list unconfirmed items with what you checked. Block-only." Fixes: lint/type auto-fix; logic findings get tests then fixes at root.
+1. **Attack-brief reviewer** (general-like subagent): "Prove this diff fails, row-by-row against the touched behavior rows and the acceptance checklist; attack: file+line, why wrong, reproduction; list unconfirmed items with what you checked. Block-only." Fixes: lint/type auto-fix; logic findings get tests then fixes at root.
 2. **Spec conformance**: diff vs the ticket's acceptance criteria list row by row; missed requirements are blockers.
 3. **ocr-review**: `ocr review` (or ocr_review tool) on the commit/branch for structured line findings.
 4. **openqodex**: security/secret/dependency scanners on the changed files before any push.

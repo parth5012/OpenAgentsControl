@@ -4,7 +4,7 @@
 **GitHub Issue**: #206  
 **Status**: Authoritative Implementation Plan  
 **Date**: 2026-02-19  
-**Synthesized from**: 6 specialist research agents (Context, Agent Behaviour, Task Breakdown, Plugin System, ExternalScout, CLI & Multi-IDE)
+**Synthesized from**: 6 specialist research agents (Context, Agent Behaviour, Task Breakdown, Plugin System, general, CLI & Multi-IDE)
 
 ---
 
@@ -364,7 +364,7 @@ oac context diff <name>        # Show diff between installed and stock version
 #### Key Design Decisions
 
 - **Bundle into npm, not fetch at runtime**: Context files are needed the moment an AI session starts. Network dependency at that point is unacceptable. Bundling ensures offline functionality and version-locked reproducibility.
-- **ContextScout navigation**: The existing ContextScout agent that discovers relevant context via navigation is preserved. The CLI manages the underlying files; ContextScout operates on them.
+- **explore navigation**: The existing explore agent that discovers relevant context via navigation is preserved. The CLI manages the underlying files; explore operates on them.
 - **`manifest.json` is the authoritative truth**: Neither `package.json` version nor git history determines what's installed — only `manifest.json` + SHA256 comparison.
 
 ---
@@ -453,7 +453,7 @@ User customizations are stored separately from stock agent files:
 // team-lead-preset.json
 {
   "name": "team-lead-preset",
-  "appliesTo": ["openagent", "task-manager"],
+  "appliesTo": ["openagent", "general"],
   "overrides": {
     "model": "claude-opus-4-5",
     "maxTokens": 16384,
@@ -477,10 +477,10 @@ When `oac update` runs:
 |-------|---------|---------|
 | `openagent` | Primary orchestration, plan-first development | Yes |
 | `opencoder` | Code implementation | Yes |
-| `contextscout` | Context discovery and navigation | Yes |
-| `externalscout` | External documentation fetching | Yes |
-| `task-manager` | Task breakdown and tracking | Yes |
-| `coder-agent` | Focused coding tasks | Yes |
+| `explore` | Context discovery and navigation | Yes |
+| `general` | External documentation fetching | Yes |
+| `general` | Task breakdown and tracking | Yes |
+| `general` | Focused coding tasks | Yes |
 
 #### Skill Packaging
 
@@ -805,7 +805,7 @@ A shadcn-inspired registry with:
 ```
 .opencode/agent/
 ├── openagent/          # OAC-managed (tracked in oac.lock)
-├── task-manager/       # OAC-managed
+├── general/       # OAC-managed
 └── custom/             # USER-OWNED (never touched by oac update)
     └── my-custom-agent/
 ```
@@ -1419,7 +1419,7 @@ These are gaps that will break functionality if not addressed before launch. Ord
     "updateMode": "auto-safe"
   },
   "agents": {
-    "enabled": ["openagent", "task-manager", "contextscout"],
+    "enabled": ["openagent", "general", "explore"],
     "disabled": []
   },
   "context": {

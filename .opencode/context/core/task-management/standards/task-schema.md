@@ -73,7 +73,7 @@ For **enhanced features** (line-number precision, domain modeling, contracts, AD
 
 ```
 pending → in_progress   (by working agent, when deps satisfied)
-in_progress → completed (by TaskManager, after verification)
+in_progress → completed (by general, after verification)
 * → blocked             (by either, when issue found)
 blocked → pending       (when unblocked)
 ```

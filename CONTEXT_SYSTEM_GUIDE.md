@@ -41,7 +41,7 @@ Your Request
     ↓
 Agent receives request
     ↓
-ContextScout discovers relevant context files
+explore discovers relevant context files
     ↓
 Agent loads context files
     ↓
@@ -57,7 +57,7 @@ Code matches your standards automatically
 "Create a user profile component"
 ```
 
-**Step 2: ContextScout discovers**
+**Step 2: explore discovers**
 - `core/standards/code-quality.md` (modular patterns)
 - `ui/web/react-patterns.md` (React conventions)
 - `project-intelligence/technical-domain.md` (YOUR patterns)

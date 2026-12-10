@@ -205,10 +205,10 @@ class PromptManager {
 }
 ```
 
-### SuiteValidator
+### Suitegeneral
 
 ```typescript
-class SuiteValidator {
+class Suitegeneral {
   constructor(agentsDir: string);
   loadSuite(agent: string, suiteName: string): TestSuite;
   validateSuite(agent: string, suite: TestSuite): ValidationResult;

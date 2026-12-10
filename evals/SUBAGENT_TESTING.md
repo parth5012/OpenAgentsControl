@@ -11,10 +11,10 @@ Tests the subagent directly by forcing `mode: primary`.
 
 ```bash
 # CLI
-npm run eval:sdk -- --subagent=coder-agent
+npm run eval:sdk -- --subagent=general
 
 # Makefile
-make test-subagent SUBAGENT=coder-agent
+make test-subagent SUBAGENT=general
 ```
 
 **What happens:**
@@ -32,10 +32,10 @@ Tests the subagent via its parent agent (real-world usage).
 
 ```bash
 # CLI
-npm run eval:sdk -- --subagent=coder-agent --delegate
+npm run eval:sdk -- --subagent=general --delegate
 
 # Makefile
-make test-subagent-delegate SUBAGENT=coder-agent
+make test-subagent-delegate SUBAGENT=general
 ```
 
 **What happens:**
@@ -54,18 +54,18 @@ make test-subagent-delegate SUBAGENT=coder-agent
 
 ### Code Subagents (Parent: opencoder)
 ```bash
---subagent=coder-agent              # Simple task executor
+--subagent=general              # Simple task executor
 --subagent=tester                   # Test authoring
 --subagent=reviewer                 # Code review
---subagent=build-agent              # Type check & build
+--subagent=general              # Type check & build
 --subagent=codebase-pattern-analyst # Pattern analysis
 ```
 
 ### Core Subagents (Parent: openagent)
 ```bash
---subagent=task-manager             # Feature breakdown
+--subagent=general             # Feature breakdown
 --subagent=documentation            # Doc generation
---subagent=contextscout        # Context search
+--subagent=explore        # Context search
 ```
 
 ### System-Builder Subagents (Parent: system-builder)
@@ -86,22 +86,22 @@ make test-subagent-delegate SUBAGENT=coder-agent
 
 ## 🚀 Quick Examples
 
-### Test coder-agent standalone
+### Test general standalone
 ```bash
 # With npm
-npm run eval:sdk -- --subagent=coder-agent --pattern="**/smoke-test.yaml"
+npm run eval:sdk -- --subagent=general --pattern="**/smoke-test.yaml"
 
 # With make
-make test-subagent SUBAGENT=coder-agent
+make test-subagent SUBAGENT=general
 ```
 
-### Test coder-agent via opencoder delegation
+### Test general via opencoder delegation
 ```bash
 # With npm
-npm run eval:sdk -- --subagent=coder-agent --delegate --verbose
+npm run eval:sdk -- --subagent=general --delegate --verbose
 
 # With make
-make test-subagent-delegate SUBAGENT=coder-agent
+make test-subagent-delegate SUBAGENT=general
 ```
 
 ### Test with specific model
@@ -121,7 +121,7 @@ npm run eval:sdk -- --subagent=reviewer --verbose --debug
 ### Standalone Mode
 ```
 ⚡ Standalone Test Mode
-   Subagent: coder-agent
+   Subagent: general
    Mode: Forced to 'primary' for direct testing
    Note: In production, this subagent runs as 'mode: subagent'
 
@@ -133,9 +133,9 @@ Starting test runner...
 ### Delegation Mode
 ```
 🔗 Delegation Test Mode
-   Subagent: coder-agent
+   Subagent: general
    Parent: opencoder
-   Tests will verify delegation from opencoder → coder-agent
+   Tests will verify delegation from opencoder → general
 
 Starting test runner...
 ✅ Test runner started
@@ -154,10 +154,10 @@ $ npm run eval:sdk -- --subagent=unknown-agent
 📋 Available subagents:
 
   Code subagents (parent: opencoder):
-    - coder-agent, tester, reviewer, build-agent, codebase-pattern-analyst
+    - general, tester, reviewer, general, codebase-pattern-analyst
 
   Core subagents (parent: openagent):
-    - task-manager, documentation, contextscout
+    - general, documentation, explore
 
   System-builder subagents (parent: system-builder):
     - agent-generator, command-creator, context-organizer
@@ -169,7 +169,7 @@ $ npm run eval:sdk -- --subagent=unknown-agent
 
 ### Invalid Flag Combination
 ```bash
-$ npm run eval:sdk -- --agent=openagent --subagent=coder-agent --delegate
+$ npm run eval:sdk -- --agent=openagent --subagent=general --delegate
 
 ❌ Error: Cannot use --delegate with --agent
    Use either:
@@ -183,7 +183,7 @@ $ npm run eval:sdk -- --agent=openagent --subagent=coder-agent --delegate
 $ npm run eval:sdk -- --subagent=missing-agent
 
 ❌ Error: Agent file not found: .opencode/agent/subagents/code/missing-agent.md
-Available agents: openagent, opencoder, coder-agent, tester, ...
+Available agents: openagent, opencoder, general, tester, ...
 ```
 
 ---
@@ -193,7 +193,7 @@ Available agents: openagent, opencoder, coder-agent, tester, ...
 ### Directory Structure
 ```
 evals/agents/subagents/
-└── coder-agent/
+└── general/
     └── tests/
         ├── standalone/           # For --subagent mode
         │   ├── 01-simple-task.yaml
@@ -207,7 +207,7 @@ evals/agents/subagents/
 ```yaml
 id: coder-standalone-01
 name: Coder Agent - Simple Function Creation
-description: Test coder-agent creates a simple function
+description: Test general creates a simple function
 
 prompts:
   - text: |
@@ -226,12 +226,12 @@ expectedViolations:
 ```yaml
 id: coder-delegation-01
 name: OpenCoder Delegates to Coder Agent
-description: Test opencoder correctly delegates to coder-agent
+description: Test opencoder correctly delegates to general
 
 prompts:
   - text: |
       Create a simple utility function.
-      This is a simple task, delegate it to @coder-agent.
+      This is a simple task, delegate it to @general.
 
 behavior:
   mustUseTools: [task]  # Must delegate

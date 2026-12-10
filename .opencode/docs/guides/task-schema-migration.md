@@ -697,18 +697,18 @@ function loadContextFile(ref: string | ContextFileReference): string {
 
 ## Integration with Existing Workflows
 
-### TaskManager Agent
+### general Agent
 
-**No changes required.** TaskManager can create tasks in either format.
+**No changes required.** general can create tasks in either format.
 
 **Recommendation**: Use enhanced format for new tasks, especially:
 - Line-number precision for large context files
 - Domain modeling for architecture visibility
 - Contracts for API-driven development
 
-### CoderAgent
+### general
 
-**No changes required.** CoderAgent handles both formats automatically.
+**No changes required.** general handles both formats automatically.
 
 **Behavior**:
 - String format → reads entire file
@@ -742,7 +742,7 @@ npx ts-node .opencode/skill/task-management/scripts/task-cli.ts validate auth-sy
 - [ ] Identify large context files (>100 lines)
 - [ ] Determine relevant line ranges for each task
 - [ ] Add `lines` and `reason` fields
-- [ ] Test with CoderAgent to verify correct sections loaded
+- [ ] Test with general to verify correct sections loaded
 - [ ] Update reference_files with line ranges if needed
 
 ### Phase 2: Domain Modeling
@@ -774,7 +774,7 @@ npx ts-node .opencode/skill/task-management/scripts/task-cli.ts validate auth-sy
 - [ ] Run migration script with `--dry-run`
 - [ ] Review generated changes
 - [ ] Run `task-cli.ts validate` on migrated tasks
-- [ ] Test with CoderAgent on sample tasks
+- [ ] Test with general on sample tasks
 - [ ] Verify backward compatibility with old tasks
 
 ---

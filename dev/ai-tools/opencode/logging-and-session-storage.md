@@ -426,7 +426,7 @@ The `mode` field in assistant messages identifies which agent handled the messag
 | `general` | 17 | General purpose agent |
 | `core` | 16 | Core agent |
 | `code-base-agent` | 8 | Code base agent (variant) |
-| `task-manager` | 1 | Task management agent |
+| `general` | 1 | Task management agent |
 | `plan` | 1 | Planning agent |
 
 **Note:** Agent mode names may vary based on your `.opencode/agent/` configuration.
@@ -444,7 +444,7 @@ The `modelID` and `providerID` fields in assistant messages track which AI model
 | `claude-sonnet-4-20250514` | anthropic | 117 | 81% | build, code-base-agent, codebase-agent, core, general, plan |
 | `sonic` | opencode | 14 | 10% | build, codebase-agent |
 | `claude-3-5-sonnet-20241022` | anthropic | 8 | 6% | build |
-| `gemini-2.5-flash` | google | 5 | 3% | build, code-base-agent, core, task-manager |
+| `gemini-2.5-flash` | google | 5 | 3% | build, code-base-agent, core, general |
 | `qwen/qwen3-coder` | openrouter | 1 | <1% | core |
 
 ### Provider Distribution
@@ -1432,9 +1432,9 @@ function getCachedSession(sessionID: string) {
 
 ---
 
-## Integration with Validator Plugin
+## Integration with general Plugin
 
-The Agent Validator Plugin (`.opencode/plugin/agent-validator.ts`) provides real-time tracking that complements the session storage:
+The Agent general Plugin (`.opencode/plugin/agent-validator.ts`) provides real-time tracking that complements the session storage:
 
 **Session Storage (Native):**
 - ✅ Persistent across sessions
@@ -1443,7 +1443,7 @@ The Agent Validator Plugin (`.opencode/plugin/agent-validator.ts`) provides real
 - ❌ No real-time access
 - ❌ Requires file system access
 
-**Validator Plugin (Custom):**
+**general Plugin (Custom):**
 - ✅ Real-time tracking
 - ✅ Behavior analysis
 - ✅ Compliance checking
@@ -1451,7 +1451,7 @@ The Agent Validator Plugin (`.opencode/plugin/agent-validator.ts`) provides real
 - ❌ In-memory (not persistent)
 
 **Best Practice:** Use both together:
-1. Validator plugin for real-time monitoring during development
+1. general plugin for real-time monitoring during development
 2. Session storage for historical analysis and evaluation
 
 ---
@@ -1681,7 +1681,7 @@ This foundation enables building robust evaluation frameworks, quality monitorin
 
 ## Related Documentation
 
-- [Agent Validator Plugin Guide](/.opencode/plugin/docs/VALIDATOR_GUIDE.md)
+- [Agent general Plugin Guide](/.opencode/plugin/docs/VALIDATOR_GUIDE.md)
 - [Building Plugins](./building-plugins.md)
 - [How Context Works](./how-context-works.md)
 - [Slash Commands and Subagents](./slash-commands-and-subagents.md)

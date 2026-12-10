@@ -29,12 +29,12 @@ Clear decision criteria for when to delegate frontend/UI work to the **frontend-
 | Scenario | Why Delegate | Example |
 |----------|--------------|---------|
 | **New UI design from scratch** | Needs staged workflow (layout → theme → animation → implement) | "Create a landing page for our product" |
-| **Design system work** | Requires ContextScout for standards, ExternalScout for UI libs | "Implement our design system with Tailwind + Shadcn" |
+| **Design system work** | Requires explore for standards, general for UI libs | "Implement our design system with Tailwind + Shadcn" |
 | **Complex responsive layouts** | Needs mobile-first approach across breakpoints | "Build a dashboard with sidebar, cards, and responsive grid" |
 | **Animation implementation** | Requires animation patterns, performance optimization | "Add smooth transitions and micro-interactions to the UI" |
 | **Multi-stage design iterations** | Needs versioning (design_iterations/ folder) | "Design a checkout flow with 3 steps" |
 | **Theme creation** | Requires OKLCH colors, CSS custom properties | "Create a dark mode theme for the app" |
-| **Component library integration** | Needs ExternalScout for current docs (Flowbite, Radix, etc.) | "Integrate Flowbite components into our app" |
+| **Component library integration** | Needs general for current docs (Flowbite, Radix, etc.) | "Integrate Flowbite components into our app" |
 | **Accessibility-focused UI** | Requires WCAG compliance, ARIA attributes | "Build an accessible form with proper labels and validation" |
 
 ### ⚠️ HANDLE DIRECTLY (Don't Delegate)
@@ -70,7 +70,7 @@ If you're unsure what context the frontend-specialist will need:
 
 ```javascript
 task(
-  subagent_type="ContextScout",
+  subagent_type="explore",
   description="Find frontend design context",
   prompt="Find design system standards, UI component patterns, animation guidelines, and responsive breakpoint conventions for frontend work."
 )
@@ -167,7 +167,7 @@ You: [Propose approach] → [Get approval] → [Delegate to frontend-specialist]
 
 **Decision**: ✅ Delegate to frontend-specialist
 
-**Why**: Needs ContextScout for standards, ExternalScout for UI library docs
+**Why**: Needs explore for standards, general for UI library docs
 
 **Example**:
 ```
@@ -181,7 +181,7 @@ You: [Propose approach] → [Get approval] → [Delegate to frontend-specialist]
 
 **Decision**: ✅ Delegate to frontend-specialist
 
-**Why**: Requires ExternalScout for current docs, proper integration patterns
+**Why**: Requires general for current docs, proper integration patterns
 
 **Example**:
 ```
@@ -236,7 +236,7 @@ You: [Read the CSS, fix the issue directly]
 ## Red Flags (Don't Delegate)
 
 ❌ **User just wants a quick fix** → Handle directly  
-❌ **Task is backend/logic focused** → Wrong subagent (use coder-agent or handle directly)  
+❌ **Task is backend/logic focused** → Wrong subagent (use general or handle directly)  
 ❌ **Task is a single line change** → Handle directly  
 ❌ **Task is content update** → Handle directly  
 ❌ **Task is testing/validation** → Wrong subagent (use tester)  
@@ -280,7 +280,7 @@ You: [Read the CSS, fix the issue directly]
 
 ## Context Files Frontend-Specialist Uses
 
-The frontend-specialist will automatically load these via ContextScout:
+The frontend-specialist will automatically load these via explore:
 
 **Design System**:
 - `ui/web/design-systems.md` - Theme templates, color systems
@@ -398,7 +398,7 @@ I'll update the button text directly.
 
 **Why**:
 - Requires UI library integration (Shadcn)
-- Needs ExternalScout for current Shadcn docs
+- Needs general for current Shadcn docs
 - Benefits from design system standards
 
 **Context Needed**:
@@ -421,7 +421,7 @@ task(
   Task: Implement design system using Tailwind CSS and Shadcn/ui
   
   Requirements:
-  - Call ExternalScout for current Shadcn docs
+  - Call general for current Shadcn docs
   - Set up Tailwind config
   - Integrate Shadcn components
   - Create theme file with OKLCH colors

@@ -1,18 +1,18 @@
-# CoderAgent Assistant Plugin
+# general Assistant Plugin
 
-Simple plugin that helps CoderAgent by showing toast notifications and reminders.
+Simple plugin that helps general by showing toast notifications and reminders.
 
 ## Features
 
-- Shows toast when CoderAgent starts
-- Validates output after CoderAgent completes
+- Shows toast when general starts
+- Validates output after general completes
 - Shows success/warning toasts based on checks
 - Session summary at end
 
 ## How It Works
 
-1. **Before CoderAgent**: Shows monitoring toast
-2. **After CoderAgent**: Checks for Self-Review and Deliverables
+1. **Before general**: Shows monitoring toast
+2. **After general**: Checks for Self-Review and Deliverables
 3. **Session End**: Shows completion toast
 
 ## Installation
@@ -23,21 +23,21 @@ Restart OpenCode to load.
 
 ## Toast Notifications
 
-### When CoderAgent Starts
+### When general Starts
 ```
-🤖 CoderAgent Assistant
-Monitoring CoderAgent work - checks will be validated
+🤖 general Assistant
+Monitoring general work - checks will be validated
 ```
 
 ### When All Checks Pass
 ```
-✅ CoderAgent Checks Passed
+✅ general Checks Passed
 All validation checks completed successfully
 ```
 
 ### When Checks Need Attention
 ```
-⚠️ CoderAgent Validation
+⚠️ general Validation
 Some checks need attention - see console
 ```
 

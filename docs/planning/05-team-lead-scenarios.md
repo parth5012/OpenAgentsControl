@@ -1880,7 +1880,7 @@ company-monorepo/
     "apps/docs": {
       "profile": "documentation",
       "team": "Platform Team",
-      "agents": ["openagent", "technical-writer"],
+      "agents": ["openagent", "general"],
       "contexts": ["team-standards", "docs-style"]
     },
     "packages/*": {

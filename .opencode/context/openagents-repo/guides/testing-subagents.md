@@ -15,19 +15,19 @@
 ### 1. `evals/framework/src/sdk/run-sdk-tests.ts` (~line 336)
 Add to `subagentParentMap`:
 ```typescript
-'contextscout': 'openagent',  // Maps subagent → parent
+'explore': 'openagent',  // Maps subagent → parent
 ```
 
 ### 2. `evals/framework/src/sdk/run-sdk-tests.ts` (~line 414)
 Add to `subagentPathMap`:
 ```typescript
-'contextscout': 'ContextScout',  // Maps name → path
+'explore': 'explore',  // Maps name → path
 ```
 
 ### 3. `evals/framework/src/sdk/test-runner.ts` (~line 238)
 Add to `agentMap`:
 ```typescript
-'contextscout': 'ContextScout.md',  // Maps name → file
+'explore': 'explore.md',  // Maps name → file
 ```
 
 **If missing from ANY map**: Tests will fail with "No test files found" or "Unknown subagent"
@@ -39,13 +39,13 @@ Add to `agentMap`:
 ```bash
 # Test subagent directly (standalone mode)
 cd evals/framework
-npm run eval:sdk -- --subagent=contextscout --pattern="01-test.yaml"
+npm run eval:sdk -- --subagent=explore --pattern="01-test.yaml"
 
 # Test via delegation (integration mode)
-npm run eval:sdk -- --subagent=contextscout --delegate --pattern="01-test.yaml"
+npm run eval:sdk -- --subagent=explore --delegate --pattern="01-test.yaml"
 
 # Debug mode
-npm run eval:sdk -- --subagent=contextscout --pattern="01-test.yaml" --debug
+npm run eval:sdk -- --subagent=explore --pattern="01-test.yaml" --debug
 ```
 
 ---
@@ -56,16 +56,16 @@ npm run eval:sdk -- --subagent=contextscout --pattern="01-test.yaml" --debug
 
 ```bash
 # Check agent file
-cat .opencode/agent/subagents/core/contextscout.md | head -20
+cat .opencode/agent/subagents/core/explore.md | head -20
 
 # Verify frontmatter
-grep -A 5 "^id:" .opencode/agent/subagents/core/contextscout.md
+grep -A 5 "^id:" .opencode/agent/subagents/core/explore.md
 ```
 
 **Expected**:
 ```yaml
-id: contextscout
-name: ContextScout
+id: explore
+name: explore
 category: subagents/core
 type: subagent
 mode: subagent  # ← Will be forced to 'primary' in standalone tests
@@ -78,12 +78,12 @@ mode: subagent  # ← Will be forced to 'primary' in standalone tests
 **Check test config points to correct agent**:
 
 ```bash
-cat evals/agents/ContextScout/config/config.yaml
+cat evals/agents/explore/config/config.yaml
 ```
 
 **Expected**:
 ```yaml
-agent: ContextScout  # ← Full path
+agent: explore  # ← Full path
 model: anthropic/claude-sonnet-4-5
 timeout: 60000
 ```
@@ -96,16 +96,16 @@ timeout: 60000
 
 ```bash
 cd evals/framework
-npm run eval:sdk -- --subagent=ContextScout --pattern="standalone/01-simple-discovery.yaml"
+npm run eval:sdk -- --subagent=explore --pattern="standalone/01-simple-discovery.yaml"
 ```
 
 **What to Look For**:
 ```
 ⚡ Standalone Test Mode
-   Subagent: contextscout
+   Subagent: explore
    Mode: Forced to 'primary' for direct testing
    
-Testing agent: contextscout  # ← Should show subagent name
+Testing agent: explore  # ← Should show subagent name
 ```
 
 ---
@@ -122,7 +122,7 @@ cat evals/results/latest.json | jq '.meta'
 **Expected**:
 ```json
 {
-  "agent": "ContextScout",  // ← Correct agent
+  "agent": "explore",  // ← Correct agent
   "model": "opencode/grok-code-fast",
   "timestamp": "2026-01-07T..."
 }
@@ -130,7 +130,7 @@ cat evals/results/latest.json | jq '.meta'
 
 **Red Flags**:
 - `"agent": "core/openagent"` ← Wrong! OpenAgent is running instead
-- `"agent": "contextscout"` ← Missing category prefix
+- `"agent": "explore"` ← Missing category prefix
 
 ---
 
@@ -143,7 +143,7 @@ cat evals/results/latest.json | jq '.meta'
 cat evals/results/latest.json | jq '.tests[0]' | grep -A 5 "Tool Calls"
 ```
 
-**Expected** (for ContextScout):
+**Expected** (for explore):
 ```
 Tool Calls: 1
 Tools Used: glob
@@ -185,7 +185,7 @@ Agent: OpenAgent
 ```
 
 **Cause**: Used `--agent` instead of `--subagent`  
-**Fix**: Use `--subagent=ContextScout`
+**Fix**: Use `--subagent=explore`
 
 ### Issue 3: Tool Permission Denied
 ```json
@@ -226,7 +226,7 @@ cat evals/results/latest.json | jq '.summary'
 **Best Practice**: Organize by mode
 
 ```
-evals/agents/ContextScout/tests/
+evals/agents/explore/tests/
 ├── standalone/           # Unit tests (--subagent flag)
 │   ├── 01-simple-discovery.yaml
 │   ├── 02-search-test.yaml

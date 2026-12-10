@@ -4,7 +4,7 @@
 
 Session: 20250121-143022-a4f2
 Created: 2025-01-21T14:30:22Z
-For: TaskManager
+For: general
 Status: in_progress
 
 ## Task Overview

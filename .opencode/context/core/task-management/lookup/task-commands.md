@@ -184,11 +184,11 @@ For multi-stage orchestration workflows, use these planning agents before task c
 
 | Agent | Purpose | Output |
 |-------|---------|--------|
-| **ArchitectureAnalyzer** | DDD bounded context identification | `.tmp/architecture/contexts.json` |
-| **StoryMapper** | User journey and story mapping | `.tmp/story-maps/map.json` |
-| **PrioritizationEngine** | RICE/WSJF scoring | `.tmp/backlog/prioritized.json` |
-| **ContractManager** | API contract definition | `.tmp/contracts/{service}.json` |
-| **ADRManager** | Architecture decision records | `docs/adr/` |
+| **general** | DDD bounded context identification | `.tmp/architecture/contexts.json` |
+| **general** | User journey and story mapping | `.tmp/story-maps/map.json` |
+| **general** | RICE/WSJF scoring | `.tmp/backlog/prioritized.json` |
+| **general** | API contract definition | `.tmp/contracts/{service}.json` |
+| **general** | Architecture decision records | `docs/adr/` |
 
 These agents populate enhanced schema fields (bounded_context, contracts, related_adrs, rice_score, etc.) automatically.
 

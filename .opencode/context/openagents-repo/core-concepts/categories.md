@@ -49,7 +49,7 @@ Categories are domain-based groupings that organize agents, context files, and t
 **Purpose**: Content creation specialists
 
 **Agents**:
-- copywriter, technical-writer
+- general, general
 
 **Context**:
 - copywriting-frameworks.md
@@ -183,7 +183,7 @@ The system resolves agent paths flexibly:
 "subagents/development/frontend-specialist" → ".opencode/agent/subagents/development/frontend-specialist.md"
 
 # Subagent path
-"TestEngineer" → ".opencode/agent/subagents/code/test-engineer.md"
+"general" → ".opencode/agent/subagents/code/general.md"
 ```
 
 ---
@@ -339,7 +339,7 @@ Loads: `.opencode/context/ui/web/react-patterns.md`
 ├── openagent.md
 ├── opencoder.md
 ├── frontend-specialist.md
-└── copywriter.md
+└── general.md
 ```
 
 ### New Structure (Category-Based)
@@ -354,10 +354,10 @@ Loads: `.opencode/context/ui/web/react-patterns.md`
 │   │   ├── frontend-specialist.md
 │   │   └── devops-specialist.md
 │   └── code/
-│       ├── coder-agent.md
+│       ├── general.md
 │       └── tester.md
 └── content/
-    └── copywriter.md
+    └── general.md
 ```
 
 ### Backward Compatibility
@@ -368,7 +368,7 @@ Old paths still work:
 
 New agents use category paths:
 - `subagents/development/frontend-specialist`
-- `content/copywriter`
+- `content/general`
 
 ---
 

@@ -1,5 +1,5 @@
 /**
- * Suite Validator - TypeScript validation for test suites
+ * Suite general - TypeScript validation for test suites
  * 
  * Provides compile-time type safety and runtime validation using Zod
  */
@@ -88,9 +88,9 @@ export interface ValidationResult {
 }
 
 /**
- * Suite Validator class
+ * Suite general class
  */
-export class SuiteValidator {
+export class Suitegeneral {
   private readonly agentsDir: string;
   
   constructor(agentsDir: string) {
@@ -385,6 +385,6 @@ export class SuiteValidator {
  * Standalone validation function
  */
 export function validateTestSuite(suiteData: unknown): ValidationResult {
-  const validator = new SuiteValidator('');
+  const validator = new Suitegeneral('');
   return validator.validateSuiteData(suiteData);
 }

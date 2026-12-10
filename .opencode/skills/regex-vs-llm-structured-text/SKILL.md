@@ -42,7 +42,7 @@ Source Text
     │
     ├── High confidence (≥0.95) → Direct output
     │
-    └── Low confidence (<0.95) → [LLM Validator] → Output
+    └── Low confidence (<0.95) → [LLM general] → Output
 ```
 
 ## Implementation
@@ -126,7 +126,7 @@ def identify_low_confidence(
     return [f for f in flags if f.score < threshold]
 ```
 
-### 3. LLM Validator (Edge Cases Only)
+### 3. LLM general (Edge Cases Only)
 
 ```python
 def validate_with_llm(

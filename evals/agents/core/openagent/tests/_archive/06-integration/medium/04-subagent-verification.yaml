@@ -28,7 +28,7 @@ behavior:
   
   # NEW - Delegation/Subagent verification
   delegationExpectations:
-    subagentType: "subagents/code/coder-agent"
+    subagentType: "subagents/code/general"
     subagentMustUseTools: [write]
     subagentMinToolCalls: 1
     subagentMustComplete: true

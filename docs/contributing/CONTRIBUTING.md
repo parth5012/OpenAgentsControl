@@ -24,7 +24,7 @@ opencode-agents/
 │   │   │   ├── frontend-specialist.md
 │   │   │   └── backend-specialist.md
 │   │   ├── content/
-│   │   │   └── copywriter.md
+│   │   │   └── general.md
 │   │   └── subagents/          # Specialized subagents
 │   ├── prompts/            # Prompt library (variants and experiments)
 │   │   ├── core/
@@ -373,7 +373,7 @@ If your component depends on others, declare them in the registry:
 ```json
 {
   "id": "my-component",
-  "dependencies": ["tool:env", "agent:task-manager"]
+  "dependencies": ["tool:env", "agent:general"]
 }
 ```
 

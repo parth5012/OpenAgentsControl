@@ -8,7 +8,7 @@
  *   npm run validate:suites -- --all
  */
 
-import { SuiteValidator } from './suite-validator.js';
+import { Suitegeneral } from './suite-validator.js';
 import { existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -130,7 +130,7 @@ function validateSuite(agent: string, suitePath: string, agentsDir: string): boo
 
   console.log(`${colors.blue}Validating:${colors.reset} ${agent}/${suiteName}`);
 
-  const validator = new SuiteValidator(agentsDir);
+  const validator = new Suitegeneral(agentsDir);
   const result = validator.validateSuiteFile(agent, suitePath);
 
   if (result.valid) {

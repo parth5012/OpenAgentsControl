@@ -79,17 +79,17 @@ describe('Multi-Agent Logging Integration', () => {
     logger.logSessionStart('ses_root', 'openagent');
     logger.logMessage('ses_root', 'user', 'Build a feature');
     
-    // Delegate to task-manager
-    const del1 = logger.logDelegation('ses_root', 'task-manager', 'Break down feature');
-    logger.logSessionStart('ses_level1', 'task-manager', 'ses_root');
+    // Delegate to general
+    const del1 = logger.logDelegation('ses_root', 'general', 'Break down feature');
+    logger.logSessionStart('ses_level1', 'general', 'ses_root');
     logger.logChildLinked(del1, 'ses_level1');
     
-    // Level 1: task-manager delegates to coder-agent
-    const del2 = logger.logDelegation('ses_level1', 'coder-agent', 'Implement subtask');
-    logger.logSessionStart('ses_level2', 'coder-agent', 'ses_level1');
+    // Level 1: general delegates to general
+    const del2 = logger.logDelegation('ses_level1', 'general', 'Implement subtask');
+    logger.logSessionStart('ses_level2', 'general', 'ses_level1');
     logger.logChildLinked(del2, 'ses_level2');
     
-    // Level 2: coder-agent works
+    // Level 2: general works
     logger.logMessage('ses_level2', 'assistant', 'Implementing...');
     logger.logToolCall('ses_level2', 'write', { filePath: '/path/to/file.ts' });
     logger.logSessionComplete('ses_level2');

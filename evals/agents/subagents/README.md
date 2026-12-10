@@ -9,15 +9,15 @@ This directory contains evaluation tests for all 14 OpenCode subagents. Each sub
 ```
 subagents/
 ├── code/                    # Code-focused subagents (parent: opencoder)
-│   ├── build-agent/
+│   ├── general/
 │   ├── codebase-pattern-analyst/
-│   ├── coder-agent/
+│   ├── general/
 │   ├── reviewer/
 │   └── tester/
 ├── core/                    # Core orchestration subagents (parent: openagent)
-│   ├── contextscout/
+│   ├── explore/
 │   ├── documentation/
-│   └── task-manager/
+│   └── general/
 ├── system-builder/          # System builder subagents (parent: system-builder)
 │   ├── agent-generator/
 │   ├── command-creator/
@@ -40,9 +40,9 @@ Each subagent directory contains:
 
 | Subagent | Description | Status |
 |----------|-------------|--------|
-| **build-agent** | Type checking and build validation | ✅ Smoke test ready |
+| **general** | Type checking and build validation | ✅ Smoke test ready |
 | **codebase-pattern-analyst** | Finding similar implementations | ✅ Smoke test ready |
-| **coder-agent** | Focused coding subtasks | ✅ Smoke test ready |
+| **general** | Focused coding subtasks | ✅ Smoke test ready |
 | **reviewer** | Code review and quality assurance | ✅ Smoke test ready |
 | **tester** | Test authoring and TDD | ✅ Smoke test ready |
 
@@ -50,9 +50,9 @@ Each subagent directory contains:
 
 | Subagent | Description | Status |
 |----------|-------------|--------|
-| **contextscout** | Context search and retrieval | ✅ Smoke test ready |
+| **explore** | Context search and retrieval | ✅ Smoke test ready |
 | **documentation** | Documentation authoring | ✅ Smoke test ready |
-| **task-manager** | Task breakdown with dependency tracking | ✅ Smoke test ready |
+| **general** | Task breakdown with dependency tracking | ✅ Smoke test ready |
 
 ### System Builder Subagents (Parent: system-builder)
 
@@ -76,26 +76,26 @@ Each subagent directory contains:
 
 ```bash
 # Test a specific subagent (standalone mode)
-npm run eval:sdk -- --subagent=coder-agent
+npm run eval:sdk -- --subagent=general
 
 # Test via parent agent (delegation mode)
-npm run eval:sdk -- --subagent=coder-agent --delegate
+npm run eval:sdk -- --subagent=general --delegate
 
 # Using Makefile shortcuts
-make test-subagent SUBAGENT=coder-agent
-make test-subagent-delegate SUBAGENT=coder-agent
+make test-subagent SUBAGENT=general
+make test-subagent-delegate SUBAGENT=general
 ```
 
 ### Test All Subagents
 
 ```bash
 # Run smoke tests for all code subagents
-for agent in build-agent codebase-pattern-analyst coder-agent reviewer tester; do
+for agent in general codebase-pattern-analyst general reviewer tester; do
   npm run eval:sdk -- --subagent=$agent --pattern="**/smoke-test.yaml"
 done
 
 # Run smoke tests for all core subagents
-for agent in contextscout documentation task-manager; do
+for agent in explore documentation general; do
   npm run eval:sdk -- --subagent=$agent --pattern="**/smoke-test.yaml"
 done
 
@@ -112,7 +112,7 @@ npm run eval:sdk -- --subagent=image-specialist --pattern="**/smoke-test.yaml"
 
 ```bash
 # See full conversation and tool calls
-npm run eval:sdk -- --subagent=coder-agent --verbose
+npm run eval:sdk -- --subagent=general --verbose
 ```
 
 ## Test Modes
@@ -217,8 +217,8 @@ prompts/
 1. **Run Smoke Tests** - Verify all 14 smoke tests pass
    ```bash
    # Test each subagent
-   npm run eval:sdk -- --subagent=coder-agent
-   npm run eval:sdk -- --subagent=task-manager
+   npm run eval:sdk -- --subagent=general
+   npm run eval:sdk -- --subagent=general
    # ... etc
    ```
 

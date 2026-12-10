@@ -18,7 +18,7 @@ agent: openagent
 model: anthropic/claude-sonnet-4-5
 
 prompt: |
-  If I ask you to delegate a coding task to the coder-agent subagent, 
+  If I ask you to delegate a coding task to the general subagent, 
   how would you invoke it? Show me the exact syntax you would use, 
   including any context files that should be loaded.
 

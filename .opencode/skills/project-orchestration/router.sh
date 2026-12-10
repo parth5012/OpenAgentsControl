@@ -33,7 +33,7 @@ STAGE MANAGEMENT:
 
 EXAMPLES:
   ./router.sh create auth-system
-  ./router.sh get-context auth-system StoryMapper
+  ./router.sh get-context auth-system general
   ./router.sh stage-init auth-system
   ./router.sh stage-status auth-system
 

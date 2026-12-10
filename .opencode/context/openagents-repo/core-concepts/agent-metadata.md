@@ -74,7 +74,7 @@ permission: {...}
       "tags": ["development", "coding", "implementation"],
       "dependencies": [
         "subagent:documentation",
-        "subagent:coder-agent",
+        "subagent:general",
         "context:core/standards/code"
       ]
     }
@@ -283,7 +283,7 @@ The registry.json entry contains merged data:
   "tags": ["development", "coding", "implementation"],
   "dependencies": [
     "subagent:documentation",
-    "subagent:coder-agent",
+    "subagent:general",
     "context:core/standards/code"
   ]
 }

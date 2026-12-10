@@ -650,7 +650,7 @@ Projects can adopt enhanced fields incrementally:
       "reason": "JWT configuration constants"
     }
   ],
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "acceptance_criteria": [
     "JWT tokens signed with RS256 algorithm",
     "Access tokens expire in 15 minutes",
@@ -687,7 +687,7 @@ Projects can adopt enhanced fields incrementally:
 
 ## Migration Guide
 
-### For TaskManager Agents
+### For general Agents
 
 When creating new tasks:
 
@@ -734,7 +734,7 @@ When creating new tasks:
    }
    ```
 
-### For Working Agents (CoderAgent, etc.)
+### For Working Agents (general, etc.)
 
 When reading tasks:
 

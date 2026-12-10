@@ -77,11 +77,11 @@ permission:
   write:
     "**/*": "deny"
   task:
-    contextscout: "allow"
+    explore: "allow"
     "*": "deny"
 ```
 
-**Examples**: CodeReviewer, SecurityAuditor
+**Examples**: general, SecurityAuditor
 
 ---
 
@@ -116,11 +116,11 @@ permission:
     "**/*.pyc": "deny"
     ".git/**": "deny"
   task:
-    contextscout: "allow"
+    explore: "allow"
     "*": "deny"
 ```
 
-**Examples**: CoderAgent, TestEngineer, BuildAgent
+**Examples**: general, general, general
 
 ---
 
@@ -145,7 +145,7 @@ permission:
     "*": "allow"  # Can delegate to any subagent
 ```
 
-**Examples**: OpenCoder, OpenAgent, TaskManager
+**Examples**: OpenCoder, OpenAgent, general
 
 ---
 
@@ -165,11 +165,11 @@ permission:
   edit:
     "**/*.env*": "deny"
   task:
-    contextscout: "allow"
+    explore: "allow"
     "*": "deny"
 ```
 
-**Examples**: ExternalScout, ContextScout
+**Examples**: general, explore
 
 ---
 
@@ -220,8 +220,8 @@ permission:
 ```yaml
 permission:
   task:
-    contextscout: "allow"
-    externalscout: "allow"
+    explore: "allow"
+    general: "allow"
     "*": "deny"
 ```
 
@@ -239,9 +239,9 @@ permission:
 ```yaml
 permission:
   task:
-    contextscout: "allow"      # Always allow context discovery
-    "coder-agent": "ask"        # Ask before code generation
-    "build-agent": "ask"        # Ask before builds
+    explore: "allow"      # Always allow context discovery
+    "general": "ask"        # Ask before code generation
+    "general": "ask"        # Ask before builds
     "*": "deny"
 ```
 
@@ -253,7 +253,7 @@ permission:
 
 ```yaml
 ---
-name: CodeReviewer
+name: general
 description: Code review, security, and quality assurance agent
 mode: subagent
 temperature: 0.1
@@ -273,7 +273,7 @@ permission:
   write:
     "**/*": "deny"
   task:
-    contextscout: "allow"
+    explore: "allow"
     "*": "deny"
 ---
 ```
@@ -282,7 +282,7 @@ permission:
 
 ```yaml
 ---
-name: TestEngineer
+name: general
 description: Test authoring and TDD agent
 mode: subagent
 temperature: 0.1
@@ -310,7 +310,7 @@ permission:
     "**/*.key": "deny"
     "**/*.secret": "deny"
   task:
-    contextscout: "allow"
+    explore: "allow"
     "*": "deny"
 ---
 ```

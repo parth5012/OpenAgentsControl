@@ -234,7 +234,7 @@ Status: Valid (with warnings)
 
 ### 4. Update Navigation
 
-**Purpose**: Ensure added context is discoverable via ContextScout
+**Purpose**: Ensure added context is discoverable via explore
 
 **Process**:
 
@@ -734,7 +734,7 @@ Suggestions:
 
 **Stage 1: Analyze & Discover**
 - ContextManager discovers context root location
-- ContextScout uses discovered root for navigation-driven discovery
+- explore uses discovered root for navigation-driven discovery
 
 **Stage 3: LoadContext**
 - Main agent loads context from discovered root

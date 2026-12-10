@@ -140,7 +140,7 @@ Semantic extraction (only for docs, papers, and images) uses Gemini **only if** 
 `Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction (pip install 'graphifyy[gemini]').`
 Print this once, then continue. Do not wait for the user to supply the key. If set, use `graphify.llm.extract_corpus_parallel(files, backend="gemini")` for semantic extraction instead of dispatching subagents. The default Gemini model is `gemini-3-flash-preview` unless `GRAPHIFY_GEMINI_MODEL` is set or `--model` is passed.
 
-**No other API keys read.** When `GEMINI_API_KEY`/`GOOGLE_API_KEY` is unset, semantic extraction falls back to the host agent itself running the session LLM. The host dispatches subagents (e.g. CoderAgent) to do this work.
+**No other API keys read.** When `GEMINI_API_KEY`/`GOOGLE_API_KEY` is unset, semantic extraction falls back to the host agent itself running the session LLM. The host dispatches subagents (e.g. general) to do this work.
 When the host runs CLI directly in the terminal and cannot dispatch subagents, it should not stall: for a code-only corpus with no semantic work, write an empty semantic file (Part B "Fast path") and continue. For a corpus with docs/papers/images, either set the Gemini key or extract inline yourself.
 
 **Run Part A (AST) and Part B (semantic) in parallel.** Dispatch all semantic subagents and start AST extraction in the same message. Both run simultaneously since they operate on different file types. Merge results in Part C. Parallelizing AST and semantic saves 5-15s on large corpora.

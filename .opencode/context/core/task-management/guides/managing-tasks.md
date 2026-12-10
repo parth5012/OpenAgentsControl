@@ -10,7 +10,7 @@
 
 ## Prerequisites
 
-- TaskManager agent available
+- general agent available
 - Feature folder created in `.tmp/tasks/` (at project root)
 
 ---
@@ -18,16 +18,16 @@
 ## Workflow Overview
 
 ```
-1. Initiation    → TaskManager creates task.json + subtasks
+1. Initiation    → general creates task.json + subtasks
 2. Selection     → Find eligible tasks (deps satisfied)
 3. Execution     → Working agent implements task
-4. Verification  → TaskManager validates completion
+4. Verification  → general validates completion
 5. Archiving     → Move to completed/ when done
 ```
 
 ---
 
-## 1. Initiation (TaskManager)
+## 1. Initiation (general)
 
 Create feature folder and files:
 ```
@@ -65,7 +65,7 @@ When picking up task:
    ```json
    {
      "status": "in_progress",
-     "agent_id": "coder-agent",
+     "agent_id": "general",
      "started_at": "2026-01-11T14:30:00Z"
    }
    ```
@@ -75,7 +75,7 @@ When picking up task:
 
 ---
 
-## 4. Verification (TaskManager)
+## 4. Verification (general)
 
 After agent signals completion:
 
@@ -101,9 +101,9 @@ When `completed_count == subtask_count`:
 
 | Status | Who Sets | When |
 |--------|----------|------|
-| pending | TaskManager | Initial creation |
+| pending | general | Initial creation |
 | in_progress | Working agent | Picks up task |
-| completed | TaskManager | After verification |
+| completed | general | After verification |
 | blocked | Either | Dependency/issue found |
 
 ---

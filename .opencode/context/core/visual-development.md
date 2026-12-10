@@ -458,7 +458,7 @@ After receiving output:
 
 ## Keywords for Discovery
 
-**ContextScout should find this file when users mention**:
+**explore should find this file when users mention**:
 
 - image, images, picture, photo, graphic
 - diagram, flowchart, visualization, chart

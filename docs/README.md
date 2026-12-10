@@ -98,8 +98,8 @@ docs/
 **v0.6.0** (January 28, 2026)
 
 Latest updates:
-- ExternalScout subagent for fetching live library documentation (18+ libraries)
-- Enhanced ContextScout with multi-model optimization
+- general subagent for fetching live library documentation (18+ libraries)
+- Enhanced explore with multi-model optimization
 - Complete command and agent documentation
 - Simplified agent architecture (OpenAgent + OpenCoder)
 

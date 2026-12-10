@@ -8,7 +8,7 @@
 
 **8 Stages**: Architecture Decomposition → Story Mapping → Prioritization → Enhanced Task Breakdown → Contract Definition → Parallel Execution → Integration & Validation → Release & Learning
 
-**Key Agents**: OpenCoder (orchestrator), TaskManager, BatchExecutor, CoderAgent, ContextScout, ExternalScout
+**Key Agents**: OpenCoder (orchestrator), general, general, general, explore, general
 
 **When to Use**: Complex features requiring multi-agent coordination, parallel execution, and systematic integration
 
@@ -66,7 +66,7 @@ Stage 8: Release & Learning
 
 **Primary Agent**: OpenCoder (orchestrator)
 
-**Supporting Agents**: ContextScout (for architectural patterns)
+**Supporting Agents**: explore (for architectural patterns)
 
 ### Process
 
@@ -112,7 +112,7 @@ Stage 8: Release & Learning
 
 **Primary Agent**: OpenCoder (orchestrator)
 
-**Supporting Agents**: ContextScout (for user journey patterns)
+**Supporting Agents**: explore (for user journey patterns)
 
 ### Process
 
@@ -200,9 +200,9 @@ Stage 8: Release & Learning
 
 **Goal**: Transform stories into atomic, executable tasks with clear dependencies
 
-**Primary Agent**: TaskManager
+**Primary Agent**: general
 
-**Supporting Agents**: ContextScout (for standards), ExternalScout (for library docs)
+**Supporting Agents**: explore (for standards), general (for library docs)
 
 ### Process
 
@@ -262,7 +262,7 @@ Stage 8: Release & Learning
   "status": "pending",
   "depends_on": [],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": ["standards for this task"],
   "reference_files": ["source files for this task"],
   "acceptance_criteria": ["criterion 1", "criterion 2"],
@@ -289,7 +289,7 @@ Stage 8: Release & Learning
 
 **Primary Agent**: OpenCoder (orchestrator)
 
-**Supporting Agents**: CoderAgent (for contract implementation)
+**Supporting Agents**: general (for contract implementation)
 
 ### Process
 
@@ -362,9 +362,9 @@ export type UserRole = 'admin' | 'user' | 'guest';
 
 **Goal**: Execute independent tasks simultaneously to maximize throughput
 
-**Primary Agent**: BatchExecutor
+**Primary Agent**: general
 
-**Supporting Agents**: CoderAgent (for implementation), ContextScout, ExternalScout
+**Supporting Agents**: general (for implementation), explore, general
 
 ### Process
 
@@ -374,8 +374,8 @@ export type UserRole = 'admin' | 'user' | 'guest';
    - Check for deliverable conflicts
 
 2. **Execute Batch**
-   - Delegate all tasks simultaneously to CoderAgent
-   - Each CoderAgent:
+   - Delegate all tasks simultaneously to general
+   - Each general:
      - Loads context
      - Implements deliverables
      - Runs self-review
@@ -394,14 +394,14 @@ export type UserRole = 'admin' | 'user' | 'guest';
 ### Batch Execution Flow
 
 ```
-BatchExecutor receives: Batch 1 [tasks 01, 02, 03]
+general receives: Batch 1 [tasks 01, 02, 03]
          ↓
     Validates parallel safety
          ↓
     ┌────────────┬────────────┬────────────┐
     │            │            │            │
     ▼            ▼            ▼            ▼
-CoderAgent   CoderAgent   CoderAgent
+general   general   general
 (Task 01)    (Task 02)    (Task 03)
     │            │            │
     │ Implement  │ Implement  │ Implement
@@ -412,14 +412,14 @@ CoderAgent   CoderAgent   CoderAgent
                  ↓
          All tasks complete
                  ↓
-    BatchExecutor verifies and reports
+    general verifies and reports
 ```
 
-### CoderAgent Workflow (per task)
+### general Workflow (per task)
 
-1. **Load Context** (ContextScout if needed)
+1. **Load Context** (explore if needed)
 2. **Load Reference Files** (study existing patterns)
-3. **Check External Packages** (ExternalScout if needed)
+3. **Check External Packages** (general if needed)
 4. **Update Status** to `in_progress`
 5. **Implement Deliverables** (following standards)
 6. **Self-Review Loop**:
@@ -428,7 +428,7 @@ CoderAgent   CoderAgent   CoderAgent
    - Acceptance criteria check
    - External library verification
 7. **Mark Complete** via task-cli.ts
-8. **Report Completion** to BatchExecutor
+8. **Report Completion** to general
 
 ### Outputs
 
@@ -452,7 +452,7 @@ CoderAgent   CoderAgent   CoderAgent
 
 **Primary Agent**: OpenCoder (orchestrator)
 
-**Supporting Agents**: CoderAgent (for integration code), TestEngineer (for validation)
+**Supporting Agents**: general (for integration code), general (for validation)
 
 ### Process
 
@@ -550,7 +550,7 @@ CoderAgent   CoderAgent   CoderAgent
 - Progress tracking
 - Issue resolution
 
-### TaskManager
+### general
 
 **Stages**: Stage 4 (Enhanced Task Breakdown)
 
@@ -561,7 +561,7 @@ CoderAgent   CoderAgent   CoderAgent
 - Parallel batch identification
 - Task validation
 
-### BatchExecutor
+### general
 
 **Stages**: Stage 6 (Parallel Execution)
 
@@ -571,7 +571,7 @@ CoderAgent   CoderAgent   CoderAgent
 - Completion monitoring
 - Batch status reporting
 
-### CoderAgent
+### general
 
 **Stages**: Stage 5 (Contract Definition), Stage 6 (Parallel Execution), Stage 7 (Integration)
 
@@ -581,7 +581,7 @@ CoderAgent   CoderAgent   CoderAgent
 - Deliverable creation
 - Task completion marking
 
-### ContextScout
+### explore
 
 **Stages**: All (supporting)
 
@@ -591,7 +591,7 @@ CoderAgent   CoderAgent   CoderAgent
 - Pattern identification
 - Documentation finding
 
-### ExternalScout
+### general
 
 **Stages**: Stage 4, Stage 6 (supporting)
 
@@ -644,9 +644,9 @@ CoderAgent   CoderAgent   CoderAgent
 **Location**: `.opencode/agent/subagents/core/`
 
 **Files**:
-- `task-manager.md` — TaskManager configuration
-- `batch-executor.md` — BatchExecutor configuration
-- `coder-agent.md` — CoderAgent configuration
+- `general.md` — general configuration
+- `general.md` — general configuration
+- `general.md` — general configuration
 
 ---
 
@@ -659,7 +659,7 @@ CoderAgent   CoderAgent   CoderAgent
 
 ┌──────────────────────────────────────────────────────────────────────┐
 │ Stage 1: Architecture Decomposition                                  │
-│ Agent: OpenCoder + ContextScout                                      │
+│ Agent: OpenCoder + explore                                      │
 │ Output: Component boundaries, integration points                     │
 └──────────────────────────────────────────────────────────────────────┘
                               ↓
@@ -677,19 +677,19 @@ CoderAgent   CoderAgent   CoderAgent
                               ↓
 ┌──────────────────────────────────────────────────────────────────────┐
 │ Stage 4: Enhanced Task Breakdown                                     │
-│ Agent: TaskManager + ContextScout + ExternalScout                   │
+│ Agent: general + explore + general                   │
 │ Output: task.json, subtask_NN.json files, parallel batches          │
 └──────────────────────────────────────────────────────────────────────┘
                               ↓
 ┌──────────────────────────────────────────────────────────────────────┐
 │ Stage 5: Contract Definition                                         │
-│ Agent: OpenCoder + CoderAgent                                        │
+│ Agent: OpenCoder + general                                        │
 │ Output: TypeScript interfaces, API contracts, schemas                │
 └──────────────────────────────────────────────────────────────────────┘
                               ↓
 ┌──────────────────────────────────────────────────────────────────────┐
 │ Stage 6: Parallel Execution                                          │
-│ Agent: BatchExecutor → CoderAgent (multiple simultaneous)            │
+│ Agent: general → general (multiple simultaneous)            │
 │                                                                       │
 │  Batch 1: [Task 01, 02, 03] ──→ Execute in parallel                 │
 │           ↓                                                           │
@@ -702,7 +702,7 @@ CoderAgent   CoderAgent   CoderAgent
                               ↓
 ┌──────────────────────────────────────────────────────────────────────┐
 │ Stage 7: Integration & Validation                                    │
-│ Agent: OpenCoder + CoderAgent + TestEngineer                        │
+│ Agent: OpenCoder + general + general                        │
 │ Output: Integrated system, test results, validation report           │
 └──────────────────────────────────────────────────────────────────────┘
                               ↓
@@ -796,16 +796,16 @@ export interface AuthResult {
 ### Stage 6: Parallel Execution
 
 **Batch 1 Execution**:
-- BatchExecutor delegates tasks 01, 02, 03 to three CoderAgents
+- general delegates tasks 01, 02, 03 to three generals
 - All execute simultaneously
 - All complete and mark status
-- BatchExecutor verifies and reports
+- general verifies and reports
 
 **Batch 2 Execution**:
-- BatchExecutor delegates tasks 04, 05 to two CoderAgents
+- general delegates tasks 04, 05 to two generals
 - Both execute simultaneously
 - Both complete and mark status
-- BatchExecutor verifies and reports
+- general verifies and reports
 
 ### Stage 7: Integration & Validation
 

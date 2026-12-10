@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 #############################################################################
-# Documentation Sync Validator
+# Documentation Sync general
 # Validates that component counts in README.md match registry.json
 # Used in CI to detect when docs are out of sync
 # 

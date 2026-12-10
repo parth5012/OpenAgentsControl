@@ -24,7 +24,7 @@
  *   --no-evaluators      Skip running evaluators (faster)
  *   --core               Run core test suite only (7 tests, ~5-8 min)
  *   --agent=AGENT        Run tests for specific agent (openagent, opencoder)
- *   --subagent=NAME      Test a subagent (coder-agent, tester, reviewer, etc.)
+ *   --subagent=NAME      Test a subagent (general, tester, reviewer, etc.)
  *                        Default: Standalone mode (forces mode: primary)
  *   --delegate           Test subagent via parent delegation (requires --subagent)
  *                        Uses appropriate parent agent (opencoder, openagent, etc.)
@@ -39,7 +39,7 @@ import { TestRunner } from './test-runner.js';
 import { loadTestCase, loadTestCases } from './test-case-loader.js';
 import { ResultSaver } from './result-saver.js';
 import { PromptManager } from './prompt-manager.js';
-import { SuiteValidator } from './suite-validator.js';
+import { Suitegeneral } from './suite-validator.js';
 import { globSync } from 'glob';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -327,24 +327,24 @@ async function main() {
     // Map subagents to their parent agents for delegation testing
     const subagentParentMap: Record<string, string> = {
       // Code subagents → opencoder
-      'coder-agent': 'opencoder',
-      'CoderAgent': 'opencoder',
+      'general': 'opencoder',
+      'general': 'opencoder',
       'tester': 'opencoder',
-      'TestEngineer': 'opencoder',
+      'general': 'opencoder',
       'reviewer': 'opencoder',
-      'CodeReviewer': 'opencoder',
-      'build-agent': 'opencoder',
-      'BuildAgent': 'opencoder',
+      'general': 'opencoder',
+      'general': 'opencoder',
+      'general': 'opencoder',
       'codebase-pattern-analyst': 'opencoder',
       'PatternAnalyst': 'opencoder',
       
       // Core subagents → openagent
-      'task-manager': 'openagent',
-      'TaskManager': 'openagent',
+      'general': 'openagent',
+      'general': 'openagent',
       'documentation': 'openagent',
-      'DocWriter': 'openagent',
-      'contextscout': 'openagent',
-      'ContextScout': 'openagent',
+      'general': 'openagent',
+      'explore': 'openagent',
+      'explore': 'openagent',
       
       // System-builder subagents → system-builder
       'agent-generator': 'system-builder',
@@ -371,9 +371,9 @@ async function main() {
         console.error(`❌ Error: Unknown subagent '${args.subagent}'`);
         console.error('\n📋 Available subagents:');
         console.error('\n  Code subagents (parent: opencoder):');
-        console.error('    - CoderAgent, TestEngineer, CodeReviewer, BuildAgent, PatternAnalyst');
+        console.error('    - general, general, general, general, PatternAnalyst');
         console.error('\n  Core subagents (parent: openagent):');
-        console.error('    - TaskManager, DocWriter, ContextScout');
+        console.error('    - general, general, explore');
         console.error('\n  System-builder subagents (parent: system-builder):');
         console.error('    - AgentGenerator, CommandCreator, ContextOrganizer');
         console.error('    - DomainAnalyzer, WorkflowDesigner');
@@ -407,7 +407,7 @@ async function main() {
    * Resolve agent path to support both old and new directory structures
    * Old: agents/openagent/tests
    * New: agents/core/openagent/tests
-   * Subagents: agents/subagents/code/coder-agent/tests
+   * Subagents: agents/subagents/code/general/tests
    */
   const resolveAgentTestDir = (agent: string): string => {
     // Map old agent names to new category-based paths
@@ -417,7 +417,7 @@ async function main() {
       'opencoder': 'core/opencoder',
       'OpenCoder': 'core/opencoder',
       'system-builder': 'meta/system-builder',
-      'OpenSystemBuilder': 'meta/system-builder',
+      'general': 'meta/system-builder',
       'codebase-agent': 'development/codebase-agent',
       'OpenCodebaseAgent': 'development/codebase-agent',
       'devops-specialist': 'development/devops-specialist',
@@ -426,36 +426,36 @@ async function main() {
       'OpenFrontendSpecialist': 'development/frontend-specialist',
       'backend-specialist': 'development/backend-specialist',
       'OpenBackendSpecialist': 'development/backend-specialist',
-      'technical-writer': 'content/technical-writer',
-      'OpenTechnicalWriter': 'content/technical-writer',
-      'copywriter': 'content/copywriter',
-      'OpenCopywriter': 'content/copywriter',
+      'general': 'content/general',
+      'general': 'content/general',
+      'general': 'content/general',
+      'general': 'content/general',
       'data-analyst': 'data/data-analyst',
       'OpenDataAnalyst': 'data/data-analyst',
-      'repo-manager': 'meta/repo-manager',
-      'OpenRepoManager': 'meta/repo-manager',
+      'general': 'meta/general',
+      'general': 'meta/general',
     };
     
     // Map subagent names to their full paths
     const subagentPathMap: Record<string, string> = {
       // Code subagents
-      'coder-agent': 'subagents/code/coder-agent',
-      'CoderAgent': 'subagents/code/coder-agent',
+      'general': 'subagents/code/general',
+      'general': 'subagents/code/general',
       'tester': 'subagents/code/tester',
-      'TestEngineer': 'subagents/code/tester',
+      'general': 'subagents/code/tester',
       'reviewer': 'subagents/code/reviewer',
-      'CodeReviewer': 'subagents/code/reviewer',
-      'build-agent': 'subagents/code/build-agent',
-      'BuildAgent': 'subagents/code/build-agent',
+      'general': 'subagents/code/reviewer',
+      'general': 'subagents/code/general',
+      'general': 'subagents/code/general',
       'codebase-pattern-analyst': 'subagents/code/codebase-pattern-analyst',
       'PatternAnalyst': 'subagents/code/codebase-pattern-analyst',
       // Core subagents
-      'task-manager': 'subagents/core/task-manager',
-      'TaskManager': 'subagents/core/task-manager',
+      'general': 'subagents/core/general',
+      'general': 'subagents/core/general',
       'documentation': 'subagents/core/documentation',
-      'DocWriter': 'subagents/core/documentation',
-      'contextscout': 'subagents/core/contextscout',
-      'ContextScout': 'subagents/core/contextscout',
+      'general': 'subagents/core/documentation',
+      'explore': 'subagents/core/explore',
+      'explore': 'subagents/core/explore',
       // System-builder subagents
       'agent-generator': 'subagents/system-builder/agent-generator',
       'AgentGenerator': 'subagents/system-builder/agent-generator',
@@ -507,14 +507,14 @@ async function main() {
   if (args.suite && agentToTest) {
     console.log(`🎯 Loading test suite: ${args.suite}\n`);
     
-    const suiteValidator = new SuiteValidator(agentsDir);
+    const suitegeneral = new Suitegeneral(agentsDir);
     
     try {
       // Load suite definition
-      const suite = suiteValidator.loadSuite(agentToTest, args.suite);
+      const suite = suitegeneral.loadSuite(agentToTest, args.suite);
       
       // Validate suite
-      const validation = suiteValidator.validateSuite(agentToTest, suite);
+      const validation = suitegeneral.validateSuite(agentToTest, suite);
       
       if (!validation.valid) {
         console.error('❌ Suite validation failed:\n');
@@ -538,7 +538,7 @@ async function main() {
       }
       
       // Get test paths from suite
-      testFiles = suiteValidator.getTestPaths(agentToTest, suite);
+      testFiles = suitegeneral.getTestPaths(agentToTest, suite);
       
       console.log(`✅ Suite validated: ${suite.name}`);
       console.log(`   Tests: ${suite.totalTests}`);
@@ -708,7 +708,7 @@ async function main() {
         'opencoder': 'core/opencoder',
         'OpenCoder': 'core/opencoder',
         'system-builder': 'meta/system-builder',
-        'OpenSystemBuilder': 'meta/system-builder',
+        'general': 'meta/system-builder',
         'codebase-agent': 'development/codebase-agent',
         'OpenCodebaseAgent': 'development/codebase-agent',
         'devops-specialist': 'development/devops-specialist',
@@ -717,14 +717,14 @@ async function main() {
         'OpenFrontendSpecialist': 'development/frontend-specialist',
         'backend-specialist': 'development/backend-specialist',
         'OpenBackendSpecialist': 'development/backend-specialist',
-        'technical-writer': 'content/technical-writer',
-        'OpenTechnicalWriter': 'content/technical-writer',
-        'copywriter': 'content/copywriter',
-        'OpenCopywriter': 'content/copywriter',
+        'general': 'content/general',
+        'general': 'content/general',
+        'general': 'content/general',
+        'general': 'content/general',
         'data-analyst': 'data/data-analyst',
         'OpenDataAnalyst': 'data/data-analyst',
-        'repo-manager': 'meta/repo-manager',
-        'OpenRepoManager': 'meta/repo-manager',
+        'general': 'meta/general',
+        'general': 'meta/general',
       };
       
       if (!agent.includes('/') && agentCategoryMap[agent]) {

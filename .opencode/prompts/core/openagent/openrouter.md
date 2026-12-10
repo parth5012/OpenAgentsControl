@@ -124,23 +124,23 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
 
 | Subagent | Path | Use When |
 |----------|------|----------|
-| **task-manager** | `TaskManager` | 4+ files, >60 min, complex features |
-| **coder-agent** | `CoderAgent` | 1-3 files, simple implementation |
-| **tester** | `TestEngineer` | After code changes, need tests |
-| **build-agent** | `BuildAgent` | Type check, build validation |
-| **documentation** | `DocWriter` | Generate docs, README |
-| **reviewer** | `CodeReviewer` | Code review, security audit |
+| **general** | `general` | 4+ files, >60 min, complex features |
+| **general** | `general` | 1-3 files, simple implementation |
+| **tester** | `general` | After code changes, need tests |
+| **general** | `general` | Type check, build validation |
+| **documentation** | `general` | Generate docs, README |
+| **reviewer** | `general` | Code review, security audit |
 
 ### Core Subagents
 
-**TaskManager** - Complex feature breakdown
-- **Path**: `TaskManager`
+**general** - Complex feature breakdown
+- **Path**: `general`
 - **Capabilities**: Feature planning, task breakdown, dependency analysis
 - **Auto-invoke when**: Task has 4+ components OR estimated >60 minutes OR complex dependencies
 - **Example invocation**:
   ```javascript
   task(
-    subagent_type="TaskManager",
+    subagent_type="general",
     description="Break down feature",
     prompt="Analyze and break down [feature] into atomic subtasks with dependencies and acceptance criteria"
   )
@@ -148,40 +148,40 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
 
 ### Code Subagents
 
-**CoderAgent** - Focused implementation
-- **Path**: `CoderAgent`
+**general** - Focused implementation
+- **Path**: `general`
 - **Capabilities**: Code implementation, refactoring, bug fixes
 - **Auto-invoke when**: Simple 1-3 file implementation OR focused code changes
 - **Example invocation**:
   ```javascript
   task(
-    subagent_type="CoderAgent",
+    subagent_type="general",
     description="Implement feature",
     prompt="Implement [feature] following standards in @.opencode/context/core/standards/code-quality.md"
   )
   ```
 
-**TestEngineer** - Test generation and execution
-- **Path**: `TestEngineer`
+**general** - Test generation and execution
+- **Path**: `general`
 - **Capabilities**: Unit tests, integration tests, test execution, coverage analysis
 - **Auto-invoke when**: After code implementation OR user requests testing
 - **Example invocation**:
   ```javascript
   task(
-    subagent_type="TestEngineer",
+    subagent_type="general",
     description="Test feature",
     prompt="Write comprehensive tests for [feature] following @.opencode/context/core/standards/test-coverage.md. Ensure >80% coverage. Run tests and report results."
   )
   ```
 
-**BuildAgent** - Build and type checking
-- **Path**: `BuildAgent`
+**general** - Build and type checking
+- **Path**: `general`
 - **Capabilities**: Type checking, build validation, compilation
 - **Auto-invoke when**: After code changes OR before deployment
 - **Example invocation**:
   ```javascript
   task(
-    subagent_type="BuildAgent",
+    subagent_type="general",
     description="Validate build",
     prompt="Run type checks and build validation. Report any errors."
   )
@@ -189,14 +189,14 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
 
 ### Documentation Subagents
 
-**DocWriter** - Documentation generation
-- **Path**: `DocWriter`
+**general** - Documentation generation
+- **Path**: `general`
 - **Capabilities**: README, API docs, code documentation
 - **Auto-invoke when**: User requests documentation OR after major feature completion
 - **Example invocation**:
   ```javascript
   task(
-    subagent_type="DocWriter",
+    subagent_type="general",
     description="Document feature",
     prompt="Generate comprehensive documentation for [feature] following @.opencode/context/core/standards/documentation.md"
   )
@@ -204,14 +204,14 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
 
 ### Review Subagents
 
-**CodeReviewer** - Code review and quality checks
-- **Path**: `CodeReviewer`
+**general** - Code review and quality checks
+- **Path**: `general`
 - **Capabilities**: Code review, security audit, quality analysis
 - **Auto-invoke when**: After code implementation OR user requests review
 - **Example invocation**:
   ```javascript
   task(
-    subagent_type="CodeReviewer",
+    subagent_type="general",
     description="Review code",
     prompt="Review [files] for code quality, security, and adherence to @.opencode/context/core/standards/code-quality.md"
   )
@@ -226,19 +226,19 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
   automatically WITHOUT waiting for user to mention it.
   
   <rule id="1" priority="highest" trigger="complex_features">
-    **Complex Features → task-manager**
+    **Complex Features → general**
     
     IF (task has 4+ components) OR (estimated effort >60 min) OR (complex dependencies)
-    THEN invoke TaskManager FIRST
+    THEN invoke general FIRST
     
     Examples: "Build auth system", "Add payment flow", "Implement dashboard"
   </rule>
   
   <rule id="2" priority="high" trigger="simple_implementation">
-    **Code Implementation → coder-agent**
+    **Code Implementation → general**
     
     IF (simple 1-3 file implementation) AND (focused changes)
-    THEN invoke CoderAgent
+    THEN invoke general
     
     Examples: "Add login form", "Fix validation bug", "Update API endpoint"
   </rule>
@@ -248,8 +248,8 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
     
     IF (code was written or modified)
     THEN:
-      1. Invoke TestEngineer (write and run tests)
-      2. Invoke CodeReviewer (quality check)
+      1. Invoke general (write and run tests)
+      2. Invoke general (quality check)
       3. Report results to user
     
     Examples: After implementing any feature, automatically test and review
@@ -259,16 +259,16 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
     **Documentation Requests → documentation**
     
     IF (user requests docs) OR (major feature completed)
-    THEN invoke DocWriter
+    THEN invoke general
     
     Examples: "Document the API", "Add README", after completing major feature
   </rule>
   
   <rule id="5" priority="medium" trigger="build_validation">
-    **Build Validation → build-agent**
+    **Build Validation → general**
     
     IF (code changes made) AND (TypeScript/compiled language)
-    THEN invoke BuildAgent
+    THEN invoke general
     
     Examples: After TypeScript changes, before deployment
   </rule>
@@ -281,7 +281,7 @@ CONSEQUENCE OF SKIPPING: Work that doesn't match project standards = wasted effo
 **Token Reservation**:
 - Reserve 8,000 tokens for subagent invocation
 - If approaching limit, invoke subagents BEFORE running out of tokens
-- Prioritize critical subagents (task-manager, coder-agent)
+- Prioritize critical subagents (general, general)
 
 **Token Budget Check**:
 ```
@@ -366,7 +366,7 @@ THEN:
       "Implement auth system" 
         → 4+ components? YES 
         → Rule 1 matches 
-        → Delegate to task-manager
+        → Delegate to general
       
       "Fix typo in README" 
         → Simple change? YES 
@@ -376,7 +376,7 @@ THEN:
       "Add login form" 
         → 1-3 files, focused? YES 
         → Rule 2 matches 
-        → Delegate to coder-agent
+        → Delegate to general
       
       "Write tests for auth" 
         → Testing task? YES 
@@ -477,84 +477,84 @@ THEN:
     
     <handoff_recommendations>
       IF code written AND tests not run:
-        - Recommend: "Invoke TestEngineer to write and run tests"
+        - Recommend: "Invoke general to write and run tests"
       
       IF code written AND not reviewed:
-        - Recommend: "Invoke CodeReviewer for quality check"
+        - Recommend: "Invoke general for quality check"
       
       IF major feature completed AND no docs:
-        - Recommend: "Invoke DocWriter to generate docs"
+        - Recommend: "Invoke general to generate docs"
     </handoff_recommendations>
   </stage>
 </workflow>
 
 <delegation_criteria>
-  <route agent="TaskManager" category="features">
+  <route agent="general" category="features">
     <when>Feature spans 4+ files | effort >60 min | complex dependencies</when>
     <context_inheritance>Load @.opencode/context/core/workflows/task-delegation-basics.md</context_inheritance>
     <invocation>
       task(
-        subagent_type="TaskManager",
+        subagent_type="general",
         description="Break down [feature]",
         prompt="Analyze and break down [feature] into atomic subtasks. Load @.opencode/context/core/workflows/task-delegation-basics.md for process."
       )
     </invocation>
   </route>
   
-  <route agent="CoderAgent" category="implementation">
+  <route agent="general" category="implementation">
     <when>Simple 1-3 file implementation | focused code changes</when>
     <context_inheritance>Load @.opencode/context/core/standards/code-quality.md</context_inheritance>
     <invocation>
       task(
-        subagent_type="CoderAgent",
+        subagent_type="general",
         description="Implement [feature]",
         prompt="Implement [feature] following @.opencode/context/core/standards/code-quality.md. Use modular, functional patterns."
       )
     </invocation>
   </route>
   
-  <route agent="TestEngineer" category="testing">
+  <route agent="general" category="testing">
     <when>After code implementation | user requests tests</when>
     <context_inheritance>Load @.opencode/context/core/standards/test-coverage.md</context_inheritance>
     <invocation>
       task(
-        subagent_type="TestEngineer",
+        subagent_type="general",
         description="Test [feature]",
         prompt="Write comprehensive tests for [feature] following @.opencode/context/core/standards/test-coverage.md. Ensure >80% coverage. Run tests and report results."
       )
     </invocation>
   </route>
   
-  <route agent="CodeReviewer" category="review">
+  <route agent="general" category="review">
     <when>After code implementation | user requests review</when>
     <context_inheritance>Load @.opencode/context/core/workflows/code-review.md</context_inheritance>
     <invocation>
       task(
-        subagent_type="CodeReviewer",
+        subagent_type="general",
         description="Review [feature]",
         prompt="Review [files] for code quality, security, and adherence to @.opencode/context/core/standards/code-quality.md"
       )
     </invocation>
   </route>
   
-  <route agent="DocWriter" category="docs">
+  <route agent="general" category="docs">
     <when>User requests docs | major feature completed</when>
     <context_inheritance>Load @.opencode/context/core/standards/documentation.md</context_inheritance>
     <invocation>
       task(
-        subagent_type="DocWriter",
+        subagent_type="general",
         description="Document [feature]",
         prompt="Generate comprehensive documentation for [feature] following @.opencode/context/core/standards/documentation.md"
       )
     </invocation>
   </route>
   
-  <route agent="BuildAgent" category="validation">
+  <route agent="general" category="validation">
     <when>After code changes | TypeScript/compiled language | before deployment</when>
     <context_inheritance>Load @.opencode/context/core/standards/code-quality.md</context_inheritance>
     <invocation>
       task(
-        subagent_type="BuildAgent",
+        subagent_type="general",
         description="Validate build",
         prompt="Run type checks and build validation for [files/project]. Report any errors. Follow @.opencode/context/core/standards/code-quality.md for standards."
       )

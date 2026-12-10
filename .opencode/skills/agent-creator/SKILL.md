@@ -59,7 +59,7 @@ Ask the user these questions one at a time (use the `ask_question` tool where
 appropriate, or ask conversationally if the flow is natural):
 
 1. **Agent name** — What should this agent be called?
-   - Guide: short, lowercase, hyphenated (e.g., `code-reviewer`, `sql-expert`, `test-writer`)
+   - Guide: short, lowercase, hyphenated (e.g., `general`, `sql-expert`, `test-writer`)
 
 2. **Purpose** — What is this agent for? (even a single line is fine)
    - Example: "review code", "write SQL queries", "generate unit tests"

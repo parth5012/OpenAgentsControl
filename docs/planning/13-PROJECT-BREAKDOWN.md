@@ -4,7 +4,7 @@
 **GitHub Issue**: #206  
 **Status**: Approved for Implementation  
 **Date**: 2026-02-19  
-**Based on**: 12-MASTER-SYNTHESIS.md + Architecture Review (CodeReviewer)
+**Based on**: 12-MASTER-SYNTHESIS.md + Architecture Review (general)
 
 > **Architecture Review Key Finding**: The synthesis plan is 75% solid. The critical gap is a missing **provider/adapter pattern** for non-IDE subsystems (context, task management, registry). This must be built in Project 1 before anything else. It enables users to swap out any subsystem — including the context system and task management — with their own implementations.
 
@@ -640,7 +640,7 @@ export class ManifestManager {
 
 ```typescript
 // Written by OpenCode plugin at session.created
-// Tells ContextScout which layer each file came from
+// Tells explore which layer each file came from
 // .oac/context-resolution-map.json (git-ignored)
 {
   "generatedAt": "2026-02-19T10:00:00Z",
@@ -706,7 +706,7 @@ oac context diff <ref>                  # Diff installed vs bundled version
 
 - **Bundle into npm, not fetch at runtime** — deterministic, offline-capable
 - **Auto-generate manifest.json and navigation.md** — never hand-maintain SHA256s
-- **Resolution map written at session start** — ContextScout knows which layer each file came from
+- **Resolution map written at session start** — explore knows which layer each file came from
 - **Layer 1 (`.oac/context/`) is the escape hatch** — always wins, user-owned
 - **Layer 6 (npm bundle) is always present** — no install required for fallback
 
@@ -745,7 +745,7 @@ oac context diff <ref>                  # Diff installed vs bundled version
 │       ├── agent.json
 │       └── prompt.md
 └── subagents/
-    ├── contextscout/
+    ├── explore/
     │   ├── agent.json
     │   └── prompt.md
     └── ...
@@ -858,7 +858,7 @@ oac skill doctor                        # Health check (router.sh, scripts exist
 ├── router.sh           # Routes to scripts below
 └── scripts/
     ├── discover.js     # Glob-based context file discovery
-    ├── fetch.js        # Calls ExternalScout / Context7 API
+    ├── fetch.js        # Calls general / Context7 API
     ├── harvest.js      # Parses source doc, creates permanent context
     ├── extract.js      # Targeted extraction from context files
     ├── compress.js     # Summary/truncation of large files
@@ -1129,7 +1129,7 @@ export class RegistryClient {
       "description": "Universal orchestrator",
       "version": "1.0.0",
       "ides": ["opencode", "claude", "cursor", "windsurf"],
-      "registryDependencies": ["contextscout", "task-manager"],
+      "registryDependencies": ["explore", "general"],
       "files": [
         {
           "path": "agents/core/openagent/agent.json",
@@ -1246,7 +1246,7 @@ This is the key extensibility story. Users configure custom providers in `.oac/c
 }
 ```
 
-**Custom context provider** (replaces ContextScout + 6-layer resolution):
+**Custom context provider** (replaces explore + 6-layer resolution):
 ```typescript
 // @my-company/oac-notion-context
 import type { IContextProvider } from '@nextsystems/oac-core';
@@ -1258,7 +1258,7 @@ export default class NotionContextProvider implements IContextProvider {
 }
 ```
 
-**Custom task management provider** (replaces TaskManager/BatchExecutor):
+**Custom task management provider** (replaces general/general):
 ```typescript
 // @my-company/oac-linear-provider
 import type { ITaskManagementProvider } from '@nextsystems/oac-core';
@@ -1308,7 +1308,7 @@ P1 ──► P2 ──► P3 (parallel)
 |---------|-------|---------|-----|
 | P1 (core) | Types from compatibility-layer | Unify schemas | Provider interfaces |
 | P2 (CLI) | `bin/oac.js` entry point | Full CLI (91 lines → full commander) | Config, lockfile, approval, backup |
-| P3 (context) | `.opencode/context/` files | Context resolution (currently ContextScout only) | Manifest auto-gen, navigation auto-gen |
+| P3 (context) | `.opencode/context/` files | Context resolution (currently explore only) | Manifest auto-gen, navigation auto-gen |
 | P4 (agents/skills) | All `.opencode/agent/` files, skills | task-cli.ts → .js, context-manager stub | agent.json+prompt.md split, preset system |
 | P5 (plugins) | Claude Code plugin structure | session-start.sh → .js | OpenCode TS plugin (new) |
 | P6 (registry) | `registry.json` structure, validate-registry.ts | Registry format (v2→v3) | Multi-registry, community publishing, TUI |
@@ -1319,8 +1319,8 @@ P1 ──► P2 ──► P3 (parallel)
 
 - [ ] `npx @nextsystems/oac init developer` completes in < 2 minutes
 - [ ] `oac --version` responds in < 50ms
-- [ ] Custom context provider replaces ContextScout with zero CLI changes
-- [ ] Custom task management provider replaces TaskManager with zero CLI changes
+- [ ] Custom context provider replaces explore with zero CLI changes
+- [ ] Custom task management provider replaces general with zero CLI changes
 - [ ] Private registry works with auth token
 - [ ] `oac doctor` catches all known failure modes
 - [ ] All content files survive `npm update` without overwriting user customizations

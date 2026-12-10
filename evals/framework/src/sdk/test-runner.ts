@@ -4,7 +4,7 @@
  * This is a thin orchestrator that coordinates:
  * - Server lifecycle management
  * - Test execution via TestExecutor
- * - Result validation via ResultValidator
+ * - Result validation via Resultgeneral
  * - Evaluator management
  * 
  * The actual execution and validation logic has been extracted to:
@@ -35,7 +35,7 @@ import { PerformanceMetricsEvaluator } from '../evaluators/performance-metrics-e
 import { AgentModelEvaluator } from '../evaluators/agent-model-evaluator.js';
 import { ErrorHandlingEvaluator } from '../evaluators/error-handling-evaluator.js';
 import { TestExecutor } from './test-executor.js';
-import { ResultValidator } from './result-validator.js';
+import { Resultgeneral } from './result-validator.js';
 import { createLogger } from './event-logger.js';
 import { MultiAgentLogger } from '../logging/index.js';
 import type { TestCase } from './test-case-schema.js';
@@ -157,7 +157,7 @@ export class TestRunner {
   private config: Required<TestRunnerConfig>;
   private evaluatorRunner: EvaluatorRunner | null = null;
   private executor: TestExecutor | null = null;
-  private validator: ResultValidator;
+  private validator: Resultgeneral;
   private logger: ReturnType<typeof createLogger>;
   private multiAgentLogger: MultiAgentLogger | null = null;
 
@@ -184,7 +184,7 @@ export class TestRunner {
     this.logger = createLogger(this.config.debug);
 
     // Create validator
-    this.validator = new ResultValidator(this.logger);
+    this.validator = new Resultgeneral(this.logger);
 
     // Start server from git root
     // Agent will be set dynamically via eval-runner.md
@@ -228,7 +228,7 @@ export class TestRunner {
       'core/openagent': 'core/openagent.md',
       'core/opencoder': 'core/opencoder.md',
       'system-builder': 'meta/system-builder.md',
-      'OpenSystemBuilder': 'meta/system-builder.md',
+      'general': 'meta/system-builder.md',
       'meta/system-builder': 'meta/system-builder.md',
       'codebase-agent': 'development/codebase-agent.md',
       'OpenCodebaseAgent': 'development/codebase-agent.md',
@@ -238,34 +238,34 @@ export class TestRunner {
       'OpenFrontendSpecialist': 'development/frontend-specialist.md',
       'backend-specialist': 'development/backend-specialist.md',
       'OpenBackendSpecialist': 'development/backend-specialist.md',
-      'technical-writer': 'content/technical-writer.md',
-      'OpenTechnicalWriter': 'content/technical-writer.md',
-      'copywriter': 'content/copywriter.md',
-      'OpenCopywriter': 'content/copywriter.md',
+      'general': 'content/general.md',
+      'general': 'content/general.md',
+      'general': 'content/general.md',
+      'general': 'content/general.md',
       'data-analyst': 'data/data-analyst.md',
       'OpenDataAnalyst': 'data/data-analyst.md',
-      'repo-manager': 'meta/repo-manager.md',
-      'OpenRepoManager': 'meta/repo-manager.md',
+      'general': 'meta/general.md',
+      'general': 'meta/general.md',
       
       // Subagents - code
-      'coder-agent': 'subagents/code/coder-agent.md',
-      'CoderAgent': 'subagents/code/coder-agent.md',
+      'general': 'subagents/code/general.md',
+      'general': 'subagents/code/general.md',
       'tester': 'subagents/code/tester.md',
-      'TestEngineer': 'subagents/code/tester.md',
+      'general': 'subagents/code/tester.md',
       'reviewer': 'subagents/code/reviewer.md',
-      'CodeReviewer': 'subagents/code/reviewer.md',
-      'build-agent': 'subagents/code/build-agent.md',
-      'BuildAgent': 'subagents/code/build-agent.md',
+      'general': 'subagents/code/reviewer.md',
+      'general': 'subagents/code/general.md',
+      'general': 'subagents/code/general.md',
       'codebase-pattern-analyst': 'subagents/code/codebase-pattern-analyst.md',
       'PatternAnalyst': 'subagents/code/codebase-pattern-analyst.md',
       
       // Subagents - core
-      'task-manager': 'subagents/core/task-manager.md',
-      'TaskManager': 'subagents/core/task-manager.md',
+      'general': 'subagents/core/general.md',
+      'general': 'subagents/core/general.md',
       'documentation': 'subagents/core/documentation.md',
-      'DocWriter': 'subagents/core/documentation.md',
-      'contextscout': 'subagents/core/contextscout.md',
-      'ContextScout': 'subagents/core/contextscout.md',
+      'general': 'subagents/core/documentation.md',
+      'explore': 'subagents/core/explore.md',
+      'explore': 'subagents/core/explore.md',
       
       // Subagents - system-builder
       'agent-generator': 'subagents/system-builder/agent-generator.md',
@@ -284,7 +284,7 @@ export class TestRunner {
       'ImageSpecialist': 'subagents/utils/image-specialist.md',
     };
     
-    // Support full paths (e.g., "subagents/code/coder-agent") or just names (e.g., "coder-agent")
+    // Support full paths (e.g., "subagents/code/general") or just names (e.g., "general")
     const targetAgentPath = agentMap[agentName] || `${agentName}.md`;
     const sourceAgentPath = join(agentDir, targetAgentPath);
     
@@ -383,7 +383,7 @@ If you see this prompt during a test run, something went wrong with the test set
   /**
    * Start the test runner (starts opencode server)
    * 
-   * @param agentName - Agent to test (e.g., 'openagent', 'opencoder', 'coder-agent')
+   * @param agentName - Agent to test (e.g., 'openagent', 'opencoder', 'general')
    * @param forceStandalone - Force mode: primary for subagent testing
    */
   async start(agentName: string = 'openagent', forceStandalone: boolean = false): Promise<void> {

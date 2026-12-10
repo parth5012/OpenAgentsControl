@@ -50,7 +50,7 @@ permission:                          # Permission rules (v1.1.1+)
   edit:
     "**/*.env*": "deny"
   task:
-    contextscout: "allow"
+    explore: "allow"
     "*": "deny"
 
 skills:                              # Skills to load
@@ -63,7 +63,7 @@ skills:                              # Skills to load
 
 ```yaml
 ---
-name: TestEngineer
+name: general
 description: Test authoring and TDD agent
 mode: subagent
 temperature: 0.1
@@ -83,7 +83,7 @@ permission:
   edit:
     "**/*.env*": "deny"
   task:
-    contextscout: "allow"
+    explore: "allow"
     "*": "deny"
 ---
 ```

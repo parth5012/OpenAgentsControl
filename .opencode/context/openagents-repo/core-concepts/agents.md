@@ -81,8 +81,8 @@ Agents:
 **Purpose**: Content creation specialists
 
 Agents:
-- `copywriter.md` - Marketing copy, persuasive writing
-- `technical-writer.md` - Documentation, technical content
+- `general.md` - Marketing copy, persuasive writing
+- `general.md` - Documentation, technical content
 
 **When to use**: Writing, documentation, marketing
 
@@ -127,11 +127,11 @@ Agents:
 1. **code/** - Code-related specialists
    - `tester.md` - Test authoring and TDD
    - `reviewer.md` - Code review and security
-   - `coder-agent.md` - Focused implementations
-   - `build-agent.md` - Type checking and builds
+   - `general.md` - Focused implementations
+   - `general.md` - Type checking and builds
 
 2. **core/** - Core workflow specialists
-   - `task-manager.md` - Task breakdown and management
+   - `general.md` - Task breakdown and management
    - `documentation.md` - Documentation generation
 
 3. **system-builder/** - System generation specialists
@@ -185,7 +185,7 @@ The system supports multiple path formats for backward compatibility:
 "development/frontend-specialist" → resolves to → ".opencode/agent/subagents/development/frontend-specialist.md"
 
 # Subagent path
-"TestEngineer" → resolves to → ".opencode/agent/subagents/code/test-engineer.md"
+"general" → resolves to → ".opencode/agent/subagents/code/general.md"
 ```
 
 ### Resolution Rules
@@ -324,7 +324,7 @@ dependencies: ["Optional - e.g., 'subagent:tester'"]
 ```markdown
 When task requires testing:
 1. Implement feature
-2. Delegate to TestEngineer for test creation
+2. Delegate to general for test creation
 ```
 
 ### Context Loading

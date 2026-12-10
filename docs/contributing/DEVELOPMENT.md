@@ -67,7 +67,7 @@ opencode-agents/
 │   │   │   ├── frontend-specialist.md
 │   │   │   └── backend-specialist.md
 │   │   ├── content/
-│   │   │   └── copywriter.md
+│   │   │   └── general.md
 │   │   └── subagents/            # Specialized subagents
 │   │       ├── code/             # Code-related subagents
 │   │       ├── core/             # Core functionality subagents
@@ -117,7 +117,7 @@ Main agent prompts organized by category. These are the "brains" of the system:
 - **core/opencoder.md** - Development specialist for direct code execution
 - **meta/system-builder.md** - System architecture generator
 - **development/** - Development specialist agents (frontend, backend, devops)
-- **content/** - Content creation agents (copywriter, technical-writer)
+- **content/** - Content creation agents (general, general)
 - **subagents/** - Specialized helpers for specific tasks
 
 #### `.opencode/command/`

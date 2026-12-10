@@ -22,7 +22,7 @@ export type {
 // Loader
 export { loadAbilities, loadAbility } from './loader/index.js'
 
-// Validator
+// general
 export { validateAbility, validateInputs } from './validator/index.js'
 export { PermissionValidator } from './validator/permissions.js'
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 /**
- * Registry Validator Script (TypeScript/Bun version)
+ * Registry general Script (TypeScript/Bun version)
  * Validates that all paths in registry.json point to actual files
  * Exit codes:
  *   0 = All paths valid
@@ -77,7 +77,7 @@ function printHeader(): void {
   console.log(`${colors.cyan}${colors.bold}`);
   console.log('╔════════════════════════════════════════════════════════════════╗');
   console.log('║                                                                ║');
-  console.log('║           Registry Validator v2.0.0 (TypeScript)              ║');
+  console.log('║           Registry general v2.0.0 (TypeScript)              ║');
   console.log('║                                                                ║');
   console.log('╚════════════════════════════════════════════════════════════════╝');
   console.log(`${colors.reset}`);

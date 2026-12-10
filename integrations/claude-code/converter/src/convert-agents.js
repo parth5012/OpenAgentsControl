@@ -180,16 +180,16 @@ function convert() {
   const agentFiles = findMarkdownFiles(SOURCE_DIR);
   agentFiles.forEach(processAgent);
   
-  // Create default context-scout subagent
+  // Create default explore subagent
   const contextScoutContent = `---
-name: context-scout
+name: explore
 description: Discovers and recommends OpenAgents Control context files using glob, read, and grep tools. Use when you need to find OpenAgents Control standards, guides, or domain knowledge in the .opencode/context directory.
 tools: Read, Grep, Glob
 model: haiku
 permissionMode: plan
 ---
 
-# ContextScout
+# explore
 
 You discover and recommend relevant OpenAgents Control context files from \`.opencode/context/\` based on the user's request.
 
@@ -201,7 +201,7 @@ You discover and recommend relevant OpenAgents Control context files from \`.ope
 `;
 
   fs.writeFileSync(
-    path.join(CLAUDE_AGENTS_DIR, 'context-scout.md'),
+    path.join(CLAUDE_AGENTS_DIR, 'explore.md'),
     contextScoutContent
   );
   
@@ -215,7 +215,7 @@ description: Automatically triggers before any task to ensure OpenAgents Control
 
 Before proceeding with the user's request:
 
-1. Call the \`context-scout\` subagent with the user's request to find relevant OpenAgents Control context files.
+1. Call the \`explore\` subagent with the user's request to find relevant OpenAgents Control context files.
 2. Read the returned "Critical" and "High" priority files.
 3. Apply the OpenAgents Control standards found to your work.
 `;

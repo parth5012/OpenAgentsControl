@@ -86,7 +86,7 @@ tags:
   - tag2
   - tag3
 dependencies:
-  - subagent:coder-agent
+  - subagent:general
   - context:core/standards/code
   - command:context
 ---
@@ -97,7 +97,7 @@ dependencies:
 ---
 description: Your component description
 tags: [tag1, tag2, tag3]
-dependencies: [subagent:coder-agent, context:core/standards/code]
+dependencies: [subagent:general, context:core/standards/code]
 ---
 ```
 
@@ -113,7 +113,7 @@ tags:
   - use-case
 dependencies:
   - subagent:context-organizer
-  - subagent:contextscout
+  - subagent:explore
 ---
 ```
 
@@ -129,7 +129,7 @@ tags:
   - domain
   - capability
 dependencies:
-  - subagent:coder-agent
+  - subagent:general
   - context:core/standards/code
 ---
 ```
@@ -151,7 +151,7 @@ dependencies:
 Dependencies use the format: `type:id`
 
 **Valid types**:
-- `subagent:` - References a subagent (e.g., `subagent:coder-agent`)
+- `subagent:` - References a subagent (e.g., `subagent:general`)
 - `command:` - References a command (e.g., `command:context`)
 - `context:` - References a context file (e.g., `context:core/standards/code`)
 - `agent:` - References a main agent (e.g., `agent:openagent`)
@@ -159,7 +159,7 @@ Dependencies use the format: `type:id`
 **Examples**:
 ```yaml
 dependencies:
-  - subagent:coder-agent          # Depends on coder-agent subagent
+  - subagent:general          # Depends on general subagent
   - context:core/standards/code   # Requires code standards context
   - command:context               # Uses context command
 ```
@@ -284,7 +284,7 @@ cat > .opencode/command/my-command.md << 'EOF'
 ---
 description: My custom command description
 tags: [automation, workflow]
-dependencies: [subagent:coder-agent]
+dependencies: [subagent:general]
 ---
 
 # My Command
@@ -409,10 +409,10 @@ Registry can be auto-updated after merge:
 3. **Check dependency format**:
    ```yaml
    # ✅ Valid
-   dependencies: [subagent:coder-agent, context:core/standards/code]
+   dependencies: [subagent:general, context:core/standards/code]
    
    # ❌ Invalid
-   dependencies: [coder-agent]  # Missing type prefix
+   dependencies: [general]  # Missing type prefix
    ```
 
 4. **Run dry-run to debug**:
@@ -428,7 +428,7 @@ Registry can be auto-updated after merge:
 **Solution**: Ensure referenced component exists in registry:
 ```bash
 # Check if dependency exists
-jq '.components.subagents[] | select(.id == "coder-agent")' registry.json
+jq '.components.subagents[] | select(.id == "general")' registry.json
 
 # If missing, add the dependency component first
 ```

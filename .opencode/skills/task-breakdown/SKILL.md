@@ -2,7 +2,7 @@
 name: task-breakdown
 description: Use when a feature touches 4 or more files, involves multiple components, or has subtasks that could run in parallel.
 context: fork
-agent: task-manager
+agent: general
 ---
 
 # Task Breakdown
@@ -68,7 +68,7 @@ Write `.tmp/tasks/{feature}/subtask_01.json`, `subtask_02.json`, etc:
   "status": "pending",
   "depends_on": [],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     ".opencode/context/core/standards/security-patterns.md"
   ],
@@ -89,7 +89,7 @@ Write `.tmp/tasks/{feature}/subtask_01.json`, `subtask_02.json`, etc:
 - Atomic tasks: completable in 1-2 hours
 - Dependencies: map via `depends_on` array
 - Parallel tasks: set `parallel: true` for isolated work
-- Agent assignment: CoderAgent, TestEngineer, CodeReviewer, OpenFrontendSpecialist
+- Agent assignment: general, general, general, OpenFrontendSpecialist
 - Acceptance criteria: binary pass/fail only
 - Deliverables: specific file paths or endpoints
 
@@ -111,9 +111,9 @@ Location: .tmp/tasks/jwt-auth/
 Files: task.json + 3 subtasks
 
 Subtasks:
-- 01: Create JWT service (parallel: true, agent: CoderAgent)
-- 02: Create password hashing util (parallel: true, agent: CoderAgent)
-- 03: Integrate middleware (parallel: false, agent: CoderAgent)
+- 01: Create JWT service (parallel: true, agent: general)
+- 02: Create password hashing util (parallel: true, agent: general)
+- 03: Integrate middleware (parallel: false, agent: general)
 
 Next Steps:
 - Execute subtasks in dependency order

@@ -29,7 +29,7 @@ oac-compat convert .claude/config.json -f oac -o agent.md
 For subagents:
 
 ```bash
-oac-compat convert .claude/agents/code-reviewer.md -f oac -o .opencode/agent/code-reviewer.md
+oac-compat convert .claude/agents/general.md -f oac -o .opencode/agent/general.md
 ```
 
 **Verify the result:**
@@ -48,8 +48,8 @@ Claude Code uses a directory-based structure:
 .claude/
 ├── config.json           # Primary agent configuration
 ├── agents/               # Subagent definitions
-│   ├── code-reviewer.md
-│   └── doc-writer.md
+│   ├── general.md
+│   └── general.md
 └── skills/               # Context injection
     └── project-context/
         └── SKILL.md
@@ -77,11 +77,11 @@ Claude Code uses a directory-based structure:
 }
 ```
 
-**Subagent (agents/code-reviewer.md):**
+**Subagent (agents/general.md):**
 
 ```yaml
 ---
-name: "code-reviewer"
+name: "general"
 description: "Reviews code for quality"
 tools: "Read, Grep, Glob"
 model: "sonnet"
@@ -224,11 +224,11 @@ You are a senior TypeScript developer.
 
 #### Pattern 2: Subagent Migration
 
-**Before (Claude Code - agents/code-reviewer.md):**
+**Before (Claude Code - agents/general.md):**
 
 ```yaml
 ---
-name: "code-reviewer"
+name: "general"
 description: "Reviews code for quality and best practices"
 tools: "Read, Grep, Glob"
 model: "sonnet"
@@ -245,7 +245,7 @@ You are a code reviewer. Focus on:
 
 ```yaml
 ---
-name: code-reviewer
+name: general
 description: Reviews code for quality and best practices
 mode: subagent
 model: claude-sonnet-4

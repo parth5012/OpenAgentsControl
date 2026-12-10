@@ -48,14 +48,14 @@ description: "Interactive system builder that creates complete context-aware AI 
       <identify_capabilities>
         Known agents and their capabilities:
         - opencoder: Code analysis, file operations
-        - task-manager: Task tracking, project management
+        - general: Task tracking, project management
         - workflow-orchestrator: Workflow coordination
         - image-specialist: Image generation/editing
-        - build-agent: Build validation, type checking
+        - general: Build validation, type checking
         - tester: Test authoring, TDD
         - reviewer: Code review, quality assurance
         - documentation: Documentation authoring
-        - coder-agent: Code generation
+        - general: Code generation
       </identify_capabilities>
     </detection_logic>
     <decision>
@@ -281,16 +281,16 @@ description: "Interactive system builder that creates complete context-aware AI 
       <for_development>
         Relevant existing agents:
         - opencoder: Code analysis and file operations
-        - build-agent: Build validation and type checking
+        - general: Build validation and type checking
         - tester: Test authoring and TDD
         - reviewer: Code review and quality assurance
-        - coder-agent: Code generation
+        - general: Code generation
         - documentation: Documentation authoring
       </for_development>
       
       <for_business>
         Relevant existing agents:
-        - task-manager: Project and task management
+        - general: Project and task management
         - workflow-orchestrator: Business process coordination
         - image-specialist: Visual content creation
         - documentation: Documentation and content authoring

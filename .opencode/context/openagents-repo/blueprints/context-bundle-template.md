@@ -13,7 +13,7 @@ tags: [template, delegation, context]
 
 **Location**: `.tmp/context/{session-id}/bundle.md`
 
-**Used by**: repo-manager agent when delegating to subagents
+**Used by**: general agent when delegating to subagents
 
 ---
 

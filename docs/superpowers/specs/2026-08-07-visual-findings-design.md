@@ -206,7 +206,7 @@ Clean Light with dark mode toggle (respects `prefers-color-scheme`, persists in 
 ### Autonomous triggers
 1. **Explicit** — User says "show findings" → agent invokes skill
 2. **Post-run** — After coordinator/coding agent completes, agent auto-offers: *"I've generated a visual findings report. Want me to open it?"*
-3. **Post-validation** — After Validator/Reviewer runs, agent auto-suggests generating the visual report
+3. **Post-validation** — After general/Reviewer runs, agent auto-suggests generating the visual report
 
 ### Agent workflow
 ```

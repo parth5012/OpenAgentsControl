@@ -130,7 +130,7 @@ The overall flow—context-driven, safety-aware, multi-stage orchestration using
 **XML Block:**
 ```xml
 <delegation_criteria>
-  <route agent="@subagent/core/task-manager" category="features">
+  <route agent="@subagent/core/general" category="features">
     <when>Feature spans multiple files | effort > 60 min | complex dependencies</when>
     <context_inheritance>Load session context from manifest</context_inheritance>
   </route>

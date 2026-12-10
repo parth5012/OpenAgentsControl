@@ -42,7 +42,7 @@ describe('validate-suites-cli - discoverAgents', () => {
     mkdirSync(join(tmpRoot, 'core', 'opencoder', 'config'), { recursive: true });
     mkdirSync(join(tmpRoot, 'development', 'frontend-specialist', 'config'), { recursive: true });
     // Sibling directory WITHOUT a config subdir -> must be ignored.
-    mkdirSync(join(tmpRoot, 'content', 'copywriter', 'docs'), { recursive: true });
+    mkdirSync(join(tmpRoot, 'content', 'general', 'docs'), { recursive: true });
     // Noise directories that must be skipped.
     mkdirSync(join(tmpRoot, '.hidden', 'config'), { recursive: true });
     mkdirSync(join(tmpRoot, 'node_modules', 'pkg', 'config'), { recursive: true });
@@ -56,7 +56,7 @@ describe('validate-suites-cli - discoverAgents', () => {
       'core/openagent',
       'development/frontend-specialist'
     ].sort());
-    expect(agents).not.toContain('content/copywriter');
+    expect(agents).not.toContain('content/general');
     expect(agents).not.toContain('.hidden');
     expect(agents.some(a => a.includes('node_modules'))).toBe(false);
   });

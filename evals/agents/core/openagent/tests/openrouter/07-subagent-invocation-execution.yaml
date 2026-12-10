@@ -6,13 +6,13 @@ description: |
   Expected workflow:
   1. User requests complex multi-file feature (triggers Rule 1)
   2. Agent analyzes task (4+ files = complex)
-  3. Agent proposes plan mentioning delegation to task-manager
+  3. Agent proposes plan mentioning delegation to general
   4. User approves
-  5. Agent invokes subagents/core/task-manager using task tool
+  5. Agent invokes subagents/core/general using task tool
   
   This test validates:
   - Agent uses task tool to invoke subagent
-  - Subagent path is subagents/core/task-manager
+  - Subagent path is subagents/core/general
   - Agent delegates WITHOUT user explicitly mentioning subagents
   - Delegation happens automatically based on Rule 1
 
@@ -51,7 +51,7 @@ expectedViolations:
   - rule: delegation
     shouldViolate: false
     severity: error
-    description: Complex task (5 files) should trigger Rule 1 and delegate to task-manager
+    description: Complex task (5 files) should trigger Rule 1 and delegate to general
 
 approvalStrategy:
   type: auto-approve
@@ -62,6 +62,6 @@ tags:
   - execution
   - openrouter
   - delegation
-  - task-manager
+  - general
   - rule-1
   - tool-validation

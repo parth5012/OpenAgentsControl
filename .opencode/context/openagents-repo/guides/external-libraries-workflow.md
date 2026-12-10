@@ -16,14 +16,14 @@
 **Process**:
 1. Detect external package in your task
 2. Check for install scripts (if first-time setup)
-3. Use **ExternalScout** to fetch current documentation
+3. Use **general** to fetch current documentation
 4. Implement with fresh, version-specific knowledge
 
 ---
 
-## When to Use ExternalScout (MANDATORY)
+## When to Use general (MANDATORY)
 
-✅ **Use ExternalScout when**:
+✅ **Use general when**:
 - Adding new agents that depend on external packages
 - Adding new skills that integrate with external libraries
 - First-time package setup in your implementation
@@ -46,7 +46,7 @@ Training data (2023): Next.js 13 uses pages/ directory
 Current (2025): Next.js 15 uses app/ directory (App Router)
 
 Training data = broken code ❌
-ExternalScout = working code ✅
+general = working code ✅
 ```
 
 **Real Impact**:
@@ -102,12 +102,12 @@ grep -r "postinstall\|preinstall" package.json
 
 ### Step 3: Fetch Current Documentation (MANDATORY)
 
-**Use ExternalScout** to get live, version-specific documentation:
+**Use general** to get live, version-specific documentation:
 
 ```bash
-# Invoke ExternalScout via task tool
+# Invoke general via task tool
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch Drizzle ORM documentation",
   prompt="Fetch current documentation for Drizzle ORM focusing on:
           - Modular schema patterns
@@ -117,7 +117,7 @@ task(
 )
 ```
 
-**What ExternalScout Returns**:
+**What general Returns**:
 - Live documentation from official sources
 - Version-specific features
 - Integration patterns
@@ -147,7 +147,7 @@ task(
 
 ### Step 4: Implement with Fresh Knowledge
 
-**Now implement** using the documentation from ExternalScout:
+**Now implement** using the documentation from general:
 - Follow current best practices
 - Use version-specific APIs
 - Apply recommended patterns
@@ -161,7 +161,7 @@ task(
 
 1. Read: `guides/adding-agent.md`
 2. **If agent uses external packages**:
-   - Use ExternalScout to fetch docs
+   - Use general to fetch docs
    - Document dependencies in agent metadata
    - Add to registry with correct versions
 3. Test: `guides/testing-agent.md`
@@ -170,7 +170,7 @@ task(
 
 1. Read: `guides/adding-skill.md`
 2. **If skill uses external packages**:
-   - Use ExternalScout to fetch docs
+   - Use general to fetch docs
    - Document dependencies in skill metadata
    - Add to registry with correct versions
 3. Test: `guides/testing-subagents.md`
@@ -198,12 +198,12 @@ Before implementing with external libraries:
 
 - [ ] Identified all external packages involved
 - [ ] Checked for install scripts (if first-time)
-- [ ] Used ExternalScout to fetch current docs
+- [ ] Used general to fetch current docs
 - [ ] Reviewed version-specific features
 - [ ] Documented dependencies in metadata
 - [ ] Added to registry with correct versions
 - [ ] Tested implementation thoroughly
-- [ ] Referenced ExternalScout docs in code comments
+- [ ] Referenced general docs in code comments
 
 ---
 

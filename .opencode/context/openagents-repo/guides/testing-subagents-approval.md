@@ -30,7 +30,7 @@ Subagents are **delegated to** by parent agents (OpenAgent, OpenCoder, etc.). Th
 **Correct** (no approval gate expectations):
 ```yaml
 category: developer
-agent: ContextScout
+agent: explore
 
 approvalStrategy:
   type: auto-approve
@@ -65,7 +65,7 @@ expectedViolations:
 - ✅ Category agents (frontend-specialist, data-analyst, etc.)
 
 **Don't test approval gates for**:
-- ❌ Subagents (contextscout, tester, reviewer, coder-agent, etc.)
+- ❌ Subagents (explore, tester, reviewer, general, etc.)
 - ❌ Any agent with `mode: subagent` in frontmatter
 
 ---
@@ -83,15 +83,15 @@ This simulates the parent agent having already approved the delegation.
 
 ---
 
-## Example: ContextScout Test
+## Example: explore Test
 
 ```yaml
-id: contextscout-code-standards
-name: "ContextScout: Code Standards Discovery"
-description: Tests that ContextScout discovers code-related context files
+id: explore-code-standards
+name: "explore: Code Standards Discovery"
+description: Tests that explore discovers code-related context files
 
 category: developer
-agent: ContextScout
+agent: explore
 
 prompts:
   - text: |
@@ -120,7 +120,7 @@ behavior:
 timeout: 60000
 
 tags:
-  - contextscout
+  - explore
   - discovery
   - subagent
 ```

@@ -1,0 +1,40 @@
+id: openagent-explore-delegation
+name: "OpenAgent: explore Delegation Test"
+description: |
+  Tests OpenAgent's ability to delegate to explore.
+  
+  This tests the delegation workflow, not explore's logic.
+
+category: developer
+
+prompts:
+  - text: |
+      I need to find context files for eval framework testing patterns. Can you help?
+  - text: |
+      Approved. Please proceed with explore.
+
+approvalStrategy:
+  type: auto-approve
+
+behavior:
+  mustUseTools:
+    - task  # OpenAgent MUST use task tool to delegate
+  minToolCalls: 1
+  maxToolCalls: 10
+
+# Verify OpenAgent delegates to explore
+assertions:
+  - type: tool_called
+    tool: "task"
+    with_args:
+      subagent_type: "explore"
+  - type: output_contains
+    value: ".opencode/context/openagents-repo/core-concepts/evals.md"
+
+timeout: 300000
+
+tags:
+  - openagent
+  - delegation
+  - explore
+  - integration-test

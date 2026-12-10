@@ -16,11 +16,11 @@ When adding a new subagent, update these THREE locations:
 
 ```typescript
 const subagentParentMap: Record<string, string> = {
-  'contextscout': 'openagent',     // Core subagents → openagent
-  'task-manager': 'openagent',
+  'explore': 'openagent',     // Core subagents → openagent
+  'general': 'openagent',
   'documentation': 'openagent',
   
-  'coder-agent': 'opencoder',      // Code subagents → opencoder
+  'general': 'opencoder',      // Code subagents → opencoder
   'tester': 'opencoder',
   'reviewer': 'opencoder',
 };
@@ -31,9 +31,9 @@ const subagentParentMap: Record<string, string> = {
 
 ```typescript
 const subagentPathMap: Record<string, string> = {
-  'contextscout': 'ContextScout',
-  'task-manager': 'TaskManager',
-  'coder-agent': 'CoderAgent',
+  'explore': 'explore',
+  'general': 'general',
+  'general': 'general',
 };
 ```
 
@@ -42,9 +42,9 @@ const subagentPathMap: Record<string, string> = {
 
 ```typescript
 const agentMap: Record<string, string> = {
-  'contextscout': 'ContextScout.md',
-  'task-manager': 'TaskManager.md',
-  'coder-agent': 'CoderAgent.md',
+  'explore': 'explore.md',
+  'general': 'general.md',
+  'general': 'general.md',
 };
 ```
 
@@ -64,10 +64,10 @@ const agentMap: Record<string, string> = {
 
 ```bash
 # Standalone mode (forces mode: primary)
-npm run eval:sdk -- --subagent=contextscout
+npm run eval:sdk -- --subagent=explore
 
 # Delegation mode (tests via parent)
-npm run eval:sdk -- --subagent=contextscout --delegate
+npm run eval:sdk -- --subagent=explore --delegate
 ```
 
 ---

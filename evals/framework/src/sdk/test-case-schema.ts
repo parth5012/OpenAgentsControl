@@ -95,7 +95,7 @@ export const BehaviorExpectationSchema = z.object({
 
   /**
    * Expected agent name (for validation)
-   * Example: "openagent", "opencoder", "coder-agent"
+   * Example: "openagent", "opencoder", "general"
    */
   expectedAgent: z.string().optional(),
 

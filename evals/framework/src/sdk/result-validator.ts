@@ -1,5 +1,5 @@
 /**
- * ResultValidator - Test result validation logic
+ * Resultgeneral - Test result validation logic
  * 
  * Handles validation of test results against expected outcomes:
  * - Behavior expectations (mustUseTools, etc.)
@@ -22,9 +22,9 @@ export interface ValidationLogger {
 }
 
 /**
- * ResultValidator handles test result validation
+ * Resultgeneral handles test result validation
  */
-export class ResultValidator {
+export class Resultgeneral {
   constructor(private readonly logger: ValidationLogger) {}
 
   /**

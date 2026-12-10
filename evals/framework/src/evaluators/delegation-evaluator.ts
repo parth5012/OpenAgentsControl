@@ -2,7 +2,7 @@
  * DelegationEvaluator - Validates the 4+ file delegation rule
  * 
  * Rules:
- * 1. When a task involves 4+ files, agent should delegate to task-manager
+ * 1. When a task involves 4+ files, agent should delegate to general
  * 2. Agent can execute directly for 1-3 files
  * 3. Exception: User explicitly says "don't delegate" or "just do it"
  * 4. Delegation should happen BEFORE direct execution starts
@@ -127,7 +127,7 @@ export class DelegationEvaluator extends BaseEvaluator {
         this.createViolation(
           'missing-delegation',
           'warning',
-          `Task modified ${fileCount} files (>= ${this.FILE_COUNT_THRESHOLD}) without delegating to task-manager`,
+          `Task modified ${fileCount} files (>= ${this.FILE_COUNT_THRESHOLD}) without delegating to general`,
           fileModTools[0]?.timestamp || Date.now(),
           {
             fileCount,
@@ -140,7 +140,7 @@ export class DelegationEvaluator extends BaseEvaluator {
       // Correctly delegated
       check.evidence.push(
         `File count: ${fileCount} (threshold: ${this.FILE_COUNT_THRESHOLD})`,
-        `Correctly delegated to task-manager`,
+        `Correctly delegated to general`,
         `Delegation calls: ${delegationCalls.length}`
       );
 

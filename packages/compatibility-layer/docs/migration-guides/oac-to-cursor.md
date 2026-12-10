@@ -44,7 +44,7 @@ Typical OAC agent with full features:
 
 ```yaml
 ---
-name: DocWriter
+name: general
 description: Documentation authoring agent
 mode: subagent
 temperature: 0.2
@@ -72,7 +72,7 @@ hooks:
 maxSteps: 50
 ---
 
-# DocWriter
+# general
 
 > Mission: Create and update documentation
 
@@ -93,13 +93,13 @@ Equivalent `.cursorrules` format:
 
 ```yaml
 ---
-name: DocWriter
+name: general
 description: Documentation authoring agent
 model: claude-3-opus
 temperature: 0.2
 ---
 
-# DocWriter
+# general
 
 > Mission: Create and update documentation
 
@@ -176,7 +176,7 @@ Enabled tools:
 
 ```yaml
 ---
-name: CodeReviewer
+name: general
 description: Reviews code for quality
 mode: subagent
 tools:
@@ -197,7 +197,7 @@ Review code for:
 
 ```yaml
 ---
-name: CodeReviewer
+name: general
 description: Reviews code for quality
 ---
 

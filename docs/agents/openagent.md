@@ -76,7 +76,7 @@ OpenAgent is a **universal coordinator** - it handles general tasks directly:
 
 **Delegate to opencoder when**: Complex multi-file coding, architecture analysis, deep refactoring, pattern implementation
 
-**Delegate to specialists when**: Testing needed (@tester), review needed (@reviewer), complex task breakdown (@task-manager), comprehensive documentation (@documentation)
+**Delegate to specialists when**: Testing needed (@tester), review needed (@reviewer), complex task breakdown (@general), comprehensive documentation (@documentation)
 
 This means OpenAgent is your go-to coordinator for general tasks and questions. For deep coding work, use **opencoder**.
 
@@ -644,7 +644,7 @@ graph TD
     end
     
     subgraph Step2["Step 2: Create Tasks"]
-        B1[Delegate to task-manager] --> B2[Create task breakdown]
+        B1[Delegate to general] --> B2[Create task breakdown]
         B2 --> B3[Add to manifest with keywords]
         B3 --> B4[Keywords added]
     end
@@ -674,12 +674,12 @@ The manifest is like an **index** that tracks all context files:
   "context_files": {
     "features/user-auth-context.md": {
       "created": "2025-01-18T14:30:22Z",
-      "for": "@task-manager",
+      "for": "@general",
       "keywords": ["user-auth", "authentication", "features"]
     },
     "tasks/user-auth-tasks.md": {
       "created": "2025-01-18T14:32:15Z",
-      "for": "@task-manager",
+      "for": "@general",
       "keywords": ["user-auth", "tasks", "breakdown"]
     }
   },
@@ -729,7 +729,7 @@ graph TD
     
     B -->|Task| D{How complex?}
     
-    D -->|4+ files OR specialized expertise| E[Delegate to task-manager]
+    D -->|4+ files OR specialized expertise| E[Delegate to general]
     E --> E1[Breaks down into subtasks]
     
     D -->|Comprehensive docs OR multi-page| F[Delegate to documentation]
@@ -757,7 +757,7 @@ graph TD
 
 ### Delegation Criteria
 
-#### Delegate to @task-manager when:
+#### Delegate to @general when:
 - ✅ Feature spans **4+ files/modules**
 - ✅ **Complex dependencies** between components
 - ✅ Needs **breakdown into subtasks**
@@ -798,7 +798,7 @@ graph TD
 **Examples**:
 - "Review this code for security issues" → @code/reviewer
 - "Write tests for this module" → @code/tester
-- "Run build and fix errors" → @code/build-agent
+- "Run build and fix errors" → @code/general
 
 ---
 
@@ -830,10 +830,10 @@ sequenceDiagram
     User->>OpenAgent: "Build authentication system"
     
     Note over OpenAgent: Stage 1: Analyze
-    OpenAgent->>OpenAgent: Complex task, needs task-manager
+    OpenAgent->>OpenAgent: Complex task, needs general
     
     Note over OpenAgent: Stage 2: Approve
-    OpenAgent->>User: ## Proposed Plan<br/>1. Create requirements<br/>2. Delegate to task-manager<br/>3. Review breakdown<br/><br/>**Approval needed**
+    OpenAgent->>User: ## Proposed Plan<br/>1. Create requirements<br/>2. Delegate to general<br/>3. Review breakdown<br/><br/>**Approval needed**
     User->>OpenAgent: Approved
     
     Note over OpenAgent: Stage 3: Execute
@@ -841,7 +841,7 @@ sequenceDiagram
     OpenAgent->>Session: Create features/user-auth-context.md
     Session-->>OpenAgent: File created, added to manifest
     
-    OpenAgent->>Specialist: @task-manager: Break down auth system<br/>Context: .tmp/sessions/abc123/features/user-auth-context.md
+    OpenAgent->>Specialist: @general: Break down auth system<br/>Context: .tmp/sessions/abc123/features/user-auth-context.md
     Specialist->>Session: Create tasks/user-auth-tasks.md
     Specialist-->>OpenAgent: Task breakdown complete
     
@@ -875,14 +875,14 @@ sequenceDiagram
     Note over User,Specialist: Step 1: Initial Request
     User->>OpenAgent: "Build auth system"
     OpenAgent->>Manifest: Create features/user-auth-context.md<br/>Keywords: [user-auth, authentication]
-    OpenAgent->>Specialist: @task-manager
+    OpenAgent->>Specialist: @general
     Specialist->>Manifest: Create tasks/user-auth-tasks.md<br/>Keywords: [user-auth, tasks]
     
     Note over User,Specialist: Step 2: Later Request
     User->>OpenAgent: "Implement login component"
     OpenAgent->>Manifest: Search for "login" or "user-auth"
     Manifest-->>OpenAgent: Found:<br/>- features/user-auth-context.md<br/>- tasks/user-auth-tasks.md
-    OpenAgent->>Specialist: @coder-agent: Implement login<br/><br/>Related context:<br/>- features/user-auth-context.md<br/>- tasks/user-auth-tasks.md
+    OpenAgent->>Specialist: @general: Implement login<br/><br/>Related context:<br/>- features/user-auth-context.md<br/>- tasks/user-auth-tasks.md
     Specialist->>Manifest: Read context files
     Specialist-->>OpenAgent: Login component implemented with full context
     
@@ -966,7 +966,7 @@ Step 3: "Implement the login component"
 ### 4. Leverage Specialist Agents
 
 Let OpenAgent delegate to specialists:
-- **Complex features** → Let task-manager break them down
+- **Complex features** → Let general break them down
 - **Documentation** → Let documentation agent create comprehensive docs
 - **Code review** → Let reviewer agent check for issues
 
@@ -1014,7 +1014,7 @@ When making follow-up requests, reference previous work:
 You can adjust when OpenAgent delegates by modifying the criteria in `.opencode/agent/core/openagent.md`:
 
 **Current defaults**:
-- 4+ files → Delegate to task-manager
+- 4+ files → Delegate to general
 - Specialized expertise needed → Delegate to appropriate specialist
 - 1-3 files → Execute directly
 
@@ -1074,7 +1074,7 @@ OpenAgent works great with other agents in your profile:
 
 **Example workflow**:
 1. OpenAgent plans the feature
-2. @coder-agent implements it
+2. @general implements it
 3. @tester writes tests
 4. @reviewer checks quality
 5. @documentation documents it

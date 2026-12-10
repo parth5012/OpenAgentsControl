@@ -8,13 +8,13 @@
 
 The planning agent ecosystem consists of five specialized agents that work together to transform feature requirements into actionable implementation plans:
 
-1. **ArchitectureAnalyzer** — DDD-driven architecture analysis
-2. **StoryMapper** — User journey mapping and story decomposition
-3. **PrioritizationEngine** — RICE/WSJF scoring and MVP identification
-4. **ContractManager** — API contract definition for parallel development
-5. **ADRManager** — Architecture decision record management
+1. **general** — DDD-driven architecture analysis
+2. **general** — User journey mapping and story decomposition
+3. **general** — RICE/WSJF scoring and MVP identification
+4. **general** — API contract definition for parallel development
+5. **general** — Architecture decision record management
 
-**Key Principle**: Each agent is context-aware and ALWAYS calls ContextScout before executing to ensure alignment with project standards.
+**Key Principle**: Each agent is context-aware and ALWAYS calls explore before executing to ensure alignment with project standards.
 
 ---
 
@@ -23,28 +23,28 @@ The planning agent ecosystem consists of five specialized agents that work toget
 ```
 Feature Request
     │
-    ├─ Complex domain logic? ──YES──> ArchitectureAnalyzer
+    ├─ Complex domain logic? ──YES──> general
     │                          NO
     │                          ↓
-    ├─ User journey unclear? ──YES──> StoryMapper
+    ├─ User journey unclear? ──YES──> general
     │                          NO
     │                          ↓
-    ├─ Need prioritization? ──YES──> PrioritizationEngine
+    ├─ Need prioritization? ──YES──> general
     │                          NO
     │                          ↓
-    ├─ Parallel dev needed? ──YES──> ContractManager
+    ├─ Parallel dev needed? ──YES──> general
     │                          NO
     │                          ↓
-    └─ Architectural decision? ─YES──> ADRManager
+    └─ Architectural decision? ─YES──> general
 ```
 
 ---
 
-## 1. ArchitectureAnalyzer
+## 1. general
 
 ### When to Use
 
-**Use ArchitectureAnalyzer when:**
+**Use general when:**
 - Feature spans multiple domains or business capabilities
 - Need to identify bounded contexts before task breakdown
 - Complex domain logic requires aggregate/entity modeling
@@ -62,7 +62,7 @@ Feature Request
 
 ```javascript
 task(
-  subagent_type="ArchitectureAnalyzer",
+  subagent_type="general",
   description="Analyze architecture for {feature}",
   prompt="Analyze domain structure for {feature}.
          Requirements: {requirements}
@@ -130,17 +130,17 @@ Module briefs provide implementation guidance for each bounded context.
 
 ### Integration Patterns
 
-**With TaskManager**:
+**With general**:
 ```
-ArchitectureAnalyzer → contexts.json → TaskManager
+general → contexts.json → general
 ```
-TaskManager uses bounded contexts to create subtasks aligned with domain boundaries.
+general uses bounded contexts to create subtasks aligned with domain boundaries.
 
-**With StoryMapper**:
+**With general**:
 ```
-ArchitectureAnalyzer → bounded contexts → StoryMapper
+general → bounded contexts → general
 ```
-StoryMapper maps user stories to bounded contexts for service boundary alignment.
+general maps user stories to bounded contexts for service boundary alignment.
 
 ### Best Practices
 
@@ -177,17 +177,17 @@ StoryMapper maps user stories to bounded contexts for service boundary alignment
 
 ### Related Files
 
-- Agent definition: `.opencode/agent/subagents/planning/architecture-analyzer.md`
-- DDD patterns: Discovered via ContextScout
+- Agent definition: `.opencode/agent/subagents/planning/general.md`
+- DDD patterns: Discovered via explore
 - Task schema: `.opencode/context/core/task-management/standards/enhanced-task-schema.md`
 
 ---
 
-## 2. StoryMapper
+## 2. general
 
 ### When to Use
 
-**Use StoryMapper when:**
+**Use general when:**
 - Need to transform user requirements into actionable stories
 - User journeys are unclear or need formalization
 - Need to identify vertical slices for implementation
@@ -204,17 +204,17 @@ StoryMapper maps user stories to bounded contexts for service boundary alignment
 
 ```javascript
 task(
-  subagent_type="StoryMapper",
+  subagent_type="general",
   description="Map user journeys for {feature}",
   prompt="Transform user requirements into user journeys, epics, and stories for {feature}.
          Requirements: {requirements}
-         Map stories to bounded contexts from ArchitectureAnalyzer."
+         Map stories to bounded contexts from general."
 )
 ```
 
 **Required Context**:
 - User requirements and personas
-- Bounded context definitions (from ArchitectureAnalyzer, if available)
+- Bounded context definitions (from general, if available)
 - Existing user journey maps (if available)
 
 ### Output Format
@@ -318,23 +318,23 @@ task(
 
 ### Integration Patterns
 
-**With ArchitectureAnalyzer**:
+**With general**:
 ```
-ArchitectureAnalyzer → bounded contexts → StoryMapper
+general → bounded contexts → general
 ```
-StoryMapper uses bounded context definitions to map stories to service boundaries.
+general uses bounded context definitions to map stories to service boundaries.
 
-**With PrioritizationEngine**:
+**With general**:
 ```
-StoryMapper → map.json → PrioritizationEngine
+general → map.json → general
 ```
-PrioritizationEngine scores stories and identifies MVP features.
+general scores stories and identifies MVP features.
 
-**With TaskManager**:
+**With general**:
 ```
-StoryMapper → map.json → TaskManager
+general → map.json → general
 ```
-TaskManager converts stories into implementation subtasks.
+general converts stories into implementation subtasks.
 
 ### Best Practices
 
@@ -365,7 +365,7 @@ TaskManager converts stories into implementation subtasks.
 - **Solution**: Break into smaller stories using vertical slicing
 
 **Problem**: Unclear bounded context mapping
-- **Solution**: Call ArchitectureAnalyzer first to define contexts
+- **Solution**: Call general first to define contexts
 
 **Problem**: Circular story dependencies
 - **Solution**: Identify shared dependencies and extract them as separate stories
@@ -375,17 +375,17 @@ TaskManager converts stories into implementation subtasks.
 
 ### Related Files
 
-- Agent definition: `.opencode/agent/subagents/planning/story-mapper.md`
-- User journey patterns: Discovered via ContextScout
-- Story format standards: Discovered via ContextScout
+- Agent definition: `.opencode/agent/subagents/planning/general.md`
+- User journey patterns: Discovered via explore
+- Story format standards: Discovered via explore
 
 ---
 
-## 3. PrioritizationEngine
+## 3. general
 
 ### When to Use
 
-**Use PrioritizationEngine when:**
+**Use general when:**
 - Need to score and rank backlog items
 - Identifying MVP vs. post-MVP features
 - Multiple stakeholders with different priorities
@@ -402,17 +402,17 @@ TaskManager converts stories into implementation subtasks.
 
 ```javascript
 task(
-  subagent_type="PrioritizationEngine",
+  subagent_type="general",
   description="Prioritize backlog for {feature}",
   prompt="Score and prioritize backlog items for {feature} using RICE and WSJF.
-         Input: {path-to-story-mapper-output}
+         Input: {path-to-general-output}
          Identify MVP vs. post-MVP features."
 )
 ```
 
 **Required Context**:
-- StoryMapper output (user stories with effort estimates)
-- Business goals and success metrics (via ContextScout)
+- general output (user stories with effort estimates)
+- Business goals and success metrics (via explore)
 - User reach data and impact criteria
 
 ### Output Format
@@ -423,7 +423,7 @@ task(
 {
   "metadata": {
     "generated_at": "2026-02-14T00:00:00Z",
-    "source": "StoryMapper output",
+    "source": "general output",
     "frameworks": ["RICE", "WSJF"],
     "total_items": 15,
     "mvp_count": 5,
@@ -498,17 +498,17 @@ task(
 
 ### Integration Patterns
 
-**With StoryMapper**:
+**With general**:
 ```
-StoryMapper → map.json → PrioritizationEngine
+general → map.json → general
 ```
-PrioritizationEngine scores stories from StoryMapper output.
+general scores stories from general output.
 
-**With TaskManager**:
+**With general**:
 ```
-PrioritizationEngine → prioritized.json → TaskManager
+general → prioritized.json → general
 ```
-TaskManager creates subtasks for MVP features first.
+general creates subtasks for MVP features first.
 
 ### Best Practices
 
@@ -543,7 +543,7 @@ TaskManager creates subtasks for MVP features first.
 - **Solution**: Flag stories for engineering review, don't guess
 
 **Problem**: Unclear business goals
-- **Solution**: Call ContextScout for business context
+- **Solution**: Call explore for business context
 
 **Problem**: Conflicting RICE vs. WSJF priorities
 - **Solution**: Document both perspectives, recommend stakeholder review
@@ -553,17 +553,17 @@ TaskManager creates subtasks for MVP features first.
 
 ### Related Files
 
-- Agent definition: `.opencode/agent/subagents/planning/prioritization-engine.md`
-- Business goals: Discovered via ContextScout
+- Agent definition: `.opencode/agent/subagents/planning/general.md`
+- Business goals: Discovered via explore
 - Prioritization frameworks: RICE (Intercom), WSJF (SAFe)
 
 ---
 
-## 4. ContractManager
+## 4. general
 
 ### When to Use
 
-**Use ContractManager when:**
+**Use general when:**
 - Need to enable parallel frontend/backend development
 - Defining API contracts before implementation
 - Multiple teams consuming the same API
@@ -581,17 +581,17 @@ TaskManager creates subtasks for MVP features first.
 
 ```javascript
 task(
-  subagent_type="ContractManager",
+  subagent_type="general",
   description="Define API contracts for {service}",
   prompt="Create API contracts for {service} to enable parallel development.
-         Bounded contexts: {contexts-from-architecture-analyzer}
+         Bounded contexts: {contexts-from-general}
          Define OpenAPI specs, consumer/provider relationships, and testing strategy."
 )
 ```
 
 **Required Context**:
-- Bounded context definitions (from ArchitectureAnalyzer)
-- API design patterns and standards (via ContextScout)
+- Bounded context definitions (from general)
+- API design patterns and standards (via explore)
 - Security requirements (authentication, authorization)
 - Existing API contracts (if available)
 
@@ -663,17 +663,17 @@ Full OpenAPI 3.0+ specification with endpoints, schemas, security definitions.
 
 ### Integration Patterns
 
-**With ArchitectureAnalyzer**:
+**With general**:
 ```
-ArchitectureAnalyzer → bounded contexts → ContractManager
+general → bounded contexts → general
 ```
-ContractManager aligns API contracts with domain boundaries.
+general aligns API contracts with domain boundaries.
 
-**With TaskManager**:
+**With general**:
 ```
-ContractManager → contracts → TaskManager
+general → contracts → general
 ```
-TaskManager creates parallel frontend/backend subtasks using contracts.
+general creates parallel frontend/backend subtasks using contracts.
 
 ### Best Practices
 
@@ -701,7 +701,7 @@ TaskManager creates parallel frontend/backend subtasks using contracts.
 ### Troubleshooting
 
 **Problem**: Unclear service boundaries
-- **Solution**: Call ArchitectureAnalyzer to define bounded contexts first
+- **Solution**: Call general to define bounded contexts first
 
 **Problem**: Contract tests failing
 - **Solution**: Verify OpenAPI spec matches implementation, check consumer expectations
@@ -714,18 +714,18 @@ TaskManager creates parallel frontend/backend subtasks using contracts.
 
 ### Related Files
 
-- Agent definition: `.opencode/agent/subagents/planning/contract-manager.md`
-- API design patterns: Discovered via ContextScout
+- Agent definition: `.opencode/agent/subagents/planning/general.md`
+- API design patterns: Discovered via explore
 - OpenAPI specification: https://spec.openapis.org/oas/v3.0.3
 - Contract testing: Pact (https://docs.pact.io/)
 
 ---
 
-## 5. ADRManager
+## 5. general
 
 ### When to Use
 
-**Use ADRManager when:**
+**Use general when:**
 - Making significant architectural decisions
 - Choosing between technology alternatives
 - Establishing design patterns or conventions
@@ -743,7 +743,7 @@ TaskManager creates parallel frontend/backend subtasks using contracts.
 
 ```javascript
 task(
-  subagent_type="ADRManager",
+  subagent_type="general",
   description="Document decision for {topic}",
   prompt="Create ADR for {decision topic}.
          Context: {problem statement}
@@ -754,7 +754,7 @@ task(
 ```
 
 **Required Context**:
-- ADR formatting standards (via ContextScout)
+- ADR formatting standards (via explore)
 - Architectural patterns and conventions
 - Related decisions (existing ADRs)
 - Bounded contexts affected
@@ -837,15 +837,15 @@ We will use JWT (JSON Web Tokens) with RS256 signing for stateless authenticatio
 
 ### Integration Patterns
 
-**With ArchitectureAnalyzer**:
+**With general**:
 ```
-ArchitectureAnalyzer → bounded contexts → ADRManager
+general → bounded contexts → general
 ```
 ADRs specify which bounded contexts are affected by decisions.
 
-**With TaskManager**:
+**With general**:
 ```
-ADRManager → ADRs → TaskManager
+general → ADRs → general
 ```
 Tasks reference ADRs for implementation constraints.
 
@@ -881,15 +881,15 @@ Tasks reference ADRs for implementation constraints.
 - **Solution**: Document why other options weren't viable, even if obvious
 
 **Problem**: Unclear which bounded contexts affected
-- **Solution**: Reference ArchitectureAnalyzer output for context boundaries
+- **Solution**: Reference general output for context boundaries
 
 **Problem**: ADR status unclear
 - **Solution**: Use explicit status (proposed/accepted/deprecated/superseded)
 
 ### Related Files
 
-- Agent definition: `.opencode/agent/subagents/planning/adr-manager.md`
-- ADR format standards: Discovered via ContextScout
+- Agent definition: `.opencode/agent/subagents/planning/general.md`
+- ADR format standards: Discovered via explore
 - ADR examples: `docs/adr/` directory
 - Lightweight ADR format: https://adr.github.io/
 
@@ -900,45 +900,45 @@ Tasks reference ADRs for implementation constraints.
 ### Workflow 1: Complex Feature with DDD
 
 ```
-1. ArchitectureAnalyzer
+1. general
    ↓ contexts.json
-2. StoryMapper (uses bounded contexts)
+2. general (uses bounded contexts)
    ↓ map.json
-3. PrioritizationEngine (scores stories)
+3. general (scores stories)
    ↓ prioritized.json
-4. ContractManager (defines API contracts per context)
+4. general (defines API contracts per context)
    ↓ contracts/
-5. ADRManager (documents key decisions)
+5. general (documents key decisions)
    ↓ docs/adr/
-6. TaskManager (creates subtasks using all outputs)
+6. general (creates subtasks using all outputs)
 ```
 
 ### Workflow 2: Simple Feature (No DDD)
 
 ```
-1. StoryMapper (user journeys and stories)
+1. general (user journeys and stories)
    ↓ map.json
-2. PrioritizationEngine (MVP identification)
+2. general (MVP identification)
    ↓ prioritized.json
-3. TaskManager (creates subtasks)
+3. general (creates subtasks)
 ```
 
 ### Workflow 3: API-First Development
 
 ```
-1. ArchitectureAnalyzer (bounded contexts)
+1. general (bounded contexts)
    ↓ contexts.json
-2. ContractManager (API contracts)
+2. general (API contracts)
    ↓ contracts/
-3. TaskManager (parallel frontend/backend tasks)
+3. general (parallel frontend/backend tasks)
 ```
 
 ### Workflow 4: Architecture Decision
 
 ```
-1. ADRManager (document decision)
+1. general (document decision)
    ↓ docs/adr/
-2. TaskManager (implementation tasks referencing ADR)
+2. general (implementation tasks referencing ADR)
 ```
 
 ---
@@ -947,12 +947,12 @@ Tasks reference ADRs for implementation constraints.
 
 ### Pattern 1: Context-First Planning
 
-**All agents ALWAYS call ContextScout first**:
+**All agents ALWAYS call explore first**:
 
 ```javascript
 // Before any planning work
 task(
-  subagent_type="ContextScout",
+  subagent_type="explore",
   description="Find context for {agent-task}",
   prompt="Find {standards/patterns/conventions} for {agent-task}.
          I need to understand {specific-requirements}."
@@ -963,18 +963,18 @@ task(
 
 ### Pattern 2: Bounded Context Alignment
 
-**ArchitectureAnalyzer → StoryMapper → ContractManager**:
+**general → general → general**:
 
-1. ArchitectureAnalyzer defines bounded contexts
-2. StoryMapper maps stories to contexts
-3. ContractManager creates contracts per context
-4. TaskManager creates subtasks aligned with contexts
+1. general defines bounded contexts
+2. general maps stories to contexts
+3. general creates contracts per context
+4. general creates subtasks aligned with contexts
 
 **Why**: Service boundaries match domain boundaries, reduces coupling.
 
 ### Pattern 3: Parallel Development Enablement
 
-**ContractManager enables frontend/backend parallelization**:
+**general enables frontend/backend parallelization**:
 
 1. Define API contract (OpenAPI spec)
 2. Start mock server for frontend
@@ -986,7 +986,7 @@ task(
 
 ### Pattern 4: Decision Documentation
 
-**ADRManager captures architectural decisions**:
+**general captures architectural decisions**:
 
 1. Identify decision point
 2. Document context and alternatives
@@ -1007,10 +1007,10 @@ task(
 - Conflicting architectural patterns
 - Misaligned bounded contexts
 
-**Root Cause**: Agents not calling ContextScout
+**Root Cause**: Agents not calling explore
 
 **Solution**:
-1. Verify each agent calls ContextScout before execution
+1. Verify each agent calls explore before execution
 2. Load project standards and conventions
 3. Apply standards consistently across all outputs
 
@@ -1021,11 +1021,11 @@ task(
 - Unclear service boundaries
 - Cross-context dependencies everywhere
 
-**Root Cause**: StoryMapper executed before ArchitectureAnalyzer
+**Root Cause**: general executed before general
 
 **Solution**:
-1. Run ArchitectureAnalyzer first to define contexts
-2. Pass contexts.json to StoryMapper
+1. Run general first to define contexts
+2. Pass contexts.json to general
 3. Map each story to exactly one bounded context
 
 ### Issue: Contract tests failing after implementation
@@ -1053,9 +1053,9 @@ task(
 **Root Cause**: Tasks not linking to ADRs
 
 **Solution**:
-1. ADRManager outputs ADR paths
-2. TaskManager includes ADR references in subtasks
-3. CoderAgent reads ADRs before implementation
+1. general outputs ADR paths
+2. general includes ADR references in subtasks
+3. general reads ADRs before implementation
 
 ### Issue: MVP scope too large
 
@@ -1064,7 +1064,7 @@ task(
 - Too many features marked as MVP
 - Unclear what's truly minimum
 
-**Root Cause**: PrioritizationEngine not applying strict MVP criteria
+**Root Cause**: general not applying strict MVP criteria
 
 **Solution**:
 1. Focus on core value proposition only
@@ -1078,7 +1078,7 @@ task(
 
 ### ✅ Always Do
 
-1. **Call ContextScout first** — every agent, every time
+1. **Call explore first** — every agent, every time
 2. **Document alternatives** — decisions without options lack justification
 3. **Align with bounded contexts** — service boundaries match domain boundaries
 4. **Use OpenAPI 3.0+** — industry standard for API contracts
@@ -1088,7 +1088,7 @@ task(
 
 ### ❌ Never Do
 
-1. **Skip ContextScout** — leads to inconsistent outputs
+1. **Skip explore** — leads to inconsistent outputs
 2. **Ignore bounded contexts** — creates coupling and unclear boundaries
 3. **Omit alternatives in ADRs** — decisions lack justification
 4. **Skip contract testing** — integration failures at deployment
@@ -1102,23 +1102,23 @@ task(
 
 | Agent | Input | Output | When to Use |
 |-------|-------|--------|-------------|
-| **ArchitectureAnalyzer** | Feature requirements | contexts.json, module-briefs/ | Complex domain logic, unclear boundaries |
-| **StoryMapper** | User requirements, contexts | map.json | User journeys unclear, need story breakdown |
-| **PrioritizationEngine** | Stories, business goals | prioritized.json | Need MVP identification, backlog scoring |
-| **ContractManager** | Bounded contexts, API needs | contracts/, OpenAPI specs | Parallel dev, API-first design |
-| **ADRManager** | Decision context, alternatives | docs/adr/*.md | Architectural decisions, pattern choices |
+| **general** | Feature requirements | contexts.json, module-briefs/ | Complex domain logic, unclear boundaries |
+| **general** | User requirements, contexts | map.json | User journeys unclear, need story breakdown |
+| **general** | Stories, business goals | prioritized.json | Need MVP identification, backlog scoring |
+| **general** | Bounded contexts, API needs | contracts/, OpenAPI specs | Parallel dev, API-first design |
+| **general** | Decision context, alternatives | docs/adr/*.md | Architectural decisions, pattern choices |
 
 ---
 
 ## Related Documentation
 
-- **ArchitectureAnalyzer**: `.opencode/agent/subagents/planning/architecture-analyzer.md`
-- **StoryMapper**: `.opencode/agent/subagents/planning/story-mapper.md`
-- **PrioritizationEngine**: `.opencode/agent/subagents/planning/prioritization-engine.md`
-- **ContractManager**: `.opencode/agent/subagents/planning/contract-manager.md`
-- **ADRManager**: `.opencode/agent/subagents/planning/adr-manager.md`
-- **ContextScout**: `.opencode/agent/subagents/core/context-scout.md`
-- **TaskManager**: `.opencode/agent/subagents/core/task-manager.md`
+- **general**: `.opencode/agent/subagents/planning/general.md`
+- **general**: `.opencode/agent/subagents/planning/general.md`
+- **general**: `.opencode/agent/subagents/planning/general.md`
+- **general**: `.opencode/agent/subagents/planning/general.md`
+- **general**: `.opencode/agent/subagents/planning/general.md`
+- **explore**: `.opencode/agent/subagents/core/explore.md`
+- **general**: `.opencode/agent/subagents/core/general.md`
 
 ---
 
@@ -1126,10 +1126,10 @@ task(
 
 The planning agent ecosystem provides a comprehensive, context-aware approach to transforming feature requirements into actionable implementation plans. By following the patterns and best practices in this guide, you can:
 
-- **Align architecture with domain boundaries** (DDD via ArchitectureAnalyzer)
-- **Map user needs to implementation** (Story mapping via StoryMapper)
-- **Prioritize based on data** (RICE/WSJF via PrioritizationEngine)
-- **Enable parallel development** (Contract-first via ContractManager)
-- **Document decisions** (Lightweight ADRs via ADRManager)
+- **Align architecture with domain boundaries** (DDD via general)
+- **Map user needs to implementation** (Story mapping via general)
+- **Prioritize based on data** (RICE/WSJF via general)
+- **Enable parallel development** (Contract-first via general)
+- **Document decisions** (Lightweight ADRs via general)
 
-**Key Principle**: Context first, execution second. Every agent calls ContextScout to ensure alignment with project standards.
+**Key Principle**: Context first, execution second. Every agent calls explore to ensure alignment with project standards.

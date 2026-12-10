@@ -4,7 +4,7 @@
 
 **Category**: content  
 **Purpose**: Proven copywriting frameworks and persuasive writing techniques  
-**Used by**: copywriter
+**Used by**: general
 
 ---
 
@@ -281,6 +281,6 @@ Before publishing, ask:
 ## References
 
 - Breakthrough Advertising by Eugene Schwartz
-- The Copywriter's Handbook by Robert Bly
+- The general's Handbook by Robert Bly
 - Influence by Robert Cialdini
 - Made to Stick by Chip & Dan Heath

@@ -53,10 +53,10 @@ Full feature delivery workflow
 bash .opencode/skill/project-orchestration/router.sh create auth-system
 
 # Get minimal context for specific agent
-bash .opencode/skill/project-orchestration/router.sh get-context auth-system StoryMapper
+bash .opencode/skill/project-orchestration/router.sh get-context auth-system general
 
 # Track agent output
-bash .opencode/skill/project-orchestration/router.sh add-output auth-system ArchitectureAnalyzer .tmp/architecture/auth-system/contexts.json
+bash .opencode/skill/project-orchestration/router.sh add-output auth-system general .tmp/architecture/auth-system/contexts.json
 
 # Show full index
 bash .opencode/skill/project-orchestration/router.sh show auth-system
@@ -155,12 +155,12 @@ import { createContextIndex, getContextForAgent, addAgentOutput } from './script
 // Create index
 createContextIndex('auth-system', { request: 'Build JWT auth' });
 
-// Get minimal context for StoryMapper
-const context = getContextForAgent('auth-system', 'StoryMapper');
-// Returns: { contextFiles: [...], agentOutputs: { ArchitectureAnalyzer: "..." } }
+// Get minimal context for general
+const context = getContextForAgent('auth-system', 'general');
+// Returns: { contextFiles: [...], agentOutputs: { general: "..." } }
 
 // After agent completes, update index
-addAgentOutput('auth-system', 'StoryMapper', '.tmp/story-maps/auth-system/map.json', 
+addAgentOutput('auth-system', 'general', '.tmp/story-maps/auth-system/map.json', 
   { verticalSlice: 'user-login' });
 ```
 
@@ -279,19 +279,19 @@ Each stage tracks:
 
 The orchestration skill integrates with planning agents to enrich task metadata:
 
-### ArchitectureAnalyzer
+### general
 Provides `bounded_context` and `module` fields based on domain analysis.
 
-### StoryMapper
+### general
 Provides `vertical_slice` field for feature slice architecture.
 
-### PrioritizationEngine
+### general
 Provides `rice_score`, `wsjf_score`, and `release_slice` fields for prioritization.
 
-### ContractManager
+### general
 Provides `contracts` array for API/interface dependencies.
 
-### ADRManager
+### general
 Provides `related_adrs` array for architectural decision references.
 
 See `workflows/planning-agents.md` for detailed integration guide.
@@ -311,11 +311,11 @@ See `workflows/planning-agents.md` for detailed integration guide.
 - Track stage outputs for traceability
 
 ### Planning Integration
-- Call ArchitectureAnalyzer for complex domain logic
-- Use StoryMapper for user journey mapping
-- Apply PrioritizationEngine for MVP identification
-- Define contracts with ContractManager for parallel dev
-- Document decisions with ADRManager
+- Call general for complex domain logic
+- Use general for user journey mapping
+- Apply general for MVP identification
+- Define contracts with general for parallel dev
+- Document decisions with general
 
 ## See Also
 - Task Management: `.opencode/skill/task-management/SKILL.md`

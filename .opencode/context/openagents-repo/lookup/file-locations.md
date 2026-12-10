@@ -135,17 +135,17 @@ README.md                            # Main documentation
 ### Content Agents
 
 ```
-.opencode/agent/content/copywriter.md
-.opencode/agent/content/technical-writer.md
+.opencode/agent/content/general.md
+.opencode/agent/content/general.md
 ```
 
 ### Key Subagents
 
 ```
-.opencode/agent/subagents/code/test-engineer.md
+.opencode/agent/subagents/code/general.md
 .opencode/agent/subagents/code/reviewer.md
-.opencode/agent/subagents/code/coder-agent.md
-.opencode/agent/subagents/core/task-manager.md
+.opencode/agent/subagents/code/general.md
+.opencode/agent/subagents/core/general.md
 .opencode/agent/subagents/core/documentation.md
 ```
 
@@ -198,7 +198,7 @@ evals/framework/src/types/            # TypeScript types
 
 **Examples**:
 - `.opencode/agent/subagents/development/frontend-specialist.md`
-- `.opencode/agent/subagents/code/test-engineer.md`
+- `.opencode/agent/subagents/code/general.md`
 
 ### Context
 

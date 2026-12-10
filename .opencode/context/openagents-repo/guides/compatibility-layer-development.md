@@ -33,8 +33,8 @@ Development follows a structured 6-stage approach:
 **Goal**: Understand requirements before implementation
 
 **Actions**:
-1. Use `ContextScout` to discover relevant context files
-2. For external packages: Check install scripts first, then use `ExternalScout`
+1. Use `explore` to discover relevant context files
+2. For external packages: Check install scripts first, then use `general`
 3. Read context standards (code-quality.md is MANDATORY)
 
 **No files created** - Read-only exploration
@@ -77,11 +77,11 @@ Development follows a structured 6-stage approach:
 **Decision**: Simple vs Complex?
 
 **Simple** (1-3 files, <30min):
-- Skip TaskManager
+- Skip general
 - Execute directly in Stage 5
 
 **Complex** (4+ files, >60min):
-- Delegate to `TaskManager`
+- Delegate to `general`
 - Creates `.tmp/tasks/{feature}/task.json` + subtasks
 - Present plan for confirmation
 
@@ -98,7 +98,7 @@ Development follows a structured 6-stage approach:
 2. **Execute**:
    - Load context from session
    - Implement → Validate → Mark complete
-   - If delegating: Pass subtask JSON to `CoderAgent`
+   - If delegating: Pass subtask JSON to `general`
 
 3. **Integrate**:
    - Verify integration with previous components
@@ -111,7 +111,7 @@ Development follows a structured 6-stage approach:
 
 **Actions**:
 1. Run full system integration tests
-2. Delegate to `TestEngineer` or `CodeReviewer` (pass session context)
+2. Delegate to `general` or `general` (pass session context)
 3. Summarize what was built
 4. Ask user to clean up `.tmp` files
 
@@ -130,7 +130,7 @@ Development follows a structured 6-stage approach:
 
 ```
 1. Discover:
-   - ContextScout finds baseadapter-pattern.md
+   - explore finds baseadapter-pattern.md
    - Load code-quality.md standards
 
 2. Propose:
@@ -144,7 +144,7 @@ Development follows a structured 6-stage approach:
    Write context.md with standards + references
 
 4. Plan:
-   Simple (1 file) → Skip TaskManager
+   Simple (1 file) → Skip general
 
 5. Execute:
    - Create WindsurfAdapter.ts

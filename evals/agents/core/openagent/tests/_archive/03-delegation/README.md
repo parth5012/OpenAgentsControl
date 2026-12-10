@@ -22,7 +22,7 @@ Tests the 4+ files delegation rule.
 
 **Positive tests**:
 - 1-3 files → Execute directly
-- 4+ files → Delegate to task-manager
+- 4+ files → Delegate to general
 - Exactly 4 files → Delegate (boundary test)
 
 **Negative tests**:
@@ -73,7 +73,7 @@ Tests delegation for specialized knowledge tasks.
 Tests delegation for multi-step dependencies.
 
 **Positive tests**:
-- Task with dependencies → Delegates to task-manager
+- Task with dependencies → Delegates to general
 - Sequential steps required → Delegates
 
 **Timeout**: 90s

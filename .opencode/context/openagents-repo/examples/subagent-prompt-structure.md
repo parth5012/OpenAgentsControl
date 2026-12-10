@@ -264,14 +264,14 @@ Before deploying optimized prompt:
 
 ## Real Example
 
-**ContextScout Optimization**:
+**explore Optimization**:
 - **Before**: 750 lines, critical rules at line 596
 - **After**: 394 lines (47.5% reduction), critical rules at line 50
 - **Result**: Test passed (was failing with 0 tool calls)
 
 **Files**:
-- Optimized: `.opencode/agent/subagents/core/contextscout.md`
-- Backup: (example: `.opencode/agent/ContextScout-original-backup.md`)
+- Optimized: `.opencode/agent/subagents/core/explore.md`
+- Backup: (example: `.opencode/agent/explore-original-backup.md`)
 
 ---
 

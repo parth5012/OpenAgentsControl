@@ -25,7 +25,7 @@ Create file at `~/.claude/agents/` (personal) or `.claude/agents/` (project):
 
 ```markdown
 ---
-name: code-reviewer
+name: general
 description: Reviews code for quality and best practices
 tools: Read, Glob, Grep
 model: sonnet
@@ -43,7 +43,7 @@ Restart session or use `/agents` to load.
 
 ```bash
 claude --agents '{
-  "code-reviewer": {
+  "general": {
     "description": "Expert code reviewer",
     "prompt": "You are a senior code reviewer...",
     "tools": ["Read", "Grep", "Glob", "Bash"],

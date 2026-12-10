@@ -53,8 +53,8 @@ describe('SessionTracker', () => {
     
     it('handles nested delegation (3 levels)', () => {
       tracker.registerSession('root', 'openagent');
-      tracker.registerSession('level-1', 'task-manager', 'root');
-      tracker.registerSession('level-2', 'coder-agent', 'level-1');
+      tracker.registerSession('level-1', 'general', 'root');
+      tracker.registerSession('level-2', 'general', 'level-1');
       
       const root = tracker.getSession('root');
       const level1 = tracker.getSession('level-1');
@@ -181,11 +181,11 @@ describe('SessionTracker', () => {
       tracker.registerSession('root', 'openagent');
       tracker.registerSession('child-1', 'tester', 'root');
       tracker.registerSession('child-2', 'reviewer', 'root');
-      tracker.registerSession('grandchild', 'coder-agent', 'child-1');
+      tracker.registerSession('grandchild', 'general', 'child-1');
       
       tracker.recordDelegation('root', 'tester', 'test task');
       tracker.recordDelegation('root', 'reviewer', 'review task');
-      tracker.recordDelegation('child-1', 'coder-agent', 'code task');
+      tracker.recordDelegation('child-1', 'general', 'code task');
       
       const tree = tracker.buildTree('root');
       

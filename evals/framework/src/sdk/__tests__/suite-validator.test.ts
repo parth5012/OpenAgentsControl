@@ -1,5 +1,5 @@
 /**
- * Tests for SuiteValidator category-based identity and path resolution.
+ * Tests for Suitegeneral category-based identity and path resolution.
  *
  * Uses the REAL evals/agents directory as agentsDir so that the canonical
  * `core/openagent` core suite and its nested test paths are exercised
@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { SuiteValidator } from '../suite-validator.js';
+import { Suitegeneral } from '../suite-validator.js';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { mkdtempSync, writeFileSync, rmSync } from 'fs';
@@ -50,7 +50,7 @@ function makeSuite(overrides: Record<string, unknown> = {}): Record<string, unkn
   };
 }
 
-describe('SuiteValidator - category-based identities', () => {
+describe('Suitegeneral - category-based identities', () => {
   let tmpDir: string;
 
   beforeAll(() => {
@@ -70,7 +70,7 @@ describe('SuiteValidator - category-based identities', () => {
   describe('canonical id resolution (criterion 1)', () => {
     it('accepts canonical core/openagent suite and resolves its test paths', () => {
       // Arrange
-      const validator = new SuiteValidator(agentsDir);
+      const validator = new Suitegeneral(agentsDir);
 
       // Act
       const result = validator.validateSuiteFile('core/openagent', coreSuitePath);
@@ -88,7 +88,7 @@ describe('SuiteValidator - category-based identities', () => {
   describe('legacy id resolution (criterion 2)', () => {
     it('accepts legacy "openagent" request and resolves to the canonical dir', () => {
       // Arrange
-      const validator = new SuiteValidator(agentsDir);
+      const validator = new Suitegeneral(agentsDir);
 
       // Act: request with the legacy flat id against the canonical suite file
       const result = validator.validateSuiteFile('openagent', coreSuitePath);
@@ -108,7 +108,7 @@ describe('SuiteValidator - category-based identities', () => {
         'conflict.json',
         makeSuite({ agent: 'core/opencoder' })
       );
-      const validator = new SuiteValidator(agentsDir);
+      const validator = new Suitegeneral(agentsDir);
 
       // Act
       const result = validator.validateSuiteFile('core/openagent', fixturePath);
@@ -126,7 +126,7 @@ describe('SuiteValidator - category-based identities', () => {
         'no-conflict.json',
         makeSuite({ agent: 'core/openagent' })
       );
-      const validator = new SuiteValidator(agentsDir);
+      const validator = new Suitegeneral(agentsDir);
 
       // Act
       const result = validator.validateSuiteFile('openagent', fixturePath);
@@ -156,7 +156,7 @@ describe('SuiteValidator - category-based identities', () => {
           ]
         })
       );
-      const validator = new SuiteValidator(agentsDir);
+      const validator = new Suitegeneral(agentsDir);
 
       // Act
       const result = validator.validateSuiteFile('core/openagent', fixturePath);
@@ -184,7 +184,7 @@ describe('SuiteValidator - category-based identities', () => {
           ]
         })
       );
-      const validator = new SuiteValidator(agentsDir);
+      const validator = new Suitegeneral(agentsDir);
 
       // Act
       const result = validator.validateSuiteFile('core/openagent', fixturePath);
@@ -200,7 +200,7 @@ describe('SuiteValidator - category-based identities', () => {
   describe('schema acceptance matrix', () => {
     it('accepts all supported core agent id forms and rejects unknown flat ids', () => {
       // Arrange
-      const validator = new SuiteValidator(agentsDir);
+      const validator = new Suitegeneral(agentsDir);
 
       // Act + Assert: supported forms validate at the data/schema level
       for (const agent of ['openagent', 'opencoder', 'core/openagent', 'core/opencoder']) {

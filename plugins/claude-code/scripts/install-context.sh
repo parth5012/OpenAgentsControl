@@ -231,7 +231,7 @@ main() {
 
   write_manifest "${profile}" "${categories}" "${COMMIT_SHA}"
 
-  # Write .oac.json for project installs so context-scout uses the fast path
+  # Write .oac.json for project installs so explore uses the fast path
   if [ "${global}" = false ]; then
     if [ ! -f "${oac_json}" ]; then
       printf '{\n  "version": "1",\n  "context": {\n    "root": ".claude/context"\n  }\n}\n' > "${oac_json}"

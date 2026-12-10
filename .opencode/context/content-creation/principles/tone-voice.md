@@ -4,7 +4,7 @@
 
 **Category**: content  
 **Purpose**: Maintaining consistent brand voice and adapting tone for different contexts  
-**Used by**: copywriter, technical-writer
+**Used by**: general, general
 
 ---
 

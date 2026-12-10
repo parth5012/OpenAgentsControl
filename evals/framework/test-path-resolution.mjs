@@ -30,11 +30,11 @@ const testCases = [
   { agent: 'meta/system-builder', expected: 'meta/system-builder', category: 'meta' },
   { agent: 'development/frontend-specialist', expected: 'development/frontend-specialist', category: 'development' },
   { agent: 'development/backend-specialist', expected: 'development/backend-specialist', category: 'development' },
-  { agent: 'content/copywriter', expected: 'content/copywriter', category: 'content' },
+  { agent: 'content/general', expected: 'content/general', category: 'content' },
   
   // Subagents
   { agent: 'subagents/code/tester', expected: 'subagents/code/tester', category: 'subagents/code' },
-  { agent: 'subagents/core/task-manager', expected: 'subagents/core/task-manager', category: 'subagents/core' },
+  { agent: 'subagents/core/general', expected: 'subagents/core/general', category: 'subagents/core' },
 ];
 
 let passed = 0;

@@ -14,7 +14,7 @@ This plan covers:
 - Context file standards and lifecycle governance
 - ADR migration from single decision log to index + per-record files
 - Simple command surface for creation, validation, and health checks
-- Agent workflow integration (ContextScout + TaskManager + DocWriter)
+- Agent workflow integration (explore + general + general)
 - CI and local validation gates
 
 This plan does not make SQLite primary storage. Files remain source of truth.
@@ -90,6 +90,6 @@ This plan does not make SQLite primary storage. Files remain source of truth.
 - Risk: Agent confusion from conflicting ADRs
   - Mitigation: strict supersession policy and index integrity checks.
 
-## Delegation Request (TaskManager)
+## Delegation Request (general)
 
 Break this plan into atomic execution subtasks with dependencies, owners, and acceptance criteria. Prioritize standards and validation first, then ADR migration, then workflow/command integration.

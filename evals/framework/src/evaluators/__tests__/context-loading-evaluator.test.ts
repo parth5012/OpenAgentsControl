@@ -223,7 +223,7 @@ describe('ContextLoadingEvaluator', () => {
 
     it('should detect task as execution tool', async () => {
       const timeline: TimelineEvent[] = [
-        createTaskToolEvent('subagents/code/coder-agent', 1000),
+        createTaskToolEvent('subagents/code/general', 1000),
       ];
 
       const result = await evaluator.evaluate(timeline, mockSessionInfo);

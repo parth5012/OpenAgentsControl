@@ -107,13 +107,13 @@ That's 7 commands total. Nothing else ships in v1.0.
 │   │   ├── openagent.md              # Primary orchestrator
 │   │   └── opencoder.md              # Code implementation
 │   ├── development/
-│   │   ├── TestEngineer.md
-│   │   ├── CodeReviewer.md
-│   │   ├── CoderAgent.md
-│   │   └── BuildAgent.md
+│   │   ├── general.md
+│   │   ├── general.md
+│   │   ├── general.md
+│   │   └── general.md
 │   └── discovery/
-│       ├── ContextScout.md
-│       └── ExternalScout.md
+│       ├── explore.md
+│       └── general.md
 ├── context/
 │   ├── core/
 │   │   └── standards/

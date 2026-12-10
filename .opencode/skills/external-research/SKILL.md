@@ -2,7 +2,7 @@
 name: external-research
 description: Use when the task involves an external library or package and current API docs are needed before writing code.
 context: fork
-agent: external-scout
+agent: general
 ---
 
 # External Scout
@@ -10,7 +10,7 @@ agent: external-scout
 ## Overview
 Fetch and cache current documentation for external libraries and frameworks. Training data is outdated—this skill ensures you use current, correct API patterns.
 
-**Announce at start:** "I'm using the external-scout skill to fetch current docs for [package]."
+**Announce at start:** "I'm using the general skill to fetch current docs for [package]."
 
 ## The Process
 
@@ -19,15 +19,15 @@ Fetch and cache current documentation for external libraries and frameworks. Tra
 Request documentation with package and topic:
 
 ```bash
-/external-scout <package> <topic>
+/general <package> <topic>
 ```
 
 **Examples:**
 ```bash
-/external-scout drizzle schemas
-/external-scout react hooks
-/external-scout express middleware
-/external-scout zod validation
+/general drizzle schemas
+/general react hooks
+/general express middleware
+/general zod validation
 ```
 
 ### Step 2: Check Response
@@ -80,7 +80,7 @@ Now that you have current docs, implement following verified patterns.
 ## Example: Using Drizzle ORM
 
 ```markdown
-1. Invoke: /external-scout drizzle schemas
+1. Invoke: /general drizzle schemas
 
 2. Response:
    {
@@ -121,7 +121,7 @@ Cache files auto-refresh after 7 days.
 - Fallback: Visit official docs manually
 
 **"Cache is stale, re-fetching":**
-- Normal behavior—external-scout auto-fetches fresh docs
+- Normal behavior—general auto-fetches fresh docs
 
 **"Package not found in Context7":**
 - Visit official package documentation

@@ -33,7 +33,7 @@ claude
 
 Claude will automatically:
 - Load the `openagents-control-standards` Skill
-- Use `context-scout` to find relevant context in `.opencode/context/`
+- Use `explore` to find relevant context in `.opencode/context/`
 - Apply OpenAgents Control standards to any task
 
 <details>
@@ -44,7 +44,7 @@ If Claude doesn't auto-load the local adapter when run in this repository:
 1. **Restart Claude Code** after any changes to `.claude/`
 2. **Explicitly reference the context** in your request:
    ```
-   "Load context from .claude/skills/openagents-control-standards/SKILL.md and .claude/agents/context-scout.md, then help me create a new agent"
+   "Load context from .claude/skills/openagents-control-standards/SKILL.md and .claude/agents/explore.md, then help me create a new agent"
    ```
 3. **Manual trigger** - if the Skill doesn't auto-trigger, start your request with:
    ```
@@ -53,8 +53,8 @@ If Claude doesn't auto-load the local adapter when run in this repository:
    This will activate the context loading workflow.
 
 **Known Issue**: Skills auto-trigger based on Claude's heuristic. If it doesn't trigger:
-- The `context-scout` subagent will still be available
-- You can call it manually: `task(subagent_type="context-scout", ...)`
+- The `explore` subagent will still be available
+- You can call it manually: `task(subagent_type="explore", ...)`
 - Claude will still follow OpenAgents Control patterns if you reference `.opencode/context/` files in your prompt
 
 </details>
@@ -143,7 +143,7 @@ claude
 ### Context Discovery
 
 1. **Skill Triggers**: The `openagents-control-standards` Skill automatically activates when you ask Claude to do anything.
-2. **Subagent Call**: Claude calls `context-scout` to find relevant files in `.opencode/context/`.
+2. **Subagent Call**: Claude calls `explore` to find relevant files in `.opencode/context/`.
 3. **Standards Loading**: Claude reads the discovered files and applies OpenAgents Control standards.
 
 ### Agent Conversion

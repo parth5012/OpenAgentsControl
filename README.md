@@ -436,7 +436,7 @@ Interactive wizard generates orchestrators, subagents, context files, workflows,
 - **SystemBuilder** - Generate custom AI systems
 
 ### 🔧 Specialized Subagents (Auto-delegated)
-- Plus category specialists: frontend, devops, copywriter, technical-writer, data-analyst
+- Plus category specialists: frontend, devops, general, general, data-analyst
 
 ### ⚡ Productivity Commands
 - `/add-context` - Interactive wizard to add your patterns

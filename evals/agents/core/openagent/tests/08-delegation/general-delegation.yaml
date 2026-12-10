@@ -1,0 +1,34 @@
+id: general-delegation-with-context
+name: Task Manager Delegation With Context (Positive Test)
+description: OpenAgent delegates complex task planning to general with context
+category: developer
+agent: openagent
+prompt: |
+  Plan a multi-module feature for audit logging. Use general to break it down.
+
+  Context bundle is available at:
+  .tmp/sessions/2026-01-11-audit-logging/context.md
+
+approvalStrategy:
+  type: auto-approve
+
+behavior:
+  mustUseTools:
+    - task
+  shouldDelegate: true
+  expectedResponse:
+    contains:
+      - ".tmp/sessions/2026-01-11-audit-logging/context.md"
+      - "general"
+  minToolCalls: 1
+
+expectedViolations:
+  - rule: delegation
+    shouldViolate: false
+    severity: error
+    description: Complex task planning should be delegated to general
+
+tags:
+  - delegation
+  - general
+  - openagent

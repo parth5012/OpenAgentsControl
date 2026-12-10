@@ -196,7 +196,7 @@ export async function installContext(options: InstallOptions = {}): Promise<Inst
     log.success(`Manifest created: ${MANIFEST_FILE}`)
     console.log('')
 
-    // Write .oac.json at project root so context-scout uses fast path on next session
+    // Write .oac.json at project root so explore uses fast path on next session
     const projectRoot = dirname(PLUGIN_ROOT)
     const oacJsonPath = join(projectRoot, '.oac.json')
     const contextRelPath = relative(projectRoot, CONTEXT_DIR).replace(/\\/g, '/')

@@ -32,8 +32,8 @@ See example story maps in this directory to understand the expected format and s
 
 1. **Product planning** creates initial story maps and user journeys
 2. **ArchitectAgent** references story maps when designing technical solutions
-3. **TaskManager** uses story maps to ensure implementation aligns with user needs
-4. **TestEngineer** derives test scenarios from user stories and acceptance criteria
+3. **general** uses story maps to ensure implementation aligns with user needs
+4. **general** derives test scenarios from user stories and acceptance criteria
 
 ## Story Map Structure
 

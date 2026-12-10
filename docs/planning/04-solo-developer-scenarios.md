@@ -73,7 +73,7 @@ oac init
     Cursor
     Both
 
-✓ Installed openagent + coder-agent + tester
+✓ Installed openagent + general + tester
 ✓ Added Node.js context
 ✓ Ready to code!
 
@@ -346,7 +346,7 @@ oac update --safe
 cd ~/projects/api-project
 oac list
   ✓ openagent
-  ✓ coder-agent
+  ✓ general
   ✓ tester
 
 cd ~/projects/frontend-project
@@ -473,13 +473,13 @@ Now let's set up your first project:
 
 ? Install recommended agents for Node.js?
   - openagent (core AI agent)
-  - coder-agent (coding specialist)
+  - general (coding specialist)
   - tester (testing expert)
   (Y/n) y
 
 ⚡ Installing...
 ✓ openagent
-✓ coder-agent  
+✓ general  
 ✓ tester
 
 ✅ All set! Your project is ready.
@@ -533,7 +533,7 @@ oac browse
 📦 Popular Agents                    [Agents | Skills | Contexts]
 
   ✓ openagent                        ⭐ 4.9  (15.2k) ✓ Official
-  ✓ coder-agent                      ⭐ 4.8  (12.1k) ✓ Official
+  ✓ general                      ⭐ 4.8  (12.1k) ✓ Official
   ✓ tester                           ⭐ 4.9  (11.8k) ✓ Official
   
   frontend-specialist                ⭐ 4.7  (8.3k)  ✓ Verified

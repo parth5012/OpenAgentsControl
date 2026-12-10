@@ -31,8 +31,8 @@ See example architecture documents in this directory to understand the expected 
 ## Workflow Integration
 
 1. **ArchitectAgent** creates architecture documents during planning phase
-2. **TaskManager** references these documents when breaking down implementation tasks
-3. **CoderAgent** uses these as blueprints during implementation
+2. **general** references these documents when breaking down implementation tasks
+3. **general** uses these as blueprints during implementation
 4. **ReviewAgent** validates implementation against architectural specifications
 
 ## Best Practices

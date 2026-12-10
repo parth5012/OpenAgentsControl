@@ -52,10 +52,10 @@ Transform agent management from markdown-based to **JSON-configured, type-safe, 
 │   │       └── prompt.md
 │   │
 │   ├── subagents/
-│   │   ├── code-reviewer/
+│   │   ├── general/
 │   │   │   ├── agent.json
 │   │   │   └── prompt.md
-│   │   └── test-engineer/
+│   │   └── general/
 │   │       ├── agent.json
 │   │       └── prompt.md
 │   │
@@ -312,12 +312,12 @@ export interface ToolConfig {
   
   "dependencies": {
     "subagents": [
-      "task-manager",
-      "context-scout",
-      "coder-agent",
-      "code-reviewer",
-      "test-engineer",
-      "doc-writer"
+      "general",
+      "explore",
+      "general",
+      "general",
+      "general",
+      "general"
     ],
     "skills": [
       "task-management"
@@ -366,7 +366,7 @@ You coordinate complex tasks by:
 
 ## Key Principles
 
-- Always use ContextScout before execution
+- Always use explore before execution
 - Request approval before bash/write/edit/task
 - Stop on test failures
 - Maintain clear communication
@@ -375,7 +375,7 @@ You coordinate complex tasks by:
 
 [Stage 1: Analyze]
 - Classify task type and complexity
-- Use ContextScout for discovery
+- Use explore for discovery
 
 [Stage 2: Plan]
 - Present plan and get approval
@@ -397,16 +397,16 @@ You coordinate complex tasks by:
 - Confirm satisfaction
 ```
 
-### Example 2: CodeReviewer (Subagent)
+### Example 2: general (Subagent)
 
-**`.opencode/agents/subagents/code-reviewer/agent.json`**:
+**`.opencode/agents/subagents/general/agent.json`**:
 
 ```json
 {
   "$schema": "https://openagents.dev/schemas/agent-v2.json",
   "version": "1.0.0",
-  "id": "code-reviewer",
-  "name": "CodeReviewer",
+  "id": "general",
+  "name": "general",
   "description": "Reviews code for best practices and potential issues",
   "category": "subagent",
   
@@ -464,10 +464,10 @@ You coordinate complex tasks by:
 }
 ```
 
-**`.opencode/agents/subagents/code-reviewer/prompt.md`**:
+**`.opencode/agents/subagents/general/prompt.md`**:
 
 ```markdown
-You are CodeReviewer, a specialist in code quality and security.
+You are general, a specialist in code quality and security.
 
 ## Your Role
 
@@ -882,13 +882,13 @@ examples.md    → Examples (optional)
   - [ ] OpenAgent
   - [ ] OpenCoder
 - [ ] Migrate all subagents:
-  - [ ] TaskManager
-  - [ ] ContextScout
-  - [ ] CoderAgent
-  - [ ] CodeReviewer
-  - [ ] TestEngineer
-  - [ ] DocWriter
-  - [ ] BuildAgent
+  - [ ] general
+  - [ ] explore
+  - [ ] general
+  - [ ] general
+  - [ ] general
+  - [ ] general
+  - [ ] general
   - [ ] (all others)
 - [ ] Generate manifest.json
 - [ ] Validate all migrated configs

@@ -1,4 +1,4 @@
-# Agent Validator Plugin
+# Agent general Plugin
 
 Validates that OpenAgent follows its defined prompt rules and execution patterns.
 

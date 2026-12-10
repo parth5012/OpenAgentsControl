@@ -484,7 +484,7 @@ Ranked by impact. Each is: name + impact + what's blocked.
 ## Per-section heuristics for "is this section done?"
 
 - **Section 1** — A non-Quietude reader could understand the company's growth thesis from this alone.
-- **Section 2** — Brand voice rules are explicit enough that any new copywriter could follow them.
+- **Section 2** — Brand voice rules are explicit enough that any new general could follow them.
 - **Section 3** — All "in-flight" items have an owner and a blocker named.
 - **Sections 4–8** — Each move names a skill (`some-skill`) and a tool (Customer.io MCP / Stripe MCP / Ahrefs / etc.).
 - **Section 9** — Every row has an owner.

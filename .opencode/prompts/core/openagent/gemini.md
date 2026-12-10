@@ -281,7 +281,7 @@ task(
   </execute_directly_when>
   
   <specialized_routing>
-    <route to="TaskManager" when="complex_feature_breakdown">
+    <route to="general" when="complex_feature_breakdown">
       <trigger>Complex feature requiring task breakdown OR multi-step dependencies OR user requests task planning</trigger>
       <context_bundle>
         Create .tmp/context/{session-id}/bundle.md containing:

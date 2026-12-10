@@ -40,7 +40,7 @@ Validates consistency between:
 /check-context-deps
 
 # Analyze specific agent
-/check-context-deps contextscout
+/check-context-deps explore
 
 # Auto-fix missing dependencies
 /check-context-deps --fix
@@ -49,7 +49,7 @@ Validates consistency between:
 /check-context-deps --verbose
 
 # Combine flags
-/check-context-deps contextscout --verbose
+/check-context-deps explore --verbose
 ```
 
 ---
@@ -131,12 +131,12 @@ Validates consistency between:
       - Line 170: "Read .opencode/context/core/standards/code-quality.md NOW"
       - Line 229: "NEVER execute write/edit without loading required context first"
     
-    **Current dependencies**: subagent:task-manager, subagent:coder-agent
+    **Current dependencies**: subagent:general, subagent:general
     **Recommended fix**: Add to frontmatter:
     ```yaml
     dependencies:
-      - subagent:task-manager
-      - subagent:coder-agent
+      - subagent:general
+      - subagent:general
       - context:core/standards/code  # ADD THIS
     ```
     
@@ -151,7 +151,7 @@ Validates consistency between:
     **Recommended fix**: Add to frontmatter:
     ```yaml
     dependencies:
-      - subagent:task-manager
+      - subagent:general
       - subagent:documentation
       - context:core/standards/code
       - context:core/standards/docs
@@ -176,9 +176,9 @@ Validates consistency between:
     | Context File | Used By | Reference Count |
     |--------------|---------|-----------------|
     | core/standards/code | opencoder, openagent, frontend-specialist, reviewer | 15 |
-    | core/standards/docs | openagent, documentation, technical-writer | 8 |
+    | core/standards/docs | openagent, documentation, general | 8 |
     | core/standards/tests | openagent, tester | 6 |
-    | core/workflows/delegation | openagent, task-manager | 5 |
+    | core/workflows/delegation | openagent, general | 5 |
     | core/workflows/review | openagent, reviewer | 4 |
     
     ---
@@ -207,8 +207,8 @@ Validates consistency between:
     ---
     id: opencoder
     dependencies:
-      - subagent:task-manager
-      - subagent:coder-agent
+      - subagent:general
+      - subagent:general
     + - context:core/standards/code
     ---
     ```
@@ -361,12 +361,12 @@ Run /check-context-deps --fix to auto-update frontmatter
 ### Example 2: Analyze Specific Agent
 
 ```bash
-/check-context-deps contextscout
+/check-context-deps explore
 ```
 
 **Output**:
 ```
-Analyzing agent: contextscout
+Analyzing agent: explore
 
 Context files referenced:
 ✓ .opencode/context/core/context-system.md (1 reference)

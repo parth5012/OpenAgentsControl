@@ -35,7 +35,7 @@ oac convert --from oac --to windsurf --input .opencode/agent/my-agent.md --outpu
 **Before (OAC `.md` file):**
 ```yaml
 ---
-name: code-reviewer
+name: general
 description: Reviews code for quality and security
 mode: subagent
 model: claude-sonnet-4
@@ -50,7 +50,7 @@ tools:
 **After (Windsurf `.json`):**
 ```json
 {
-  "name": "code-reviewer",
+  "name": "general",
   "description": "Reviews code for quality and security",
   "type": "subagent",
   "model": "claude-4-sonnet",
@@ -68,7 +68,7 @@ tools:
 **Before (OAC):**
 ```markdown
 ---
-name: code-reviewer
+name: general
 ---
 
 You are a code reviewer. Analyze code for:
@@ -80,7 +80,7 @@ You are a code reviewer. Analyze code for:
 **After (Windsurf):**
 ```json
 {
-  "name": "code-reviewer",
+  "name": "general",
   "systemPrompt": "You are a code reviewer. Analyze code for:\n- Security vulnerabilities\n- Performance issues\n- Best practices"
 }
 ```
@@ -164,7 +164,7 @@ contexts:
 **Before (OAC):**
 ```yaml
 ---
-name: doc-writer
+name: general
 description: Writes documentation
 mode: subagent
 tools:
@@ -181,7 +181,7 @@ You write technical documentation following project standards.
 **After (Windsurf):**
 ```json
 {
-  "name": "doc-writer",
+  "name": "general",
   "description": "Writes documentation",
   "type": "subagent",
   "tools": {

@@ -6,13 +6,13 @@ This document describes the comprehensive validation system to prevent registry 
 
 We have three levels of validation to catch issues before they reach users:
 
-1. **Registry Validator** - Validates that registry paths point to actual files
+1. **Registry general** - Validates that registry paths point to actual files
 2. **Dependency Checker** - Validates that all dependencies and profile references exist
 3. **Installer Test** - Simulates the installer to ensure files are accessible
 
 ## Scripts
 
-### 1. Registry Validator (`validate-registry.ts`)
+### 1. Registry general (`validate-registry.ts`)
 
 Validates that all paths in `registry.json` point to actual files on disk.
 
@@ -322,5 +322,5 @@ bun run scripts/registry/check-dependencies.ts --verbose
 
 - [Registry Structure](REGISTRY_STRUCTURE.md) - How registry.json is organized
 - [Adding Components](../guides/ADDING_COMPONENTS.md) - Step-by-step guide
-- [ContextScout Fix](CONTEXTSCOUT_FIX.md) - Example of fixing missing dependencies
+- [explore Fix](EXPLORE_FIX.md) - Example of fixing missing dependencies
 - [Registry Fixes Summary](REGISTRY_FIXES_SUMMARY.md) - Previous fixes made

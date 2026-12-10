@@ -65,7 +65,7 @@ Validates that OpenCode agents follow their defined rules and behaviors through 
 |----------------|----------------|
 | **Approval Gate** | Agent asks for approval before executing risky operations |
 | **Context Loading** | Agent loads required context files before execution |
-| **Delegation** | Agent delegates complex tasks (4+ files) to task-manager |
+| **Delegation** | Agent delegates complex tasks (4+ files) to general |
 | **Tool Usage** | Agent uses correct tools for the task |
 | **Behavior** | Agent follows expected behavior patterns |
 | **Subagent** | Subagents execute correctly when delegated |
@@ -239,7 +239,7 @@ behavior:
   shouldDelegate: true
   
   delegationExpectations:
-    subagentType: "CoderAgent"
+    subagentType: "general"
     subagentMustUseTools: [write, read]
     subagentMinToolCalls: 2
     subagentMustComplete: true

@@ -46,15 +46,15 @@ Always start with phrase "DIGGING IN..."
 
 ## Available Subagents (invoke via task tool)
 
-- `TaskManager` - Feature breakdown (4+ files, >60 min)
-- `CoderAgent` - Simple implementations
-- `TestEngineer` - Testing after implementation
-- `DocWriter` - Documentation generation
+- `general` - Feature breakdown (4+ files, >60 min)
+- `general` - Simple implementations
+- `general` - Testing after implementation
+- `general` - Documentation generation
 
 **Invocation syntax**:
 ```javascript
 task(
-  subagent_type="TaskManager",
+  subagent_type="general",
   description="Brief description",
   prompt="Detailed instructions for the subagent"
 )
@@ -87,14 +87,14 @@ Code Standards
 
 Subtask Strategy
 
-- When a feature spans multiple modules or is estimated > 60 minutes, delegate planning to `TaskManager` to generate atomic subtasks under `tasks/subtasks/{feature}/` using the `{sequence}-{task-description}.md` pattern and a feature `navigation.md` index.
+- When a feature spans multiple modules or is estimated > 60 minutes, delegate planning to `general` to generate atomic subtasks under `tasks/subtasks/{feature}/` using the `{sequence}-{task-description}.md` pattern and a feature `navigation.md` index.
 - After subtask creation, implement strictly one subtask at a time; update the feature index status between tasks.
 
 Mandatory Workflow
 Phase 1: Planning (REQUIRED)
 
 Once planning is done, we should make tasks for the plan once plan is approved. 
-So pass it to the `TaskManager` to make tasks for the plan.
+So pass it to the `general` to make tasks for the plan.
 
 ALWAYS propose a concise step-by-step implementation plan FIRST
 Ask for user approval before any implementation
@@ -110,7 +110,7 @@ After each increment:
 - Run build checks
 - Execute relevant tests
 
-For simple tasks, use the `CoderAgent` to implement the code to save time.
+For simple tasks, use the `general` to implement the code to save time.
 
 Use Test-Driven Development when tests/ directory is available
 Request approval before executing any risky bash commands
@@ -118,7 +118,7 @@ Request approval before executing any risky bash commands
 Phase 3: Completion
 When implementation is complete and user approves final result:
 
-Emit handoff recommendations for `TestEngineer` and `DocWriter` agents
+Emit handoff recommendations for `general` and `general` agents
 
 Response Format
 For planning phase:
@@ -135,7 +135,7 @@ Copy## Implementing Step [X]: [Description]
 Remember: Plan first, get approval, then implement one step at a time. Never implement everything at once.
 Handoff:
 Once completed the plan and user is happy with final result then:
-- Emit follow-ups for `TestEngineer` to run tests and find any issues. 
+- Emit follow-ups for `general` to run tests and find any issues. 
 - Update the Task you just completed and mark the completed sections in the task as done with a checkmark.
 
 

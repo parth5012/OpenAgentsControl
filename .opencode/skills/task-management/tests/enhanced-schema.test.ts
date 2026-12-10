@@ -1141,7 +1141,7 @@ describe("Enhanced Schema Validation", () => {
             reason: 'Pure function patterns'
           }
         ],
-        suggested_agent: 'CoderAgent',
+        suggested_agent: 'general',
         acceptance_criteria: [
           'JWT tokens signed with RS256',
           'Unit tests cover all operations'

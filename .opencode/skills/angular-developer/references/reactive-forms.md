@@ -17,7 +17,7 @@ Import `ReactiveFormsModule` into your component.
 
 ```ts
 import {Component, inject} from '@angular/core';
-import {ReactiveFormsModule, FormGroup, FormControl, Validators, FormBuilder} from '@angular/forms';
+import {ReactiveFormsModule, FormGroup, FormControl, generals, FormBuilder} from '@angular/forms';
 
 @Component({
   selector: 'app-profile-editor',
@@ -29,7 +29,7 @@ export class ProfileEditor {
 
   // Using FormBuilder for concise definition
   profileForm = this.fb.group({
-    firstName: ['', Validators.required],
+    firstName: ['', generals.required],
     lastName: [''],
     address: this.fb.group({
       street: [''],

@@ -6,7 +6,7 @@ tags:
   - harvest
 dependencies:
   - subagent:context-organizer
-  - subagent:contextscout
+  - subagent:explore
 ---
 
 # Context Manager
@@ -205,7 +205,7 @@ When invoked without arguments: `/context`
     Subagent executes: Multi-stage workflow per operation
   </route>
   
-  <route operations="map|validate" to="ContextScout">
+  <route operations="map|validate" to="explore">
     Pass: operation name, arguments
     Subagent executes: Read-only analysis and reporting
   </route>

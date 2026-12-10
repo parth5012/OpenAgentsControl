@@ -1,7 +1,7 @@
 # OAC Context Discovery Protocol
 
 > Single source of truth for all context root discovery.
-> Referenced by: context-scout agent, context-discovery skill, any agent needing project context.
+> Referenced by: explore agent, context-discovery skill, any agent needing project context.
 
 ---
 
@@ -61,7 +61,7 @@ Check each path **in order**. Stop at the first that has a `navigation.md` file:
 
 ## Step 3: Signal .oac.json Creation
 
-After a successful discovery chain match, signal the **main agent** (not context-scout — it is read-only) to write `.oac.json` at the project root **only if** the resolved root is project-local:
+After a successful discovery chain match, signal the **main agent** (not explore — it is read-only) to write `.oac.json` at the project root **only if** the resolved root is project-local:
 
 | Resolved root           | Write .oac.json? |
 |-------------------------|------------------|
@@ -122,7 +122,7 @@ Always return these three values:
 
 ## Notes for Callers
 
-- **context-scout** is read-only — it signals `write_oac_json: true` but cannot write the file itself.
+- **explore** is read-only — it signals `write_oac_json: true` but cannot write the file itself.
 - **Main agent** (or install-context) is responsible for writing `.oac.json`.
 - **install-context** always writes `.oac.json` after a successful install — no discovery needed.
 - Once `.oac.json` exists, discovery chain never runs again (fast path always wins).

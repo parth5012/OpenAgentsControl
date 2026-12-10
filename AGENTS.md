@@ -60,7 +60,7 @@ Create atomic commits for every project — one logical change per commit, never
 - **Orchestrator Role**: Never pollute main context with broad searches, heavy file reading, or repetitive code loops. Proactively delegate.
 - **OpenCode Subagents**:
   - Codebase exploration: delegate to `explore` subagent.
-  - Research & graphify inspection: delegate to `researcher` / `general`.
+  - Research & graphify inspection: delegate to `explore` / `general`.
   - Coding & implementation: delegate isolated tasks to `general`.
   - TDD & test writing: delegate to `general`.
   - Code reviews: delegate to `general`.

@@ -36,4 +36,4 @@ ln -s "$(pwd)/.opencode/integrations/claude-code" "$CLAUDE_DIR"
 
 echo "✅ Sync complete!"
 echo "💡 To use in Claude Code, run: claude"
-echo "   Claude will now automatically use 'context-scout' and apply 'repo-standards'."
+echo "   Claude will now automatically use 'explore' and apply 'repo-standards'."

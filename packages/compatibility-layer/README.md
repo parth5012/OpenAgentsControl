@@ -11,7 +11,7 @@
 This package provides bidirectional conversion between OpenAgents Control (OAC) agent format and various AI coding tools:
 
 - **Cursor IDE** - VSCode-based AI editor with `.cursorrules`
-  [![Cursor IDE](./docs/migration-guides/contextscout-cursor.png)](./docs/migration-guides/oac-to-cursor.md)
+  [Cursor IDE migration guide](./docs/migration-guides/oac-to-cursor.md)
 - **Claude Code** - Anthropic's official CLI with `config.json` and `agents/*.md`
   [![Claude Code](./docs/migration-guides/claude-code-validation.png)](./docs/migration-guides/oac-to-claude.md)
 - **Windsurf** - AI-powered development environment with JSON config

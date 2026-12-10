@@ -95,8 +95,8 @@ These are the agents you launch directly with `opencode --agent <name>`.
 
 | Agent | File | Purpose |
 |-------|------|---------|
-| **Copywriter** | `agent/content/copywriter.md` | Marketing copy, product descriptions |
-| **Technical Writer** | `agent/content/technical-writer.md` | API docs, technical documentation |
+| **general** | `agent/content/general.md` | Marketing copy, product descriptions |
+| **Technical Writer** | `agent/content/general.md` | API docs, technical documentation |
 | **Data Analyst** | `agent/data/data-analyst.md` | Data analysis, reporting |
 
 ---
@@ -143,7 +143,7 @@ You never launch these directly. The primary agents delegate to them automatical
 | Subagent | File | What It Does |
 |----------|------|-------------|
 | **ImageSpecialist** | `subagents/utils/image-specialist.md` | Image editing and analysis via Gemini |
-| **ContextRetriever** | `subagents/core/context-retriever.md` | Generic context search across the repo |
+| **ContextRetriever** | `subagents/core/explore.md` | Generic context search across the repo |
 
 ---
 

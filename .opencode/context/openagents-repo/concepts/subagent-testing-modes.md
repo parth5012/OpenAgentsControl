@@ -25,13 +25,13 @@ The mode determines which agent runs and how tools are used.
 
 **Command**:
 ```bash
-npm run eval:sdk -- --subagent=ContextScout
+npm run eval:sdk -- --subagent=explore
 ```
 
 **What Happens**:
 - Eval framework forces `mode: primary` (overrides `mode: subagent`)
-- ContextScout runs as the primary agent
-- ContextScout uses tools directly (glob, read, grep, list)
+- explore runs as the primary agent
+- explore uses tools directly (glob, read, grep, list)
 - No parent agent involved
 
 **Use For**:
@@ -55,8 +55,8 @@ npm run eval:sdk -- --agent=core/openagent --pattern="delegation/*.yaml"
 
 **What Happens**:
 - OpenAgent runs as primary agent
-- OpenAgent uses `task` tool to delegate to ContextScout
-- ContextScout runs with `mode: subagent` (natural mode)
+- OpenAgent uses `task` tool to delegate to explore
+- explore runs with `mode: subagent` (natural mode)
 - Tests full delegation workflow
 
 **Use For**:
@@ -81,11 +81,11 @@ npm run eval:sdk -- --agent=core/openagent --pattern="delegation/*.yaml"
 
 **Common Mistake**:
 ```bash
-# ❌ WRONG - This runs OpenAgent, not ContextScout
-npm run eval:sdk -- --agent=ContextScout
+# ❌ WRONG - This runs OpenAgent, not explore
+npm run eval:sdk -- --agent=explore
 
-# ✅ CORRECT - This runs ContextScout directly
-npm run eval:sdk -- --subagent=ContextScout
+# ✅ CORRECT - This runs explore directly
+npm run eval:sdk -- --subagent=explore
 ```
 
 ---
@@ -95,7 +95,7 @@ npm run eval:sdk -- --subagent=ContextScout
 ### Standalone Mode Indicators:
 ```
 ⚡ Standalone Test Mode
-   Subagent: contextscout
+   Subagent: explore
    Mode: Forced to 'primary' for direct testing
 ```
 
@@ -103,7 +103,7 @@ npm run eval:sdk -- --subagent=ContextScout
 ```
 Testing agent: core/openagent
 🎯 PARENT: OpenAgent
-   Delegating to: contextscout
+   Delegating to: explore
 ```
 
 ---

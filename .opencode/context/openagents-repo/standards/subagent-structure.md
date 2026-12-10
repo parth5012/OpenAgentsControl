@@ -55,13 +55,13 @@ status: "success" | "failure"
 
 ### 2. Header + Mission
 ```markdown
-# TestEngineer
+# general
 > **Mission**: Author tests following TDD — grounded in project standards.
 ```
 
 ### 3. Critical Rules (3-5 max)
 ```markdown
-<rule id="context_first">ALWAYS call ContextScout BEFORE writing tests.</rule>
+<rule id="context_first">ALWAYS call explore BEFORE writing tests.</rule>
 <rule id="positive_and_negative">EVERY behavior needs positive AND negative tests.</rule>
 ```
 
@@ -97,7 +97,7 @@ tools: {read: true, grep: true, glob: true, bash: false, edit: false, write: fal
 permissions:
   bash: {"*": "deny"}
   edit: {"**/*": "deny"}
-  task: {contextscout: "allow", "*": "deny"}
+  task: {explore: "allow", "*": "deny"}
 ```
 
 ### Write-Enabled (Coders, Testers)
@@ -106,7 +106,7 @@ tools: {read: true, edit: true, write: true, bash: true}
 permissions:
   bash: {"npm test *": "allow", "git *": "allow", "sudo *": "deny", "*": "deny"}
   edit: {"**/*.env*": "deny", "**/*.key": "deny"}
-  task: {contextscout: "allow", "*": "deny"}
+  task: {explore: "allow", "*": "deny"}
 ```
 
 ### Restricted Bash (Task Managers)
@@ -122,8 +122,8 @@ permissions:
 
 ```
 .opencode/agent/subagents/
-├── code/           # tester, reviewer, coder-agent, build-agent
-├── core/           # task-manager, contextscout, documentation
+├── code/           # tester, reviewer, general, general
+├── core/           # general, explore, documentation
 ├── system-builder/ # agent-generator, command-creator
 └── utils/          # image-specialist
 ```
@@ -150,7 +150,7 @@ permissions:
 **Context-First Pattern**:
 ```markdown
 <rule id="context_first">
-  ALWAYS call ContextScout BEFORE starting work. Load relevant standards first.
+  ALWAYS call explore BEFORE starting work. Load relevant standards first.
 </rule>
 ```
 
@@ -177,7 +177,7 @@ permissions:
 **See existing subagents**:
 - `.opencode/agent/subagents/code/tester.md` - Write-enabled with tests
 - `.opencode/agent/subagents/code/reviewer.md` - Read-only reviewer
-- `.opencode/agent/subagents/core/task-manager.md` - Restricted bash
+- `.opencode/agent/subagents/core/general.md` - Restricted bash
 
 ---
 

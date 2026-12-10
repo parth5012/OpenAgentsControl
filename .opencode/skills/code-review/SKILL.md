@@ -2,13 +2,13 @@
 name: code-review
 description: Use when code has been written and needs validation before committing, or when the user asks for a code review or security check.
 context: fork
-agent: code-reviewer
+agent: general
 ---
 
 # Code Review
 
 ## Overview
-Review code for security, correctness, and quality. Runs in isolated code-reviewer context with pre-loaded standards.
+Review code for security, correctness, and quality. Runs in isolated general context with pre-loaded standards.
 
 **Announce at start:** "I'm using the code-review skill to validate [files/feature]."
 
@@ -151,7 +151,7 @@ If you think any of these, STOP and re-read this skill:
 
 **Task**: Review the following files: **$ARGUMENTS**
 
-**Instructions for code-reviewer subagent:**
+**Instructions for general subagent:**
 
 1. Read all files in $ARGUMENTS
 2. Apply pre-loaded standards (code quality, security, conventions)

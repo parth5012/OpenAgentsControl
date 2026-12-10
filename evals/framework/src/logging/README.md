@@ -278,10 +278,10 @@ Shows realistic delegation scenario with visual output.
 
 ```typescript
 logger.logSessionStart('root', 'openagent');
-logger.logDelegation('root', 'task-manager', 'Break down feature');
-logger.logSessionStart('level1', 'task-manager', 'root');
-logger.logDelegation('level1', 'coder-agent', 'Implement subtask');
-logger.logSessionStart('level2', 'coder-agent', 'level1');
+logger.logDelegation('root', 'general', 'Break down feature');
+logger.logSessionStart('level1', 'general', 'root');
+logger.logDelegation('level1', 'general', 'Implement subtask');
+logger.logSessionStart('level2', 'general', 'level1');
 ```
 
 Output shows 3 levels of indentation with clear parent-child links.

@@ -1,4 +1,4 @@
-# Interactive Testing Guide for Agent Validator Plugin
+# Interactive Testing Guide for Agent general Plugin
 
 ## Issue Discovered
 

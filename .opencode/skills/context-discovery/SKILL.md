@@ -2,7 +2,7 @@
 name: context-discovery
 description: Use when coding standards, security patterns, or project conventions need to be discovered before implementation begins.
 context: fork
-agent: context-scout
+agent: explore
 ---
 
 # Context Discovery
@@ -29,7 +29,7 @@ Run the skill with your implementation topic:
 
 ### Step 2: Load Critical Priority Files
 
-Read EVERY file marked **Critical Priority** (paths returned by context-scout, relative to the resolved context root):
+Read EVERY file marked **Critical Priority** (paths returned by explore, relative to the resolved context root):
 
 ```bash
 Read: {context_root}/core/standards/code-quality.md
@@ -70,7 +70,7 @@ These are **optional but helpful**.
 When invoking subagents, pass discovered context files:
 
 ```markdown
-Invoke coder-agent:
+Invoke general:
 
 Task: Implement JWT service
 
@@ -98,7 +98,7 @@ Instructions: Follow functional patterns and security best practices.
 - Critical priority files are MANDATORY, not optional
 - Training data is outdated—context is current
 - Pass context forward when delegating to subagents
-- Only use file paths returned by context-scout
+- Only use file paths returned by explore
 
 ## Related
 

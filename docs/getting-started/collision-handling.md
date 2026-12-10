@@ -129,13 +129,13 @@ Use when:
 ⚠ Found 8 file collision(s):
 
   Agents (2):
-    .opencode/agent/core/task-manager.md
+    .opencode/agent/core/general.md
     .opencode/agent/core/opencoder.md
     
   Subagents (3):
     .opencode/agent/subagents/reviewer.md
     .opencode/agent/subagents/tester.md
-    .opencode/agent/subagents/coder-agent.md
+    .opencode/agent/subagents/general.md
     
   Commands (2):
     .opencode/command/test.md
@@ -179,7 +179,7 @@ mv .opencode.backup.20251118-143022/.opencode .opencode
 ### Update One File Only
 ```bash
 # Delete the file you want to update
-rm .opencode/agent/task-manager.md
+rm .opencode/agent/general.md
 
 # Run installer with "Skip existing"
 # Only the deleted file gets reinstalled

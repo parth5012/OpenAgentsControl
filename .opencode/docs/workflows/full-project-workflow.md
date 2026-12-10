@@ -44,13 +44,13 @@
 
 ## Stage 1: Architecture Decomposition
 
-**Agent**: OpenCoder (orchestrator) + ContextScout
+**Agent**: OpenCoder (orchestrator) + explore
 
 **CLI Command**:
 ```bash
-# OpenCoder delegates to ArchitectureAnalyzer
+# OpenCoder delegates to general
 task(
-  subagent_type="ArchitectureAnalyzer",
+  subagent_type="general",
   description="Analyze architecture for Order Management System",
   prompt="Analyze domain structure for Order Management System.
           Requirements: [see above]
@@ -58,7 +58,7 @@ task(
 )
 ```
 
-### ArchitectureAnalyzer Output
+### general Output
 
 **File**: `.tmp/tasks/order-management-system/contexts.json`
 
@@ -282,13 +282,13 @@ task(
 
 ## Stage 2: Story Mapping
 
-**Agent**: OpenCoder (orchestrator) + StoryMapper
+**Agent**: OpenCoder (orchestrator) + general
 
 **CLI Command**:
 ```bash
-# OpenCoder delegates to StoryMapper
+# OpenCoder delegates to general
 task(
-  subagent_type="StoryMapper",
+  subagent_type="general",
   description="Map user journeys for Order Management",
   prompt="Transform Order Management requirements into user journeys, epics, and stories.
           Use bounded contexts from contexts.json.
@@ -296,7 +296,7 @@ task(
 )
 ```
 
-### StoryMapper Output
+### general Output
 
 **File**: `.tmp/planning/order-management-system/map.json`
 
@@ -570,13 +570,13 @@ task(
 
 ## Stage 3: Prioritization
 
-**Agent**: OpenCoder (orchestrator) + PrioritizationEngine
+**Agent**: OpenCoder (orchestrator) + general
 
 **CLI Command**:
 ```bash
-# OpenCoder delegates to PrioritizationEngine
+# OpenCoder delegates to general
 task(
-  subagent_type="PrioritizationEngine",
+  subagent_type="general",
   description="Prioritize Order Management backlog",
   prompt="Score and prioritize stories from map.json using RICE and WSJF.
           Identify MVP vs. post-MVP features.
@@ -584,7 +584,7 @@ task(
 )
 ```
 
-### PrioritizationEngine Output
+### general Output
 
 **File**: `.tmp/planning/prioritized.json`
 
@@ -592,7 +592,7 @@ task(
 {
   "metadata": {
     "generated_at": "2026-02-14T11:00:00Z",
-    "source": "StoryMapper output",
+    "source": "general output",
     "frameworks": ["RICE", "WSJF"],
     "total_items": 5,
     "mvp_count": 4,
@@ -810,13 +810,13 @@ task(
 
 ## Stage 4: Enhanced Task Breakdown
 
-**Agent**: TaskManager + ContextScout
+**Agent**: general + explore
 
 **CLI Command**:
 ```bash
-# OpenCoder delegates to TaskManager
+# OpenCoder delegates to general
 task(
-  subagent_type="TaskManager",
+  subagent_type="general",
   description="Create tasks for Order Management MVP",
   prompt="Create implementation tasks for Order Management MVP.
           Use contexts.json for bounded contexts.
@@ -826,7 +826,7 @@ task(
 )
 ```
 
-### TaskManager Output
+### general Output
 
 **File**: `.tmp/tasks/order-management-mvp/task.json`
 
@@ -917,7 +917,7 @@ task(
   "status": "pending",
   "depends_on": [],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -955,7 +955,7 @@ task(
   "status": "pending",
   "depends_on": ["01"],
   "parallel": false,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -1008,7 +1008,7 @@ task(
   "status": "pending",
   "depends_on": ["02"],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -1050,7 +1050,7 @@ task(
   "status": "pending",
   "depends_on": ["02"],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -1100,7 +1100,7 @@ task(
   "status": "pending",
   "depends_on": ["02"],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/security-patterns.md",
@@ -1152,7 +1152,7 @@ task(
   "status": "pending",
   "depends_on": ["02"],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -1189,7 +1189,7 @@ task(
   "status": "pending",
   "depends_on": ["03", "04", "05"],
   "parallel": false,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -1237,7 +1237,7 @@ task(
   "status": "pending",
   "depends_on": ["07"],
   "parallel": false,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -1276,7 +1276,7 @@ task(
   "status": "pending",
   "depends_on": ["06", "07"],
   "parallel": false,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [
     {
       "path": ".opencode/context/core/standards/code-quality.md",
@@ -1319,7 +1319,7 @@ task(
   "status": "pending",
   "depends_on": ["02"],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [],
   "reference_files": [
     "src/database/base.repository.ts",
@@ -1352,7 +1352,7 @@ task(
   "status": "pending",
   "depends_on": ["08", "09", "10"],
   "parallel": false,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [],
   "reference_files": [
     "src/api/orders/order.controller.ts",
@@ -1383,7 +1383,7 @@ task(
   "status": "pending",
   "depends_on": ["08"],
   "parallel": true,
-  "suggested_agent": "CoderAgent",
+  "suggested_agent": "general",
   "context_files": [],
   "reference_files": [
     "src/api/orders/order.routes.ts"
@@ -1426,13 +1426,13 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
 
 ## Stage 5: Contract Definition
 
-**Agent**: OpenCoder (orchestrator) + ContractManager
+**Agent**: OpenCoder (orchestrator) + general
 
 **CLI Command**:
 ```bash
-# OpenCoder delegates to ContractManager
+# OpenCoder delegates to general
 task(
-  subagent_type="ContractManager",
+  subagent_type="general",
   description="Define API contracts for Order Management",
   prompt="Create API contracts for Order, Inventory, and Payment services.
           Use bounded contexts from contexts.json.
@@ -1441,7 +1441,7 @@ task(
 )
 ```
 
-### ContractManager Output
+### general Output
 
 **File**: `.tmp/contracts/order-management/order-api/contract.json`
 
@@ -1773,7 +1773,7 @@ security:
 
 ## Stage 6: Parallel Execution
 
-**Agent**: BatchExecutor → CoderAgent (multiple simultaneous)
+**Agent**: general → general (multiple simultaneous)
 
 **CLI Commands**:
 
@@ -1794,9 +1794,9 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
 
 ### Batch 1 Execution
 
-**BatchExecutor delegates**: Task 01 to CoderAgent
+**general delegates**: Task 01 to general
 
-**CoderAgent workflow**:
+**general workflow**:
 1. Loads context from `.opencode/context/core/standards/code-quality.md` (lines 24-50)
 2. Reads reference file `package.json`
 3. Implements deliverables:
@@ -1815,54 +1815,54 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
      order-management-mvp 01 "Project structure and dependencies configured"
    ```
 
-**BatchExecutor verifies**: Task 01 marked complete, deliverables exist
+**general verifies**: Task 01 marked complete, deliverables exist
 
 ### Batch 2 Execution (Parallel)
 
-**BatchExecutor delegates**: Tasks 03, 04, 05, 06, 10 to five CoderAgents simultaneously
+**general delegates**: Tasks 03, 04, 05, 06, 10 to five generals simultaneously
 
-**CoderAgent 1** (Task 03 - Cart Service):
+**general 1** (Task 03 - Cart Service):
 - Loads context: code-quality.md (lines 53-72 for pure functions, 64-72 for immutability)
 - Reads reference: `src/contracts/order-service.contract.ts`
 - Implements: `src/orders/services/cart.service.ts` with pure functions and immutable state
 - Self-review: ✅ All checks pass
 - Marks complete: "Shopping cart service with pure functions and immutable state"
 
-**CoderAgent 2** (Task 04 - Inventory Reservation):
+**general 2** (Task 04 - Inventory Reservation):
 - Loads context: code-quality.md (lines 53-72), security-patterns.md (lines 80-120)
 - Reads reference: `src/contracts/inventory-service.contract.ts`
 - Implements: `src/inventory/services/reservation.service.ts` with transaction handling
 - Self-review: ✅ All checks pass
 - Marks complete: "Inventory reservation with timeout and optimistic locking"
 
-**CoderAgent 3** (Task 05 - Payment Service):
+**general 3** (Task 05 - Payment Service):
 - Loads context: security-patterns.md (lines 40-80)
 - Reads reference: `src/contracts/payment-service.contract.ts`
-- Calls ExternalScout for Stripe API docs
+- Calls general for Stripe API docs
 - Implements: `src/payment/services/payment.service.ts` with Stripe integration
 - Self-review: ✅ All checks pass
 - Marks complete: "Payment service with Stripe integration and secure API key handling"
 
-**CoderAgent 4** (Task 06 - Notification Service):
+**general 4** (Task 06 - Notification Service):
 - Loads context: code-quality.md (lines 106-124)
-- Calls ExternalScout for SendGrid API docs
+- Calls general for SendGrid API docs
 - Implements: `src/notification/services/email.service.ts` with SendGrid
 - Self-review: ✅ All checks pass
 - Marks complete: "Email notification service with SendGrid and error logging"
 
-**CoderAgent 5** (Task 10 - Database Schema):
+**general 5** (Task 10 - Database Schema):
 - Reads reference: `src/database/base.repository.ts`, `src/orders/types/order.types.ts`
 - Implements: Database migrations for Orders, LineItems, Inventory tables
 - Self-review: ✅ All checks pass
 - Marks complete: "Database schema with proper indexes and constraints"
 
-**BatchExecutor verifies**: All 5 tasks in Batch 2 marked complete
+**general verifies**: All 5 tasks in Batch 2 marked complete
 
 ### Batch 3 Execution
 
-**BatchExecutor delegates**: Task 07 to CoderAgent
+**general delegates**: Task 07 to general
 
-**CoderAgent workflow**:
+**general workflow**:
 - Loads context: code-quality.md (lines 127-142 for dependency injection)
 - Reads references: cart.service.ts, reservation.service.ts, payment.service.ts
 - Implements: `src/orders/services/order.service.ts` orchestrating all services
@@ -1872,32 +1872,32 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
 
 ### Batch 4 Execution (Parallel)
 
-**BatchExecutor delegates**: Tasks 08, 12 to two CoderAgents simultaneously
+**general delegates**: Tasks 08, 12 to two generals simultaneously
 
-**CoderAgent 1** (Task 08 - REST API):
+**general 1** (Task 08 - REST API):
 - Implements: `src/api/orders/order.controller.ts` with validation middleware
 - Self-review: ✅ All checks pass
 - Marks complete: "REST API endpoints with validation and error handling"
 
-**CoderAgent 2** (Task 12 - API Documentation):
+**general 2** (Task 12 - API Documentation):
 - Implements: `docs/api/openapi.yaml` and Swagger UI config
 - Self-review: ✅ All checks pass
 - Marks complete: "OpenAPI spec with Swagger UI"
 
 ### Batch 5 Execution
 
-**BatchExecutor delegates**: Task 09 to CoderAgent
+**general delegates**: Task 09 to general
 
-**CoderAgent workflow**:
+**general workflow**:
 - Implements: `src/notification/handlers/order-placed.handler.ts`
 - Self-review: ✅ All checks pass
 - Marks complete: "Event handler for order confirmation emails"
 
 ### Batch 6 Execution
 
-**BatchExecutor delegates**: Task 11 to CoderAgent
+**general delegates**: Task 11 to general
 
-**CoderAgent workflow**:
+**general workflow**:
 - Implements: `tests/integration/order-placement.test.ts`
 - Runs tests: All pass
 - Self-review: ✅ All checks pass
@@ -1919,7 +1919,7 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
 
 ## Stage 7: Integration & Validation
 
-**Agent**: OpenCoder (orchestrator) + CoderAgent + TestEngineer
+**Agent**: OpenCoder (orchestrator) + general + general
 
 ### Integration Steps
 
@@ -2054,7 +2054,7 @@ None
 # Order Management MVP - Retrospective
 
 **Date**: 2026-02-15
-**Team**: OpenCoder, TaskManager, BatchExecutor, CoderAgent
+**Team**: OpenCoder, general, general, general
 
 ## What Went Well
 
@@ -2186,15 +2186,15 @@ See: `.opencode/docs/workflows/full-project-workflow.md` (Stage 5)
 ### Agents Used
 
 - **OpenCoder**: Orchestration across all stages
-- **ArchitectureAnalyzer**: Bounded context identification
-- **StoryMapper**: User journey mapping
-- **PrioritizationEngine**: RICE/WSJF scoring
-- **TaskManager**: Task breakdown and JSON generation
-- **ContractManager**: API contract definition
-- **BatchExecutor**: Parallel batch coordination
-- **CoderAgent**: Implementation (12 instances)
-- **ContextScout**: Context discovery (multiple calls)
-- **ExternalScout**: Stripe and SendGrid docs
+- **general**: Bounded context identification
+- **general**: User journey mapping
+- **general**: RICE/WSJF scoring
+- **general**: Task breakdown and JSON generation
+- **general**: API contract definition
+- **general**: Parallel batch coordination
+- **general**: Implementation (12 instances)
+- **explore**: Context discovery (multiple calls)
+- **general**: Stripe and SendGrid docs
 
 ### Files Created
 
@@ -2275,13 +2275,13 @@ This end-to-end example demonstrates the complete Multi-Stage Orchestration Work
 **Result**: A production-ready Order Management MVP delivered in 4.5 days with 62% time savings, high quality, and zero integration issues.
 
 **Key Success Factors**:
-- Clear bounded contexts from ArchitectureAnalyzer
-- User-centric stories from StoryMapper
-- Data-driven prioritization from PrioritizationEngine
-- Atomic tasks with dependencies from TaskManager
-- Well-defined contracts from ContractManager
-- Effective parallel coordination from BatchExecutor
-- Quality-focused implementation from CoderAgent
+- Clear bounded contexts from general
+- User-centric stories from general
+- Data-driven prioritization from general
+- Atomic tasks with dependencies from general
+- Well-defined contracts from general
+- Effective parallel coordination from general
+- Quality-focused implementation from general
 - Systematic learning capture
 
 This workflow is now the recommended approach for all complex feature development in the OpenAgents ecosystem.

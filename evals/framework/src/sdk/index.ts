@@ -28,7 +28,7 @@ export type { TestRunnerConfig, TestResult } from './test-runner.js';
 export { TestExecutor } from './test-executor.js';
 export type { ExecutionConfig, ExecutionResult, ExecutionLogger } from './test-executor.js';
 
-export { ResultValidator } from './result-validator.js';
+export { Resultgeneral } from './result-validator.js';
 export type { ValidationLogger } from './result-validator.js';
 
 export { logEvent, createLogger } from './event-logger.js';

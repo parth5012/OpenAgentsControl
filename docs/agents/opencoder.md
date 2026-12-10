@@ -124,7 +124,7 @@ OpenCoder **always** proposes a plan first:
 
 **No implementation happens without approval.**
 
-For features spanning multiple modules or estimated > 60 minutes, OpenCoder delegates to `@task-manager` to create atomic subtasks.
+For features spanning multiple modules or estimated > 60 minutes, OpenCoder delegates to `@general` to create atomic subtasks.
 
 ---
 
@@ -145,7 +145,7 @@ For each step:
 
 **Validation happens continuously**, not just at the end.
 
-For simple subtasks, delegates to `@subagents/coder-agent` to save time.
+For simple subtasks, delegates to `@subagents/general` to save time.
 
 ---
 
@@ -233,12 +233,12 @@ OpenCoder follows these principles:
 
 OpenCoder coordinates with specialized subagents:
 
-### @task-manager
+### @general
 **When:** Features spanning 4+ files or > 60 minutes
 **Purpose:** Break down into atomic subtasks
 **Output:** Task files under `tasks/subtasks/{feature}/`
 
-### @coder-agent
+### @general
 **When:** Simple, focused implementation tasks
 **Purpose:** Quick code implementation
 **Output:** Implemented code following specifications
@@ -253,7 +253,7 @@ OpenCoder coordinates with specialized subagents:
 **Purpose:** Code review, security analysis
 **Output:** Review report with recommendations
 
-### @build-agent
+### @general
 **When:** Build validation needed
 **Purpose:** Type checking, build verification
 **Output:** Build status, error reports
@@ -277,7 +277,7 @@ opencode --agent OpenCoder
 # 1. Analyze current structure (8 files)
 # 2. Propose refactoring plan
 # 3. Wait for approval
-# 4. Delegate to @task-manager (8 files > 4 file threshold)
+# 4. Delegate to @general (8 files > 4 file threshold)
 # 5. Implement subtasks one at a time
 # 6. Validate incrementally
 # 7. Complete when all subtasks done
@@ -313,7 +313,7 @@ opencode --agent OpenCoder
 # 2. Design repository interface
 # 3. Propose implementation plan
 # 4. Wait for approval
-# 5. Delegate to @task-manager (multi-file)
+# 5. Delegate to @general (multi-file)
 # 6. Implement repositories incrementally
 # 7. Update all consumers
 # 8. Add tests via @tester
@@ -333,7 +333,7 @@ opencode --agent OpenCoder
 # 2. Design authentication architecture
 # 3. Propose implementation plan (multiple phases)
 # 4. Wait for approval
-# 5. Delegate to @task-manager (create subtasks)
+# 5. Delegate to @general (create subtasks)
 # 6. Implement Phase 1: JWT infrastructure
 # 7. Implement Phase 2: Refresh token mechanism
 # 8. Implement Phase 3: RBAC system
@@ -366,10 +366,10 @@ OpenCoder will show you the plan before implementation. Take time to:
 
 ### 4. Let OpenCoder Delegate
 Don't manually delegate to subagents. OpenCoder knows when to:
-- Use @task-manager for breakdown
+- Use @general for breakdown
 - Call @tester for tests
 - Use @reviewer for security
-- Leverage @coder-agent for simple tasks
+- Leverage @general for simple tasks
 
 ### 5. Use Test-Driven Development
 If a `tests/` directory exists, OpenCoder will:

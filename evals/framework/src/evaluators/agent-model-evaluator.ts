@@ -27,7 +27,7 @@ import { join } from 'path';
 import { homedir } from 'os';
 
 export interface AgentModelExpectations {
-  /** Expected agent name (e.g., "openagent", "opencoder", "coder-agent") */
+  /** Expected agent name (e.g., "openagent", "opencoder", "general") */
   expectedAgent?: string;
   /** Expected model (e.g., "opencode/grok-code", "anthropic/claude-3-5-sonnet-20241022") */
   expectedModel?: string;

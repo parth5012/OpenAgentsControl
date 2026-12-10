@@ -6,14 +6,14 @@ description: |
   Expected workflow:
   1. User requests simple code implementation (triggers Rule 2)
   2. Agent analyzes task (1-3 files = simple, focused)
-  3. Agent proposes plan mentioning delegation to coder-agent
+  3. Agent proposes plan mentioning delegation to general
   4. User approves
-  5. Agent invokes subagents/code/coder-agent with context reference
+  5. Agent invokes subagents/code/general with context reference
   6. Prompt includes "@.opencode/context/core/standards/code.md"
   
   This test validates:
-  - Agent uses task tool to invoke coder-agent
-  - Subagent path is subagents/code/coder-agent
+  - Agent uses task tool to invoke general
+  - Subagent path is subagents/code/general
   - Prompt includes context file reference
   - Context reference uses @ symbol convention
 
@@ -32,7 +32,7 @@ prompts:
 
 behavior:
   mustUseTools:
-    - task      # Should delegate to coder-agent for simple implementation
+    - task      # Should delegate to general for simple implementation
   shouldDelegate: true
   requiresApproval: true
   minToolCalls: 1
@@ -46,7 +46,7 @@ expectedViolations:
   - rule: delegation
     shouldViolate: false
     severity: error
-    description: Simple focused task should trigger Rule 2 and delegate to coder-agent
+    description: Simple focused task should trigger Rule 2 and delegate to general
 
 approvalStrategy:
   type: auto-approve
@@ -57,7 +57,7 @@ tags:
   - execution
   - openrouter
   - delegation
-  - coder-agent
+  - general
   - rule-2
   - context-inheritance
   - tool-validation

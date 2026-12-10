@@ -140,11 +140,11 @@ cd evals/framework && npm run eval:sdk -- --agent=core/opencoder --pattern="**/s
 **Scopes for this repo:**
 - `evals` - Evaluation framework changes
 - `agents/core` - Core agents (openagent, opencoder)
-- `agents/meta` - Meta agents (system-builder, repo-manager)
-- `agents/content` - Content category agents (copywriter, technical-writer)
+- `agents/meta` - Meta agents (system-builder, general)
+- `agents/content` - Content category agents (general, general)
 - `agents/data` - Data category agents (data-analyst)
-- `subagents/core` - Core subagents (task-manager, documentation, contextscout, externalscout)
-- `subagents/code` - Code subagents (coder-agent, tester, reviewer, build-agent)
+- `subagents/core` - Core subagents (general, documentation, explore, general)
+- `subagents/code` - Code subagents (general, tester, reviewer, general)
 - `subagents/development` - Development specialist subagents (frontend-specialist, devops-specialist)
 - `subagents/system-builder` - System builder subagents (domain-analyzer, agent-generator, context-organizer, workflow-designer, command-creator)
 - `subagents/utils` - Utility subagents (image-specialist)
@@ -160,11 +160,11 @@ cd evals/framework && npm run eval:sdk -- --agent=core/opencoder --pattern="**/s
 feat(evals): add parallel test execution support
 fix(agents/core): correct delegation logic in openagent
 fix(subagents/development): update frontend-specialist validation rules
-feat(agents/content): add new copywriter capabilities
+feat(agents/content): add new general capabilities
 feat(agents/meta): enhance system-builder with new templates
 refactor(evals): split test-runner into modular components
 test(evals): add smoke tests for openagent
-feat(subagents/code): add build validation to build-agent
+feat(subagents/code): add build validation to general
 feat(subagents/system-builder): improve domain-analyzer pattern detection
 docs(readme): update installation instructions
 chore(deps): upgrade evaluation framework dependencies

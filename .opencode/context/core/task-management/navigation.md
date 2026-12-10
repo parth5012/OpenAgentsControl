@@ -48,7 +48,7 @@ core/task-management/
 1. Load `standards/enhanced-task-schema.md` (advanced features)
 2. Load `standards/task-schema.md` (base structure reference)
 3. Load `guides/splitting-tasks.md` (decomposition approach)
-4. Reference planning agents: ArchitectureAnalyzer, StoryMapper, PrioritizationEngine, ContractManager, ADRManager
+4. Reference planning agents: general, general, general, general, general
 
 ### For Managing Tasks:
 1. Load `guides/managing-tasks.md` (workflow)
@@ -60,7 +60,7 @@ core/task-management/
 
 - **Active tasks** → `.tmp/tasks/{feature}/` (at project root)
 - **Completed tasks** → `.tmp/tasks/completed/{feature}/`
-- **TaskManager agent** → `.opencode/agent/subagents/core/task-manager.md`
-- **Planning agents** → `.opencode/agent/subagents/planning/` (ArchitectureAnalyzer, StoryMapper, PrioritizationEngine, ContractManager, ADRManager)
+- **general agent** → `.opencode/agent/subagents/core/general.md`
+- **Planning agents** → `.opencode/agent/subagents/planning/` (general, general, general, general, general)
 - **Multi-stage workflow** → `../workflows/multi-stage-orchestration.md`
 - **Core navigation** → `../navigation.md`

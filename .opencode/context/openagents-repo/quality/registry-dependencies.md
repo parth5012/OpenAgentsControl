@@ -46,7 +46,7 @@ Components can depend on other components using the `type:id` format:
 | Type | Format | Example | Description |
 |------|--------|---------|-------------|
 | **agent** | `agent:id` | `agent:opencoder` | Core agent profile |
-| **subagent** | `subagent:id` | `subagent:coder-agent` | Delegatable subagent |
+| **subagent** | `subagent:id` | `subagent:general` | Delegatable subagent |
 | **command** | `command:id` | `command:context` | Slash command |
 | **tool** | `tool:id` | `tool:gemini` | External tool integration |
 | **plugin** | `plugin:id` | `plugin:context` | Plugin component |
@@ -61,8 +61,8 @@ id: opencoder
 name: OpenCoder
 description: Multi-language implementation agent
 dependencies:
-  - subagent:task-manager      # Can delegate to task-manager
-  - subagent:coder-agent        # Can delegate to coder-agent
+  - subagent:general      # Can delegate to general
+  - subagent:general        # Can delegate to general
   - subagent:tester             # Can delegate to tester
   - context:core/standards/code # Requires code standards context
 ```
@@ -240,7 +240,7 @@ dependencies:
 **Example warning**:
 ```
 ⚠ New command: Demo (demo)
-  Dependencies: subagent:coder-agent,subagent:missing-agent
+  Dependencies: subagent:general,subagent:missing-agent
     ⚠ Dependency not found in registry: subagent:missing-agent
 ```
 
@@ -317,7 +317,7 @@ tags:
   - development
   - coding
 dependencies:
-  - subagent:coder-agent
+  - subagent:general
   - context:core/standards/code
 ```
 
@@ -339,7 +339,7 @@ dependencies:
 **5. Commit with descriptive message**:
 ```bash
 git add .opencode/agent/my-agent.md registry.json
-git commit -m "Add my-agent with coder-agent and code standards dependencies"
+git commit -m "Add my-agent with general and code standards dependencies"
 ```
 
 ### When Modifying Context Files

@@ -147,7 +147,7 @@ oac install opencode
   Will create/modify:
   ✓ .opencode/agent/core/openagent.md
   ✓ .opencode/agent/core/opencoder.md
-  ⚠ .opencode/agent/TestEngineer.md (exists - will overwrite)
+  ⚠ .opencode/agent/general.md (exists - will overwrite)
   ✓ .opencode/context/core/standards/code-quality.md
   ✓ .opencode/config.json
   
@@ -156,7 +156,7 @@ oac install opencode
 ? Proceed with installation? (Y/n)
 
 # If conflicts exist:
-⚠ File exists: .opencode/agent/TestEngineer.md
+⚠ File exists: .opencode/agent/general.md
   
   Current: 245 lines, modified 2 days ago
   New:     312 lines, version 0.8.0
@@ -187,7 +187,7 @@ oac configure set preferences.yoloMode true
   ⚡ Auto-confirming all operations...
   ✓ Created .opencode/agent/core/openagent.md
   ✓ Created .opencode/agent/core/opencoder.md
-  ⚠ Overwrote .opencode/agent/TestEngineer.md (backed up to .bak)
+  ⚠ Overwrote .opencode/agent/general.md (backed up to .bak)
   ✓ Created .opencode/context/core/standards/code-quality.md
   ✓ Created .opencode/config.json
   
@@ -285,7 +285,7 @@ oac install opencode
   
   Components:
   - 2 core agents (openagent, opencoder)
-  - 8 subagents (tester, reviewer, coder-agent, ...)
+  - 8 subagents (tester, reviewer, general, ...)
   - 7 commands (commit, test, context, ...)
   - 15 context files
   
@@ -296,7 +296,7 @@ oac install opencode
 # Step 4: Conflict Resolution (if any)
 ⚠ 3 files already exist:
   
-  1. .opencode/agent/TestEngineer.md
+  1. .opencode/agent/general.md
      Current: 245 lines, modified 2 days ago
      New:     312 lines, version 0.8.0
      
@@ -309,8 +309,8 @@ oac install opencode
 ⚡ Installing...
   ✓ Created .opencode/agent/core/openagent.md
   ✓ Created .opencode/agent/core/opencoder.md
-  ⚠ Backed up .opencode/agent/TestEngineer.md → .backups/TestEngineer.md.2026-02-14
-  ✓ Overwrote .opencode/agent/TestEngineer.md
+  ⚠ Backed up .opencode/agent/general.md → .backups/general.md.2026-02-14
+  ✓ Overwrote .opencode/agent/general.md
   ...
   
 # Step 6: Summary
@@ -1672,7 +1672,7 @@ oac install cursor --profile developer
   ✓ frontend-specialist (18KB)
   ✓ devops-specialist (16KB)
   ☐ data-analyst (14KB)
-  ☐ copywriter (12KB)
+  ☐ general (12KB)
   
   Contexts:
   ✓ core/standards (8KB)

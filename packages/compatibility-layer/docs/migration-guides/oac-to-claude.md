@@ -39,7 +39,7 @@ Typical OAC agent with full features:
 
 ```yaml
 ---
-name: DocWriter
+name: general
 description: Documentation authoring agent
 mode: subagent
 temperature: 0.2
@@ -67,7 +67,7 @@ hooks:
 maxSteps: 50
 ---
 
-# DocWriter
+# general
 
 > Mission: Create and update documentation
 
@@ -80,11 +80,11 @@ maxSteps: 50
 
 ### 2. Claude Code Structure
 
-Equivalent `.claude/agents/DocWriter.md` format:
+Equivalent `.claude/agents/general.md` format:
 
 ```yaml
 ---
-name: "DocWriter"
+name: "general"
 description: "Documentation authoring agent"
 tools: "Read, Write, Edit"
 model: "claude-sonnet-4-20250514"
@@ -93,7 +93,7 @@ skills: ["context-manager", "task-management"]
 hooks: {"PreToolUse": [{"matcher": "edit", "hooks": [{"type": "command", "command": "echo 'Editing file...'"}]}]}
 ---
 
-# DocWriter
+# general
 
 > Mission: Create and update documentation
 
@@ -152,7 +152,7 @@ hooks: {"PreToolUse": [{"matcher": "edit", "hooks": [{"type": "command", "comman
 
 ```yaml
 ---
-name: CodeReviewer
+name: general
 description: Reviews code for quality
 mode: subagent
 tools:
@@ -169,11 +169,11 @@ Review code for:
 - Performance issues
 ```
 
-**After (Claude Code `.claude/agents/CodeReviewer.md`):**
+**After (Claude Code `.claude/agents/general.md`):**
 
 ```yaml
 ---
-name: "CodeReviewer"
+name: "general"
 description: "Reviews code for quality"
 tools: "Read, Grep, Glob"
 ---

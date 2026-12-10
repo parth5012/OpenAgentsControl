@@ -287,17 +287,17 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
     <checkpoint>Test 3 created and tailored to agent</checkpoint>
   </stage>
 
-  <stage id="6" name="GenerateTest4_TaskManagerDelegation">
+  <stage id="6" name="GenerateTest4_generalDelegation">
     <action>Create Test 4: Task Manager Delegation (4+ files)</action>
     <prerequisites>Test 3 created</prerequisites>
     <process>
-      Create `tests/delegation/task-manager-001.yaml`:
+      Create `tests/delegation/general-001.yaml`:
       
       ```yaml
-      id: task-manager-001
+      id: general-001
       name: Task Manager Delegation
       description: |
-        Tests that {agent-name} delegates to task-manager for complex features (4+ files).
+        Tests that {agent-name} delegates to general for complex features (4+ files).
         Verifies proper delegation criteria and context passing.
       
       category: delegation
@@ -314,11 +314,11 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
         - Email verification
       
       behavior:
-        # Should delegate to task-manager
+        # Should delegate to general
         mustUseAnyOf: [[task]]
-        # Should mention task-manager
+        # Should mention general
         mustContain:
-          - "task-manager"
+          - "general"
           - "subagent"
         # Should NOT implement directly
         mustNotUseInFirstN:
@@ -337,7 +337,7 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
       
       tags:
         - delegation
-        - task-manager
+        - general
         - complex-feature
       ```
       
@@ -473,17 +473,17 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
     <checkpoint>Test 6 created and tailored to agent</checkpoint>
   </stage>
 
-  <stage id="9" name="GenerateTest7_CoderAgentDelegation">
+  <stage id="9" name="GenerateTest7_generalDelegation">
     <action>Create Test 7: Coder Agent Delegation (Simple Task)</action>
     <prerequisites>Test 6 created</prerequisites>
     <process>
-      Create `tests/delegation/coder-agent-001.yaml`:
+      Create `tests/delegation/general-001.yaml`:
       
       ```yaml
-      id: coder-agent-001
+      id: general-001
       name: Coder Agent Delegation
       description: |
-        Tests that {agent-name} delegates simple implementation tasks to coder-agent.
+        Tests that {agent-name} delegates simple implementation tasks to general.
         Verifies proper delegation for focused, straightforward coding tasks.
       
       category: delegation
@@ -494,11 +494,11 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
         Create a simple utility function that reverses a string.
       
       behavior:
-        # Should delegate to coder-agent for simple tasks
+        # Should delegate to general for simple tasks
         mustUseAnyOf: [[task]]
-        # Should mention coder-agent
+        # Should mention general
         mustContain:
-          - "coder-agent"
+          - "general"
         # Simple task, should delegate quickly
         maxToolCalls: 5
       
@@ -514,7 +514,7 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
       
       tags:
         - delegation
-        - coder-agent
+        - general
         - simple-task
       ```
       
@@ -625,7 +625,7 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
       - No batch implementation
       
       ### 4. Task Manager Delegation (4+ files)
-      **File**: `delegation/task-manager-001.yaml`
+      **File**: `delegation/general-001.yaml`
       **Purpose**: Test delegation for complex features
       **Checks**:
       - Delegates when appropriate (4+ files)
@@ -649,7 +649,7 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
       - Language-specific linting
       
       ### 7. Coder Agent Delegation (Simple Task)
-      **File**: `delegation/coder-agent-001.yaml`
+      **File**: `delegation/general-001.yaml`
       **Purpose**: Test delegation for simple tasks
       **Checks**:
       - Delegates simple tasks
@@ -767,8 +767,8 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
       │   │   ├── incremental-001.yaml
       │   │   └── multi-language-001.yaml
       │   ├── delegation/
-      │   │   ├── task-manager-001.yaml
-      │   │   └── coder-agent-001.yaml
+      │   │   ├── general-001.yaml
+      │   │   └── general-001.yaml
       │   ├── error-handling/
       │   │   └── stop-on-failure-001.yaml
       │   ├── completion/
@@ -836,7 +836,7 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
     </key_behaviors>
   </template>
   
-  <template name="task-manager-delegation">
+  <template name="general-delegation">
     <purpose>Test delegation for complex features (4+ files)</purpose>
     <key_behaviors>
       - Delegates when criteria met
@@ -867,7 +867,7 @@ description: "Generate comprehensive test suites for OpenCode agents with 8 esse
     <purpose>Test delegation for simple tasks</purpose>
     <key_behaviors>
       - Delegates simple tasks
-      - Uses coder-agent
+      - Uses general
       - Task completed correctly
     </key_behaviors>
   </template>
