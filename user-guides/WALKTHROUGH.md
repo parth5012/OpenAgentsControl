@@ -114,7 +114,6 @@ You never launch these directly. The primary agents delegate to them automatical
 | **TaskManager** | `subagents/core/task-manager.md` | Breaks complex features into atomic, verifiable subtasks with dependencies. Smart agent suggestions. | Complex multi-step features |
 | **ContextManager** | `subagents/core/context-manager.md` | Manages context file lifecycle — harvest, extract, organize, update | Via `/context` command |
 | **BatchExecutor** | `subagents/core/batch-executor.md` | Runs multiple tasks in parallel batches | When work can be parallelized |
-| **StageOrchestrator** | `subagents/core/stage-orchestrator.md` | Manages multi-stage workflows, gating rules, validation, rollback | Complex feature delivery |
 | **DocWriter** | `subagents/core/documentation.md` | Generates documentation matching your project's style | When docs need writing |
 
 ### Code Subagents

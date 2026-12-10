@@ -61,8 +61,8 @@ Create atomic commits for every project — one logical change per commit, never
 - **OpenCode Subagents**:
   - Codebase exploration: delegate to `explore` subagent.
   - Research & graphify inspection: delegate to `researcher` / `general`.
-  - Coding & implementation: delegate isolated tasks to `coder-agent` / `ship-coder`.
-  - TDD & test writing: delegate to `test-engineer` / `ship-tester`.
+  - Coding & implementation: delegate isolated tasks to `coder-agent`.
+  - TDD & test writing: delegate to `test-engineer`.
   - Code reviews: delegate to `reviewer` / `CodeReviewer`.
   - Build/typechecks: delegate to `build-agent`.
   - Batching: run independent subtasks in parallel (`background: true`).
