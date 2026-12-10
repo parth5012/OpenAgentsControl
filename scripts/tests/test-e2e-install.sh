@@ -58,7 +58,6 @@ test_essential_profile() {
     
     local expected_files=(
         "agent/core/openagent.md"
-        "agent/subagents/core/task-manager.md"
         "agent/subagents/core/documentation.md"
         "command/context.md"
         "command/clean.md"
@@ -92,9 +91,6 @@ test_developer_profile() {
     local expected_files=(
         "agent/core/openagent.md"
         "agent/core/opencoder.md"
-        "agent/subagents/code/tester.md"
-        "agent/subagents/code/reviewer.md"
-        "agent/subagents/code/build-agent.md"
         "command/commit.md"
         "command/test.md"
         "config/agent-metadata.json"

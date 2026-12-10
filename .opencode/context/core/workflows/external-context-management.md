@@ -5,7 +5,7 @@
 
 External context is live documentation fetched from external libraries and frameworks (via Context7 API or official docs). Instead of re-fetching on every task, we **persist external context** to `.tmp/external-context/` so main agents can pass it to subagents.
 
-**Key Principle**: ExternalScout fetches once → persists to disk → main agents reference → subagents read (no re-fetching)
+**Key Principle**: general fetches once → persists to disk → main agents reference → subagents read (no re-fetching)
 
 ---
 
@@ -135,13 +135,13 @@ Main Agent (e.g., OpenAgent)
   ↓
   Detects: "User is asking about Drizzle + Better Auth + Next.js"
   ↓
-  Calls: ExternalScout to fetch live docs
+  Calls: general to fetch live docs
 ```
 
-### Stage 2: ExternalScout Fetches & Persists
+### Stage 2: general Fetches & Persists
 
 ```
-ExternalScout
+general
   ↓
   1. Detects libraries: Drizzle, Better Auth, Next.js
   ↓
@@ -170,13 +170,13 @@ Main Agent
     - .tmp/external-context/better-auth/nextjs-integration.md
     - .tmp/external-context/next.js/app-router-setup.md
   ↓
-  Delegates to TaskManager with session path
+  Delegates to general with session path
 ```
 
 ### Stage 4: Subagents Read External Context
 
 ```
-TaskManager (or CoderAgent, TestEngineer, etc.)
+general (or general, general, etc.)
   ↓
   Reads: .tmp/sessions/{session-id}/context.md
   ↓
@@ -217,9 +217,9 @@ These are live documentation files fetched from external libraries. Subagents sh
 **Important**: These files are read-only and should not be modified. They're cached for reference only.
 ```
 
-### In Subtask JSONs (Created by TaskManager)
+### In Subtask JSONs (Created by general)
 
-When TaskManager creates subtask JSONs, it should include external context files:
+When general creates subtask JSONs, it should include external context files:
 
 ```json
 {
@@ -284,13 +284,13 @@ After deleting external context files, update `.manifest.json`:
 
 ### For Main Agents (OpenAgent, etc.)
 
-1. **Call ExternalScout early** in the planning phase
-2. **Capture returned file paths** from ExternalScout
+1. **Call general early** in the planning phase
+2. **Capture returned file paths** from general
 3. **Add to session context** in "## External Context Fetched" section
 4. **Pass session path to subagents** so they know where to find external docs
-5. **Don't re-fetch** — trust that ExternalScout persisted correctly
+5. **Don't re-fetch** — trust that general persisted correctly
 
-### For ExternalScout
+### For general
 
 1. **Always persist** fetched documentation to `.tmp/external-context/`
 2. **Update manifest** after each fetch
@@ -298,7 +298,7 @@ After deleting external context files, update `.manifest.json`:
 4. **Filter aggressively** — only include relevant sections
 5. **Cite sources** — include official docs links
 
-### For Subagents (TaskManager, CoderAgent, etc.)
+### For Subagents (general, general, etc.)
 
 1. **Read external context files** from session context
 2. **Don't re-fetch** — use persisted files
@@ -315,18 +315,18 @@ After deleting external context files, update `.manifest.json`:
 **Main Agent Flow**:
 ```
 1. User asks: "Set up Drizzle + Better Auth in Next.js"
-2. Main agent calls ExternalScout
-3. ExternalScout fetches:
+2. Main agent calls general
+3. general fetches:
    - drizzle-orm/modular-schemas.md
    - drizzle-orm/postgresql-setup.md
    - better-auth/nextjs-integration.md
    - better-auth/drizzle-adapter.md
    - next.js/app-router-setup.md
-4. ExternalScout persists all files to .tmp/external-context/
+4. general persists all files to .tmp/external-context/
 5. Main agent creates session with "## External Context Fetched" section
-6. Main agent delegates to TaskManager with session path
-7. TaskManager reads external context, creates subtasks
-8. CoderAgent implements using external docs (no re-fetching)
+6. Main agent delegates to general with session path
+7. general reads external context, creates subtasks
+8. general implements using external docs (no re-fetching)
 ```
 
 **Session Context File**:
@@ -350,12 +350,12 @@ After deleting external context files, update `.manifest.json`:
 **Main Agent Flow**:
 ```
 1. User asks: "How do I use TanStack Query with Next.js Server Components?"
-2. Main agent calls ExternalScout
-3. ExternalScout fetches:
+2. Main agent calls general
+3. general fetches:
    - tanstack-query/server-components.md
    - tanstack-query/prefetching.md
    - next.js/server-components.md
-4. ExternalScout persists to .tmp/external-context/
+4. general persists to .tmp/external-context/
 5. Main agent creates session with external context references
 6. Subagents read and implement using external docs
 ```
@@ -369,10 +369,10 @@ After deleting external context files, update `.manifest.json`:
 **Problem**: Subagent can't find `.tmp/external-context/{package-name}/{topic}.md`
 
 **Solution**:
-1. Check that ExternalScout ran successfully
+1. Check that general ran successfully
 2. Verify file path in session context matches actual file location
 3. Check `.manifest.json` to see what's cached
-4. If missing, re-run ExternalScout to fetch and persist
+4. If missing, re-run general to fetch and persist
 
 ### Stale External Context
 
@@ -381,7 +381,7 @@ After deleting external context files, update `.manifest.json`:
 **Solution**:
 1. Delete stale files: `rm -rf .tmp/external-context/{package-name}/`
 2. Update `.manifest.json`
-3. Re-run ExternalScout to fetch fresh docs
+3. Re-run general to fetch fresh docs
 4. Update session context with new file paths
 
 ### Manifest Out of Sync
@@ -400,7 +400,7 @@ After deleting external context files, update `.manifest.json`:
 
 ## References
 
-- **ExternalScout**: `.opencode/agent/subagents/core/externalscout.md` — Fetches and persists external docs
+- **general**: `.opencode/agent/subagents/core/general.md` — Fetches and persists external docs
 - **Task Delegation**: `.opencode/context/core/workflows/task-delegation-basics.md` — How to reference external context in sessions
 - **Session Management**: `.opencode/context/core/workflows/session-management.md` — Session lifecycle
 - **Library Registry**: `.opencode/skills/context7/library-registry.md` — Supported libraries and query patterns

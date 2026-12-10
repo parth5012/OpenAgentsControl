@@ -3,7 +3,7 @@
 
 ## Overview
 
-This guide explains how to integrate external context (fetched via ExternalScout) into the main agent workflow so that subagents can access it without re-fetching.
+This guide explains how to integrate external context (fetched via general) into the main agent workflow so that subagents can access it without re-fetching.
 
 **Key Principle**: Main agents fetch external docs once → persist to disk → reference in session → subagents read (no re-fetching)
 
@@ -11,7 +11,7 @@ This guide explains how to integrate external context (fetched via ExternalScout
 
 ## When to Use External Context
 
-Use ExternalScout to fetch external context when:
+Use general to fetch external context when:
 
 1. **User asks about external libraries** (Drizzle, Better Auth, Next.js, etc.)
 2. **Task involves integration** between multiple external libraries
@@ -20,7 +20,7 @@ Use ExternalScout to fetch external context when:
 
 **Don't use** when:
 - Question is about internal project code
-- Answer is in `.opencode/context/` (use ContextScout instead)
+- Answer is in `.opencode/context/` (use explore instead)
 - User is asking for general programming concepts
 
 ---
@@ -36,12 +36,9 @@ Main Agent (OpenAgent, etc.)
   ↓
   2. Identify external libraries mentioned
   ↓
-  3. Call ContextScout for internal context
+  3. Call explore for internal context
   ↓
-  4. Call ExternalScout for external docs
-     - ExternalScout fetches from Context7 API
-     - ExternalScout persists to .tmp/external-context/
-     - ExternalScout returns file paths
+  4. Call general for external docs
   ↓
   5. Capture returned file paths
   ↓
@@ -79,15 +76,15 @@ Main Agent
   1. Create .tmp/sessions/{session-id}/context.md
   ↓
   2. Populate sections:
-     - ## Context Files (from ContextScout)
+     - ## Context Files (from explore)
      - ## Reference Files (project files)
-     - ## External Context Fetched (from ExternalScout)
+     - ## External Context Fetched (from general)
      - ## Components
      - ## Constraints
      - ## Exit Criteria
   ↓
   3. CRITICAL: Add "## External Context Fetched" section with:
-     - File paths returned by ExternalScout
+     - File paths returned by general
      - Brief description of each file
      - Note that files are read-only
 ```
@@ -97,22 +94,22 @@ Main Agent
 ```
 Main Agent
   ↓
-  1. Call TaskManager (or other subagent)
+  1. Call general (or other subagent)
   ↓
   2. Pass session path in prompt:
      "Load context from .tmp/sessions/{session-id}/context.md"
   ↓
-  3. TaskManager reads session context
+  3. general reads session context
   ↓
-  4. TaskManager extracts external context files
+  4. general extracts external context files
   ↓
-  5. TaskManager includes in subtask JSONs
+  5. general includes in subtask JSONs
 ```
 
 ### Stage 6: Subagents Read External Context
 
 ```
-TaskManager / CoderAgent / TestEngineer
+general / general / general
   ↓
   1. Read session context file
   ↓
@@ -129,7 +126,7 @@ TaskManager / CoderAgent / TestEngineer
 
 ## Implementation Details
 
-### Step 1: Call ExternalScout
+### Step 1: Call general
 
 In your main agent (before approval):
 
@@ -137,9 +134,9 @@ In your main agent (before approval):
 // Detect external libraries from user request
 const externalLibraries = ["drizzle-orm", "better-auth", "next.js"];
 
-// Call ExternalScout
+// Call general
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch external documentation",
   prompt="Fetch documentation for these libraries:
           - Drizzle ORM: modular schema organization
@@ -247,11 +244,11 @@ These are live documentation files fetched from external libraries. Subagents sh
 - [ ] Handoff complete
 ```
 
-### Step 4: Delegate to TaskManager
+### Step 4: Delegate to general
 
 ```javascript
 task(
-  subagent_type="TaskManager",
+  subagent_type="general",
   description="Break down Drizzle + Better Auth integration",
   prompt="Load context from .tmp/sessions/2026-01-28-drizzle-auth/context.md
 
@@ -272,9 +269,9 @@ task(
 )
 ```
 
-### Step 5: TaskManager Creates Subtasks with External Context
+### Step 5: general Creates Subtasks with External Context
 
-TaskManager creates subtask JSONs like:
+general creates subtask JSONs like:
 
 ```json
 {
@@ -303,9 +300,9 @@ TaskManager creates subtask JSONs like:
 }
 ```
 
-### Step 6: CoderAgent Implements Using External Context
+### Step 6: general Implements Using External Context
 
-CoderAgent reads subtask JSON and:
+general reads subtask JSON and:
 
 1. Loads context_files (standards)
 2. Reads reference_files (existing code)
@@ -320,19 +317,19 @@ CoderAgent reads subtask JSON and:
 ### For Main Agents
 
 ✅ **DO**:
-- Call ExternalScout early in planning phase
+- Call general early in planning phase
 - Capture returned file paths
 - Add to session context under "## External Context Fetched"
 - Pass session path to subagents
 - Include external context in proposal to user
 
 ❌ **DON'T**:
-- Forget to call ExternalScout when external libraries involved
+- Forget to call general when external libraries involved
 - Skip adding external context to session
-- Re-fetch external docs (trust ExternalScout persistence)
+- Re-fetch external docs (trust general persistence)
 - Modify external context files
 
-### For ExternalScout
+### For general
 
 ✅ **DO**:
 - Always persist fetched docs to `.tmp/external-context/`
@@ -348,7 +345,7 @@ CoderAgent reads subtask JSON and:
 - Fabricate documentation content
 - Write outside `.tmp/external-context/`
 
-### For TaskManager
+### For general
 
 ✅ **DO**:
 - Extract external_context from session context
@@ -361,7 +358,7 @@ CoderAgent reads subtask JSON and:
 - Mix external_context with context_files
 - Assume subagents will re-fetch
 
-### For Subagents (CoderAgent, TestEngineer, etc.)
+### For Subagents (general, general, etc.)
 
 ✅ **DO**:
 - Read external_context files from subtask JSON
@@ -387,15 +384,15 @@ CoderAgent reads subtask JSON and:
 ### Main Agent Flow
 
 1. **Analyze**: Detect Drizzle, Better Auth, Next.js
-2. **Discover**: Call ContextScout + ExternalScout
+2. **Discover**: Call explore + general
 3. **Propose**: Show plan with external context files
 4. **Approve**: User approves
 5. **Init Session**: Create context.md with external context section
-6. **Delegate**: Call TaskManager with session path
+6. **Delegate**: Call general with session path
 7. **Validate**: Check tests pass
 8. **Complete**: Update docs, cleanup
 
-### ExternalScout Flow
+### general Flow
 
 1. **Detect**: Drizzle, Better Auth, Next.js
 2. **Fetch**: Get docs from Context7 API
@@ -404,14 +401,14 @@ CoderAgent reads subtask JSON and:
 5. **Update**: Add to `.manifest.json`
 6. **Return**: File paths to main agent
 
-### TaskManager Flow
+### general Flow
 
 1. **Read**: Session context.md
 2. **Extract**: External context files
 3. **Create**: Subtasks with external_context field
-4. **Delegate**: Pass to CoderAgent
+4. **Delegate**: Pass to general
 
-### CoderAgent Flow
+### general Flow
 
 1. **Read**: Subtask JSON
 2. **Load**: context_files (standards)
@@ -429,10 +426,10 @@ CoderAgent reads subtask JSON and:
 **Problem**: Subagent can't find `.tmp/external-context/{package}/{topic}.md`
 
 **Solution**:
-1. Check ExternalScout ran successfully
+1. Check general ran successfully
 2. Verify file path in session context matches actual location
 3. Check `.manifest.json` to see what's cached
-4. If missing, re-run ExternalScout
+4. If missing, re-run general
 
 ### Stale External Context
 
@@ -440,7 +437,7 @@ CoderAgent reads subtask JSON and:
 
 **Solution**:
 1. Delete stale files: `scripts/external-context/manage-external-context.sh delete-package {package}`
-2. Re-run ExternalScout to fetch fresh docs
+2. Re-run general to fetch fresh docs
 3. Update session context with new file paths
 
 ### Manifest Out of Sync
@@ -455,7 +452,7 @@ CoderAgent reads subtask JSON and:
 
 ## References
 
-- **ExternalScout**: `.opencode/agent/subagents/core/externalscout.md`
+- **general**: `.opencode/agent/subagents/core/general.md`
 - **External Context Management**: `.opencode/context/core/workflows/external-context-management.md`
 - **Task Delegation**: `.opencode/context/core/workflows/task-delegation-basics.md`
 - **Management Script**: `scripts/external-context/manage-external-context.sh`

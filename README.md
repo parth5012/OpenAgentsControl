@@ -190,7 +190,7 @@ Add a login endpoint
 **Features:**
 - ✅ 6-stage workflow with approval gates
 - ✅ Context-aware code generation
-- ✅ 7 specialized subagents (task-manager, context-scout, context-manager, coder-agent, test-engineer, code-reviewer, external-scout)
+- ✅ Specialized subagents (context-manager, ai-engineer, devops-specialist, frontend-specialist, agent-generator, command-creator, context-organizer, domain-analyzer, workflow-designer, image-specialist)
 - ✅ 9 workflow skills + 6 user commands
 - ✅ Flexible context discovery (.oac config, .claude/context, context, .opencode/context)
 - ✅ Add context from GitHub, worktrees, local files, or URLs
@@ -216,7 +216,7 @@ Add a login endpoint
 ```
 Your Request
     ↓
-ContextScout discovers relevant patterns
+explore discovers relevant patterns
     ↓
 Agent loads YOUR standards
     ↓
@@ -298,7 +298,7 @@ git push
 ```
 1. Add Your Context (one time)
    ↓
-2. ContextScout discovers relevant patterns
+2. explore discovers relevant patterns
    ↓
 3. Agent loads YOUR standards
    ↓
@@ -314,7 +314,7 @@ git push
 ### Key Benefits
 
 **🎯 Context-Aware**  
-ContextScout discovers relevant patterns. Agents load YOUR standards before generating code. Code matches your project from the start.
+explore discovers relevant patterns. Agents load YOUR standards before generating code. Code matches your project from the start.
 
 **🔁 Repeatable**  
 Same patterns → Same results. Configure once, use forever. Perfect for teams.
@@ -330,8 +330,8 @@ Agents are markdown files you can edit. Change workflows, add constraints, custo
 
 ### What Makes This Special
 
-**1. ContextScout - Smart Pattern Discovery**  
-Before generating code, ContextScout discovers relevant patterns from your context files. Ranks by priority (Critical → High → Medium). Prevents wasted work.
+**1. explore - Smart Pattern Discovery**  
+Before generating code, explore discovers relevant patterns from your context files. Ranks by priority (Critical → High → Medium). Prevents wasted work.
 
 **2. Editable Agents - Full Control**  
 Unlike Cursor/Copilot where behavior is baked into plugins, OAC agents are markdown files. Edit them directly:
@@ -341,8 +341,8 @@ nano .opencode/agent/core/opencoder.md  # local project install
 # Add project rules, change workflows, customize behavior
 ```
 
-**3. ExternalScout - Live Documentation** 🆕  
-Working with external libraries? ExternalScout fetches current documentation:
+**3. general - Live Documentation** 🆕  
+Working with external libraries? general fetches current documentation:
 - Gets live docs from official sources (npm, GitHub, docs sites)
 - No outdated training data - always current
 - Automatically triggered when agents detect external dependencies
@@ -385,7 +385,7 @@ opencode --agent OpenAgent
 ```
 
 **What it does:**
-- Loads your patterns via ContextScout
+- Loads your patterns via explore
 - Proposes plan (you approve)
 - Executes with validation
 - Delegates to specialists when needed
@@ -404,7 +404,7 @@ opencode --agent OpenCoder
 ```
 
 **What it does:**
-- **Discover:** ContextScout finds relevant patterns
+- **Discover:** explore finds relevant patterns
 - **Propose:** Detailed implementation plan
 - **Approve:** You review and approve
 - **Execute:** Incremental implementation with validation
@@ -436,14 +436,6 @@ Interactive wizard generates orchestrators, subagents, context files, workflows,
 - **SystemBuilder** - Generate custom AI systems
 
 ### 🔧 Specialized Subagents (Auto-delegated)
-- **ContextScout** - Smart pattern discovery (your secret weapon)
-- **TaskManager** - Breaks complex features into atomic subtasks
-- **CoderAgent** - Focused code implementations
-- **TestEngineer** - Test authoring and TDD
-- **CodeReviewer** - Code review and security analysis
-- **BuildAgent** - Type checking and build validation
-- **DocWriter** - Documentation generation
-- **ExternalScout** - Fetches live docs for external libraries (no outdated training data) **NEW!**
 - Plus category specialists: frontend, devops, copywriter, technical-writer, data-analyst
 
 ### ⚡ Productivity Commands
@@ -464,14 +456,14 @@ Your coding standards automatically loaded by agents:
 
 **Key features:**
 - 80% token reduction via MVI
-- Smart discovery via ContextScout
+- Smart discovery via explore
 - Lazy loading (only what's needed)
 - Team-ready (commit to repo)
 - Version controlled (track changes)
 
 ### How Context Resolution Works
 
-ContextScout discovers context files using a **local-first** approach:
+explore discovers context files using a **local-first** approach:
 
 ```
 1. Check local: .opencode/context/core/navigation.md
@@ -486,7 +478,7 @@ ContextScout discovers context files using a **local-first** approach:
 - **Local always wins** — if you installed locally, global is never checked
 - **Global fallback is only for `core/`** (standards, workflows, guides) — universal files that are the same across projects
 - **Project intelligence is always local** — your tech stack, patterns, and naming conventions live in `.opencode/context/project-intelligence/` and are never loaded from global
-- **One-time check** — ContextScout resolves the core location once at startup (max 2 glob checks), not per-file
+- **One-time check** — explore resolves the core location once at startup (max 2 glob checks), not per-file
 
 **Common setups:**
 
@@ -509,7 +501,7 @@ opencode --agent OpenCoder
 
 **What happens:**
 
-**1. Discover (~1-2 min)** - ContextScout finds relevant patterns
+**1. Discover (~1-2 min)** - explore finds relevant patterns
 - Your tech stack (Next.js + TypeScript + PostgreSQL)
 - Your API pattern (Zod validation, error handling)
 - Your component pattern (functional, TypeScript, Tailwind)
@@ -546,8 +538,6 @@ Approve? [y/n]
 - *This is the longest step - generating quality code takes time*
 
 **5. Validate (~2-3 min)** - Tests, type checking, code review
-- Delegates to TestEngineer for tests
-- Delegates to CodeReviewer for security check
 - Ensures production quality
 
 **6. Ship** - Production-ready code
@@ -565,7 +555,6 @@ Approve? [y/n]
 - Keep your patterns fresh as your project evolves
 
 **Working with external libraries?**
-- **ExternalScout** automatically fetches current documentation
 - No more outdated training data - gets live docs from official sources
 - Works with npm packages, APIs, frameworks, and more
 
@@ -669,7 +658,6 @@ The **OpenFrontendSpecialist** follows a structured 4-stage design workflow:
 4. **Implementation** - Single HTML file, semantic markup
 
 ### Task Management & Breakdown
-The **TaskManager** breaks complex features into atomic, verifiable subtasks with smart agent suggestions and parallel execution support.
 
 ### System Builder
 Build complete custom AI systems tailored to your domain in minutes. Interactive wizard generates orchestrators, subagents, context files, workflows, and commands.
@@ -709,9 +697,9 @@ A: Yes! Use project-specific context (`.opencode/` in project root) to override 
 ### Technical
 
 **Q: How does token efficiency work?**  
-A: MVI principle: Only load what's needed, when it's needed. Context files <200 lines (scannable in 30s). ContextScout discovers relevant patterns. Lazy loading prevents context bloat. 80% of tasks use isolation context (minimal overhead).
+A: MVI principle: Only load what's needed, when it's needed. Context files <200 lines (scannable in 30s). explore discovers relevant patterns. Lazy loading prevents context bloat. 80% of tasks use isolation context (minimal overhead).
 
-**Q: What's ContextScout?**  
+**Q: What's explore?**  
 A: Smart pattern discovery agent. Finds relevant context files before code generation. Ranks by priority. Prevents wasted work.
 
 **Q: Can I edit agent behavior?**  

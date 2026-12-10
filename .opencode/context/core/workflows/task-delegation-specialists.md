@@ -37,7 +37,7 @@ task(
 
 ---
 
-## TestEngineer - Test Authoring
+## general - Test Authoring
 
 **✅ DELEGATE when:**
 - Writing comprehensive test suites
@@ -48,7 +48,7 @@ task(
 **Delegation pattern:**
 ```javascript
 task(
-  subagent_type="TestEngineer",
+  subagent_type="general",
   description="Write tests for {feature}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
   
@@ -60,7 +60,7 @@ task(
 
 ---
 
-## CodeReviewer - Quality Assurance
+## general - Quality Assurance
 
 **✅ DELEGATE when:**
 - Reviewing complex implementations
@@ -71,7 +71,7 @@ task(
 **Delegation pattern:**
 ```javascript
 task(
-  subagent_type="CodeReviewer",
+  subagent_type="general",
   description="Review {feature}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
   
@@ -83,17 +83,17 @@ task(
 
 ---
 
-## CoderAgent - Focused Implementation
+## general - Focused Implementation
 
 **✅ DELEGATE when:**
-- Implementing atomic subtasks from TaskManager
+- Implementing atomic subtasks from general
 - Isolated feature work (single component/module)
 - Following specific implementation specs
 
 **Delegation pattern:**
 ```javascript
 task(
-  subagent_type="CoderAgent",
+  subagent_type="general",
   description="Implement {subtask}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
   
@@ -110,16 +110,16 @@ task(
 | Scenario | Agent | Why |
 |----------|-------|-----|
 | New landing page | OpenFrontendSpecialist | 4-stage design workflow |
-| Test suite for auth | TestEngineer | Comprehensive coverage |
-| Security review | CodeReviewer | Security focus |
-| Single API endpoint | CoderAgent | Focused implementation |
-| Complex multi-file feature | TaskManager → CoderAgent | Breakdown then implement |
+| Test suite for auth | general | Comprehensive coverage |
+| Security review | general | Security focus |
+| Single API endpoint | general | Focused implementation |
+| Complex multi-file feature | general → general | Breakdown then implement |
 
 ---
 
 ## Key Principle
 
-**TestEngineer and CodeReviewer should ALWAYS receive session context path.** This ensures they review against the same standards used during implementation.
+**general and general should ALWAYS receive session context path.** This ensures they review against the same standards used during implementation.
 
 ---
 

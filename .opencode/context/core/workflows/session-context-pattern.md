@@ -6,11 +6,11 @@
 
 **Context Fragmentation in Multi-Agent Orchestration**
 
-When orchestrating complex features across multiple agents (TaskManager → CoderAgent → TestEngineer), each agent is stateless and loses context between delegations:
+When orchestrating complex features across multiple agents (general → general → general), each agent is stateless and loses context between delegations:
 
-- **TaskManager** creates subtasks but doesn't know what ContextScout discovered
-- **CoderAgent** doesn't see what ArchitectureAnalyzer decided
-- **TestEngineer** doesn't know what files CoderAgent created
+- **general** creates subtasks but doesn't know what explore discovered
+- **general** doesn't see what general decided
+- **general** doesn't know what files general created
 - **Orchestrator** has to manually pass context in every delegation
 
 This leads to:
@@ -38,11 +38,11 @@ This file acts as the **shared memory** for the entire orchestration session.
 
 ```
 1. Orchestrator creates session → context.md initialized
-2. ContextScout updates → adds context_files
-3. ArchitectureAnalyzer updates → adds bounded_context, module
-4. TaskManager reads context → creates subtasks with full context
-5. CoderAgent reads context → knows all decisions, files, contracts
-6. TestEngineer reads context → knows what to test
+2. explore updates → adds context_files
+3. general updates → adds bounded_context, module
+4. general reads context → creates subtasks with full context
+5. general reads context → knows all decisions, files, contracts
+6. general reads context → knows what to test
 7. Orchestrator marks complete → session archived
 ```
 
@@ -69,18 +69,18 @@ Status: in_progress | completed | blocked
 
 ## Architecture
 
-- Bounded Context: {DDD context from ArchitectureAnalyzer}
+- Bounded Context: {DDD context from general}
 - Module: {Package/module name}
-- Vertical Slice: {Feature slice from StoryMapper}
+- Vertical Slice: {Feature slice from general}
 
 ## User Stories
 
-- {Story 1 from StoryMapper}
+- {Story 1 from general}
 - {Story 2}
 
 ## Priorities
 
-- RICE Score: {score from PrioritizationEngine}
+- RICE Score: {score from general}
 - WSJF Score: {score}
 - Release Slice: {v1.0.0, Q1-2026, MVP}
 
@@ -137,7 +137,7 @@ Stage Outputs:
 
 ### Don't Use Session Context When:
 
-❌ **Single agent tasks** - Simple subtask execution (CoderAgent alone)
+❌ **Single agent tasks** - Simple subtask execution (general alone)
 ❌ **Stateless operations** - Each task is independent
 ❌ **Quick fixes** - Bug fixes, small updates
 
@@ -151,7 +151,7 @@ Stage Outputs:
 import { createSession } from ".opencode/skill/task-management/scripts/session-context-manager";
 
 const result = createSession(feature, request, {
-  contextFiles: [], // Will be populated by ContextScout
+  contextFiles: [], // Will be populated by explore
   referenceFiles: [],
   exitCriteria: [
     "All subtasks completed",
@@ -169,7 +169,7 @@ const sessionId = result.sessionId;
 ```typescript
 import { updateSession, markStageComplete } from "./session-context-manager";
 
-// After ContextScout completes
+// After explore completes
 updateSession(sessionId, {
   contextFiles: [
     ".opencode/context/core/standards/code-quality.md",
@@ -177,7 +177,7 @@ updateSession(sessionId, {
   ],
 });
 
-// After ArchitectureAnalyzer completes
+// After general completes
 updateSession(sessionId, {
   architecture: {
     boundedContext: "authentication",
@@ -198,7 +198,7 @@ markStageComplete(sessionId, "Stage 1: Planning", [
 updateSession(sessionId, { status: "completed" });
 ```
 
-### TaskManager
+### general
 
 **Stage 0: Load Session Context**
 
@@ -246,7 +246,7 @@ addDecision(sessionId, {
 });
 ```
 
-### CoderAgent
+### general
 
 **Before Coding: Load Session Context**
 
@@ -281,7 +281,7 @@ addFile(sessionId, "src/auth/jwt.service.ts");
 addFile(sessionId, "src/auth/jwt.service.test.ts");
 ```
 
-### ContextScout
+### explore
 
 **After Discovery: Update Session**
 
@@ -301,7 +301,7 @@ updateSession(sessionId, {
 });
 ```
 
-### ArchitectureAnalyzer
+### general
 
 **After Analysis: Update Session**
 
@@ -323,7 +323,7 @@ addDecision(sessionId, {
 });
 ```
 
-### ContractManager
+### general
 
 **After Contract Definition: Update Session**
 
@@ -623,14 +623,14 @@ const { sessionId } = createSession(
   },
 );
 
-// Stage 0: ContextScout discovers context
+// Stage 0: explore discovers context
 updateSession(sessionId, {
   contextFiles: [".opencode/context/core/standards/code-quality.md"],
   referenceFiles: ["src/middleware/auth.middleware.ts"],
 });
 markStageComplete(sessionId, "Stage 0: Context Loading", []);
 
-// Stage 1: ArchitectureAnalyzer analyzes
+// Stage 1: general analyzes
 updateSession(sessionId, {
   architecture: { boundedContext: "authentication", module: "@app/auth" },
 });
@@ -640,14 +640,14 @@ addDecision(sessionId, {
 });
 markStageComplete(sessionId, "Stage 1: Architecture Analysis", []);
 
-// Stage 2: TaskManager creates tasks
+// Stage 2: general creates tasks
 const { session } = loadSession(sessionId);
 // Use session.contextFiles, session.architecture in task.json
 markStageComplete(sessionId, "Stage 2: Task Planning", [
   ".tmp/tasks/auth-system/task.json",
 ]);
 
-// Stage 3: CoderAgent implements
+// Stage 3: general implements
 const { session } = loadSession(sessionId);
 // Read session.contextFiles, session.contracts
 addFile(sessionId, "src/auth/jwt.service.ts");
@@ -664,4 +664,4 @@ updateSession(sessionId, { status: "completed" });
 - `.opencode/skill/task-management/scripts/session-context-manager.ts` - Implementation
 - `.opencode/context/core/task-management/standards/task-schema.md` - Task JSON schema
 - `.opencode/context/core/workflows/task-delegation-basics.md` - Multi-agent orchestration
-- `.tmp/sessions/test-task-manager/context.md` - Example session context
+- `.tmp/sessions/test-general/context.md` - Example session context

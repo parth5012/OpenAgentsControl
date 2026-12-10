@@ -219,12 +219,12 @@ test-variant: ## Run tests with prompt variant (requires VARIANT=name)
 test-subagent: ## Test subagent in standalone mode (requires SUBAGENT=name)
 	@if [ -z "$(SUBAGENT)" ]; then \
 		echo "Error: SUBAGENT is required"; \
-		echo "Usage: make test-subagent SUBAGENT=coder-agent"; \
+		echo "Usage: make test-subagent SUBAGENT=context-manager"; \
 		echo "       make test-subagent SUBAGENT=tester"; \
 		echo ""; \
 		echo "Available subagents:"; \
-		echo "  Code: coder-agent, tester, reviewer, build-agent"; \
-		echo "  Core: task-manager, documentation, context-retriever"; \
+		echo "  Core: context-manager"; \
+		echo "  Development: frontend-specialist, devops-specialist, ai-engineer"; \
 		echo "  System: agent-generator, command-creator, context-organizer"; \
 		exit 1; \
 	fi
@@ -235,7 +235,7 @@ test-subagent: ## Test subagent in standalone mode (requires SUBAGENT=name)
 test-subagent-delegate: ## Test subagent via parent delegation (requires SUBAGENT=name)
 	@if [ -z "$(SUBAGENT)" ]; then \
 		echo "Error: SUBAGENT is required"; \
-		echo "Usage: make test-subagent-delegate SUBAGENT=coder-agent"; \
+		echo "Usage: make test-subagent-delegate SUBAGENT=context-manager"; \
 		echo "       make test-subagent-delegate SUBAGENT=tester"; \
 		exit 1; \
 	fi

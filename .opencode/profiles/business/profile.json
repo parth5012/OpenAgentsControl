@@ -3,12 +3,7 @@
   "description": "Business process automation, content creation, and visual workflows. Includes image generation, notifications, and documentation tools.",
   "components": [
     "agent:openagent",
-    "agent:copywriter",
-    "agent:technical-writer",
     "agent:data-analyst",
-    "subagent:task-manager",
-    "subagent:contextscout",
-    "subagent:documentation",
     "subagent:image-specialist",
     "skill:task-management",
     "command:context",

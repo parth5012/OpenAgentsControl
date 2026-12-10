@@ -7,11 +7,7 @@
   "agents": {
     "frontend-specialist": {
       "description": "Expert in React, Vue, and modern CSS architecture",
-      "commonSubagents": [
-        "subagents/code/coder-agent",
-        "subagents/code/tester",
-        "subagents/code/reviewer"
-      ],
+      "commonSubagents": [],
       "commonTools": [],
       "commonContext": [
         "core/standards/code",
@@ -20,9 +16,7 @@
     },
     "devops-specialist": {
       "description": "Expert in CI/CD, infrastructure as code, and deployment automation",
-      "commonSubagents": [
-        "subagents/code/build-agent"
-      ],
+      "commonSubagents": [],
       "commonTools": [],
       "commonContext": [
         "core/standards/code"
@@ -30,10 +24,7 @@
     },
     "ai-engineer": {
       "description": "Expert in LLM apps, RAG, agents, vector search, evals, production serving",
-      "commonSubagents": [
-        "subagents/code/coder-agent",
-        "subagents/code/tester"
-      ],
+      "commonSubagents": [],
       "commonTools": [],
       "commonContext": [
         "core/standards/code"

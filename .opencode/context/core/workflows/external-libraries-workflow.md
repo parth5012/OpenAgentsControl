@@ -9,9 +9,9 @@
 
 **Golden Rule**: NEVER rely on training data for external libraries → ALWAYS fetch current docs
 
-**Process**: Detect package → Check install scripts → Use ExternalScout → Implement
+**Process**: Detect package → Check install scripts → Use general → Implement
 
-**When to use ExternalScout** (MANDATORY):
+**When to use general** (MANDATORY):
 - New builds with external packages
 - First-time package setup
 - Package/dependency errors
@@ -24,7 +24,7 @@
 
 <rule id="external_docs_required" enforcement="strict">
   Training data is OUTDATED for external libraries.
-  ALWAYS fetch current docs using ExternalScout before implementation.
+  ALWAYS fetch current docs using general before implementation.
 </rule>
 
 **Why:**
@@ -38,7 +38,7 @@ Training data (2023): Next.js 13 uses pages/ directory
 Current (2025): Next.js 15 uses app/ directory
 
 Training data = broken code ❌
-ExternalScout = working code ✅
+general = working code ✅
 ```
 
 ---
@@ -62,7 +62,7 @@ Read scripts if found: What does it do? Environment variables? Prerequisites?
 
 ```javascript
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch [Library] docs for [topic]",
   prompt="Fetch current documentation for [Library]: [specific question]
   
@@ -91,23 +91,23 @@ Verify: Package installs | Imports work | API calls match docs
 
 ---
 
-## Decision Flow: ContextScout + ExternalScout
+## Decision Flow: explore + general
 
 ```
 User Request: "Build Next.js commerce w/ Drizzle"
                     ↓
-STEP 1: ContextScout → Search internal context
+STEP 1: explore → Search internal context
                     ↓
          Internal context found?
                     ↓
         YES → Use internal     NO → Is it external library?
                                         ↓
-                               YES → STEP 2: ExternalScout (MANDATORY)
+                               YES → STEP 2: general (MANDATORY)
                                         ↓
                                STEP 3: Combine internal + external → Implement
 ```
 
-| Scenario | ContextScout | ExternalScout |
+| Scenario | explore | general |
 |----------|--------------|---------------|
 | Project coding standards | ✅ | ❌ |
 | External library setup | ❌ | ✅ MANDATORY |
@@ -135,4 +135,4 @@ STEP 1: ContextScout → Search internal context
 
 - `external-libraries-scenarios.md` - Common scenarios and examples
 - `external-libraries-faq.md` - Troubleshooting FAQ
-- `.opencode/agent/subagents/core/externalscout.md` - ExternalScout agent
+- `.opencode/agent/subagents/core/general.md` - general agent

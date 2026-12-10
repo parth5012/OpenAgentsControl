@@ -1,7 +1,7 @@
 <!-- Context: workflows/external-libraries-scenarios | Priority: medium | Version: 1.0 | Updated: 2026-02-05 -->
 # External Libraries: Common Scenarios
 
-**Purpose**: Real-world examples of using ExternalScout
+**Purpose**: Real-world examples of using general
 
 ---
 
@@ -12,17 +12,17 @@
 **Process:**
 1. Check install scripts: `ls scripts/install/`
 2. Identify packages: Next.js, Drizzle ORM, Better Auth
-3. ExternalScout for each package
+3. general for each package
 4. Check requirements: PostgreSQL? Env vars?
 5. Verify version compatibility
 6. Implement following current docs
 7. Test integration points
 
-**ExternalScout calls:**
+**general calls:**
 ```javascript
 // Drizzle ORM
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch Drizzle PostgreSQL setup",
   prompt="Fetch Drizzle ORM docs: PostgreSQL setup w/ modular schemas
   Focus on: Installation | DB connection | Schema patterns | Migrations
@@ -31,7 +31,7 @@ task(
 
 // Next.js App Router
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch Next.js App Router docs",
   prompt="Fetch Next.js docs: App Router w/ Server Actions
   Focus on: Installation | Directory structure | Server Actions
@@ -47,7 +47,7 @@ task(
 
 **Process:**
 1. Identify package: Drizzle ORM
-2. ExternalScout: "Fetch Drizzle docs: PostgreSQL imports"
+2. general: "Fetch Drizzle docs: PostgreSQL imports"
 3. Check current import patterns
 4. Verify package.json has correct deps
 5. Propose fix from current docs
@@ -61,7 +61,7 @@ task(
 
 **Process:**
 1. Check install scripts
-2. ExternalScout: "Fetch TanStack Query docs: Next.js App Router setup"
+2. general: "Fetch TanStack Query docs: Next.js App Router setup"
 3. Get: Install steps | Peer deps | Config | Patterns
 4. If install script exists: Review → Run
 5. If no script: Follow docs for manual setup
@@ -74,7 +74,7 @@ task(
 **Example**: Next.js 14 → 15
 
 **Process:**
-1. ExternalScout: "Fetch Next.js 15 docs: Breaking changes and migration"
+1. general: "Fetch Next.js 15 docs: Breaking changes and migration"
 2. Review breaking changes
 3. Identify affected code
 4. Plan migration steps
@@ -87,17 +87,17 @@ task(
 **Task**: "Add authentication with Better Auth to Next.js commerce"
 
 ```javascript
-// 1. ContextScout: Project standards
+// 1. explore: Project standards
 task(
-  subagent_type="ContextScout",
+  subagent_type="explore",
   description="Find auth standards",
   prompt="Find context files: Auth patterns | Security standards"
 )
 // Returns: security-patterns.md, code-quality.md
 
-// 2. ExternalScout: Better Auth docs (MANDATORY)
+// 2. general: Better Auth docs (MANDATORY)
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch Better Auth + Next.js docs",
   prompt="Fetch Better Auth docs: Next.js App Router integration
   Focus on: Installation | App Router setup | Drizzle adapter | Session mgmt
@@ -106,8 +106,8 @@ task(
 // Returns: Installation | Integration patterns | Working examples
 
 // 3. Combine and implement
-// - Better Auth patterns (from ExternalScout)
-// - Security standards (from ContextScout)
+// - Better Auth patterns (from general)
+// - Security standards (from explore)
 // = Secure, well-structured auth ✅
 ```
 
@@ -117,10 +117,10 @@ task(
 
 | Error Type | Process |
 |------------|---------|
-| **Package Installation** | ExternalScout: installation docs → Verify package name/version → Check peer deps |
-| **Import/Module** | ExternalScout: import patterns → Check current API exports |
-| **API/Configuration** | ExternalScout: API docs → Check current signatures |
-| **Build Errors** | Identify package → ExternalScout: relevant docs → Check known issues |
+| **Package Installation** | general: installation docs → Verify package name/version → Check peer deps |
+| **Import/Module** | general: import patterns → Check current API exports |
+| **API/Configuration** | general: API docs → Check current signatures |
+| **Build Errors** | Identify package → general: relevant docs → Check known issues |
 
 ---
 

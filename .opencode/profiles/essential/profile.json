@@ -3,9 +3,6 @@
   "description": "Minimal starter kit - universal agent with core subagents. Great for learning the system or lightweight tasks. Upgrade to Developer or Business for full features.",
   "components": [
     "agent:openagent",
-    "subagent:task-manager",
-    "subagent:contextscout",
-    "subagent:documentation",
     "skill:task-management",
     "command:context",
     "command:clean",

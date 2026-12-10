@@ -1,11 +1,11 @@
 <!-- Context: workflows/external-libraries-faq | Priority: medium | Version: 1.0 | Updated: 2026-02-05 -->
 # External Libraries: FAQ
 
-**Purpose**: Troubleshooting and common questions about ExternalScout
+**Purpose**: Troubleshooting and common questions about general
 
 ---
 
-## When exactly should I use ExternalScout?
+## When exactly should I use general?
 
 **ALWAYS when working with external packages.**
 
@@ -17,7 +17,7 @@
 - First-time setup
 - Version upgrades
 
-**Rule**: If it's not in `.opencode/context/`, use ExternalScout.
+**Rule**: If it's not in `.opencode/context/`, use general.
 
 ---
 
@@ -39,29 +39,29 @@ Result: Broken code ❌
 
 **NOT external:** Your project's code | Project utilities | Internal modules
 
-**Check:** Is it in `package.json` dependencies? → External → Use ExternalScout
+**Check:** Is it in `package.json` dependencies? → External → Use general
 
 ---
 
-## Can I use both ContextScout and ExternalScout?
+## Can I use both explore and general?
 
 **YES! Use both for most features.**
 
 ```javascript
-// 1. ContextScout: Project standards
-task(subagent_type="ContextScout", ...)
+// 1. explore: Project standards
+task(subagent_type="explore", ...)
 
-// 2. ExternalScout: Library docs  
-task(subagent_type="ExternalScout", ...)
+// 2. general: Library docs  
+task(subagent_type="general", ...)
 
 // 3. Combine: Implement using both
 ```
 
 ---
 
-## What if ExternalScout doesn't have the library?
+## What if general doesn't have the library?
 
-ExternalScout has two sources:
+general has two sources:
 1. **Context7 API** (primary): 50+ popular libraries
 2. **Official docs** (fallback): Any library with public docs
 
@@ -69,12 +69,12 @@ If library not in Context7: Auto-fallback to official docs via webfetch.
 
 ---
 
-## How do I write a good ExternalScout prompt?
+## How do I write a good general prompt?
 
 **Template:**
 ```javascript
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch [Library] docs for [specific topic]",
   prompt="Fetch current documentation for [Library]: [specific question]
   
@@ -91,14 +91,14 @@ task(
 
 ---
 
-## What if I get an error after using ExternalScout?
+## What if I get an error after using general?
 
 **Process:**
 1. Read error message carefully
-2. ExternalScout again with specific error:
+2. general again with specific error:
 ```javascript
 task(
-  subagent_type="ExternalScout",
+  subagent_type="general",
   description="Fetch docs for error resolution",
   prompt="Fetch [Library] docs: [error message]
   Error: [paste actual error]
@@ -110,18 +110,18 @@ task(
 
 ---
 
-## Do I need approval to use ExternalScout?
+## Do I need approval to use general?
 
-**NO - ExternalScout is read-only, no approval required.**
+**NO - general is read-only, no approval required.**
 
 **Approval required:** ❌ Write code | ❌ Run commands | ❌ Install packages
-**No approval:** ✅ ContextScout | ✅ ExternalScout | ✅ Read files
+**No approval:** ✅ explore | ✅ general | ✅ Read files
 
 ---
 
-## ContextScout vs ExternalScout?
+## explore vs general?
 
-| Aspect | ContextScout | ExternalScout |
+| Aspect | explore | general |
 |--------|--------------|---------------|
 | **Searches** | Internal project files | External documentation |
 | **Location** | `.opencode/context/` | Internet (Context7, docs) |
@@ -137,9 +137,9 @@ task(
 
 Before implementing with external libraries:
 
-- [ ] Used ContextScout for project standards?
+- [ ] Used explore for project standards?
 - [ ] Checked for install scripts first?
-- [ ] Used ExternalScout for EACH external library?
+- [ ] Used general for EACH external library?
 - [ ] Asked for installation steps?
 - [ ] Asked for current API patterns?
 - [ ] Read returned docs before coding?
@@ -154,7 +154,7 @@ Before implementing with external libraries:
 
 **Categories:** Database/ORM | Auth | Frontend | Infrastructure | UI | State | Validation | Testing
 
-Not listed? ExternalScout can still fetch from official docs.
+Not listed? general can still fetch from official docs.
 
 ---
 
@@ -162,4 +162,4 @@ Not listed? ExternalScout can still fetch from official docs.
 
 - `external-libraries-workflow.md` - Core workflow
 - `external-libraries-scenarios.md` - Common scenarios
-- `.opencode/agent/subagents/core/externalscout.md` - ExternalScout agent
+- `.opencode/agent/subagents/core/general.md` - general agent

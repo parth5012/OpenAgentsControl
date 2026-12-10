@@ -30,7 +30,7 @@ permission:
     "**/*.secret": "deny"
   task:
     "*": "deny"
-    "contextscout": "allow"
+    "explore": "allow"
 ---
 
 # ContextManager

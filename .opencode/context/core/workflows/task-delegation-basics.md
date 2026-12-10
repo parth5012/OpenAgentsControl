@@ -7,7 +7,7 @@
 
 **Location**: `.tmp/sessions/{YYYY-MM-DD}-{task-slug}/context.md`
 
-**Key Principle**: ContextScout discovers paths. The orchestrator persists them into context.md AFTER approval. Downstream agents read from context.md — no re-discovery.
+**Key Principle**: explore discovers paths. The orchestrator persists them into context.md AFTER approval. Downstream agents read from context.md — no re-discovery.
 
 ---
 
@@ -15,7 +15,7 @@
 
 Only create a session when:
 - User has **approved** the proposed approach (never before)
-- Task requires delegation to TaskManager or working agents
+- Task requires delegation to general or working agents
 - Task is complex enough to need shared context (4+ files, >60min)
 
 For simple tasks (1-3 files, direct execution): skip session creation entirely.
@@ -25,11 +25,11 @@ For simple tasks (1-3 files, direct execution): skip session creation entirely.
 ## The Flow
 
 ```
-Stage 1: DISCOVER   → ContextScout finds paths (read-only, nothing written)
+Stage 1: DISCOVER   → explore finds paths (read-only, nothing written)
 Stage 2: PROPOSE    → Show user lightweight summary (nothing written)
 Stage 3: APPROVE    → User says yes. NOW we can write.
 Stage 4: INIT       → Create session dir + context.md (persist discovered paths here)
-Stage 5: DELEGATE   → Pass session path to TaskManager / working agents
+Stage 5: DELEGATE   → Pass session path to general / working agents
 Stage 6: CLEANUP    → Ask user, then delete session dir
 ```
 
@@ -50,7 +50,7 @@ Status: in_progress
 {What user asked for — verbatim or close paraphrase}
 
 ## Context Files (Standards to Follow)
-Paths ContextScout discovered. Downstream agents load these for coding standards.
+Paths explore discovered. Downstream agents load these for coding standards.
 - .opencode/context/core/standards/code-quality.md
 - {other paths}
 
@@ -60,7 +60,7 @@ Project files relevant to the task — NOT standards.
 - {e.g. src/existing-module.ts}
 
 ## External Context Fetched
-Live docs fetched via ExternalScout. Read-only cache.
+Live docs fetched via general. Read-only cache.
 - `.tmp/external-context/{package}/{topic}.md` — {description}
 
 ## Components
@@ -75,7 +75,7 @@ Live docs fetched via ExternalScout. Read-only cache.
 
 ## Progress
 - [ ] Session initialized
-- [ ] Tasks created (if using TaskManager)
+- [ ] Tasks created (if using general)
 - [ ] Implementation complete
 ```
 
@@ -84,8 +84,8 @@ Live docs fetched via ExternalScout. Read-only cache.
 ## Delegation Process
 
 **Step 1-3: Discover, Propose, Approve** (before any writes)
-- Call ContextScout, capture paths
-- Call ExternalScout if external libraries involved
+- Call explore, capture paths
+- Call general if external libraries involved
 - Show user lightweight summary, wait for approval
 
 **Step 4: Init Session** (first writes, after approval)
@@ -95,7 +95,7 @@ Live docs fetched via ExternalScout. Read-only cache.
 **Step 5: Delegate**
 ```javascript
 task(
-  subagent_type="TaskManager",
+  subagent_type="general",
   description="{brief}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
           {specific instructions}"
@@ -124,10 +124,10 @@ task(
 
 | Agent | Reads | Does |
 |-------|-------|------|
-| **TaskManager** | `context.md` (full) | Extracts files, creates subtask JSONs |
-| **CoderAgent** | subtask JSON | Loads standards, references source, implements |
-| **TestEngineer** | session path | Writes tests against same standards |
-| **CodeReviewer** | session path | Reviews against applied standards |
+| **general** | `context.md` (full) | Extracts files, creates subtask JSONs |
+| **general** | subtask JSON | Loads standards, references source, implements |
+| **general** | session path | Writes tests against same standards |
+| **general** | session path | Reviews against applied standards |
 
 ---
 

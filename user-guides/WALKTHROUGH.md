@@ -36,7 +36,7 @@ These are the agents you launch directly with `opencode --agent <name>`.
 **Best for:** General tasks, learning the system, questions, docs, quick implementations (1–4 files)
 
 **What it does:**
-1. Uses ContextScout to discover your project patterns before doing anything
+1. Uses explore to discover your project patterns before doing anything
 2. Proposes a plan and waits for your approval
 3. Executes with validation
 4. Delegates to specialist subagents when needed
@@ -61,11 +61,11 @@ These are the agents you launch directly with `opencode --agent <name>`.
 
 | Stage | What Happens |
 |-------|-------------|
-| **1. Discover** | ContextScout finds your tech stack, patterns, naming conventions |
+| **1. Discover** | explore finds your tech stack, patterns, naming conventions |
 | **2. Propose** | Detailed implementation plan with file list and architecture |
 | **3. Approve** | You review and approve before any code is written |
 | **4. Execute** | Incremental implementation using YOUR patterns |
-| **5. Validate** | Tests (TestEngineer), type check (BuildAgent), review (CodeReviewer) |
+| **5. Validate** | Tests (general), type check (general), review (general) |
 | **6. Ship** | Production-ready code, no refactoring needed |
 
 **When to use:**
@@ -109,21 +109,12 @@ You never launch these directly. The primary agents delegate to them automatical
 
 | Subagent | File | What It Does | Triggered When |
 |----------|------|-------------|----------------|
-| **ContextScout** | `subagents/core/contextscout.md` | Discovers your project patterns and standards from context files. Ranks by priority (Critical → High → Medium). | Before every task — always the first thing that runs |
-| **ExternalScout** | `subagents/core/externalscout.md` | Fetches live, current documentation for external libraries (npm, GitHub, official docs). No stale training data. | When an agent detects an external dependency |
-| **TaskManager** | `subagents/core/task-manager.md` | Breaks complex features into atomic, verifiable subtasks with dependencies. Smart agent suggestions. | Complex multi-step features |
 | **ContextManager** | `subagents/core/context-manager.md` | Manages context file lifecycle — harvest, extract, organize, update | Via `/context` command |
-| **BatchExecutor** | `subagents/core/batch-executor.md` | Runs multiple tasks in parallel batches | When work can be parallelized |
-| **DocWriter** | `subagents/core/documentation.md` | Generates documentation matching your project's style | When docs need writing |
 
 ### Code Subagents
 
 | Subagent | File | What It Does |
 |----------|------|-------------|
-| **CoderAgent** | `subagents/code/coder-agent.md` | Focused, single-task code implementation |
-| **TestEngineer** | `subagents/code/test-engineer.md` | Test authoring, TDD workflows |
-| **CodeReviewer** | `subagents/code/reviewer.md` | Code review, security analysis |
-| **BuildAgent** | `subagents/code/build-agent.md` | Type checking, build validation |
 
 ### Development Subagents
 
@@ -136,11 +127,6 @@ You never launch these directly. The primary agents delegate to them automatical
 
 | Subagent | File | What It Does |
 |----------|------|-------------|
-| **ArchitectureAnalyzer** | `subagents/planning/architecture-analyzer.md` | DDD-driven architecture analysis, bounded contexts |
-| **StoryMapper** | `subagents/planning/story-mapper.md` | User journey → epics → stories → vertical slices |
-| **ADRManager** | `subagents/planning/adr-manager.md` | Architecture Decision Records |
-| **ContractManager** | `subagents/planning/contract-manager.md` | API contract management, OpenAPI/Swagger |
-| **PrioritizationEngine** | `subagents/planning/prioritization-engine.md` | RICE/WSJF scoring, MVP slicing |
 
 ### SystemBuilder Subagents
 
@@ -228,8 +214,8 @@ Skills are specialized, reusable instruction sets that agents load on demand.
 | Skill | What It Does | How It's Triggered |
 |-------|-------------|-------------------|
 | **context7** | Fetches up-to-date library docs via the Context7 API. Replaces stale training data with live documentation. | When any agent needs current docs for an external library |
-| **context-manager** | Discovery, fetching, harvesting, extraction, compression, organization, and cleanup of project context. | Via `/context` command or ContextScout |
-| **task-management** | CLI for tracking feature subtasks — status, dependencies, blocked tasks, completion, validation. | Via TaskManager subagent or when managing complex features |
+| **context-manager** | Discovery, fetching, harvesting, extraction, compression, organization, and cleanup of project context. | Via `/context` command or explore |
+| **task-management** | CLI for tracking feature subtasks — status, dependencies, blocked tasks, completion, validation. | Via general subagent or when managing complex features |
 | **project-orchestration** | Coordinates multi-agent workflows: context handoff between planning agents, 8-stage feature delivery, session state management. | When building features with multiple planning/execution stages |
 | **smart-router-skill** | Demo/fun skill — embody movie characters (Yoda, Tony Stark, Sherlock) with themed missions. Shows how skills adapt via config. | When testing skill system or having fun |
 
@@ -281,7 +267,7 @@ This achieves ~80% token reduction vs loading entire codebase context.
 
 ```
 1. Agent receives task
-2. ContextScout scans .opencode/context/
+2. explore scans .opencode/context/
 3. Finds relevant files (e.g., standards/code-quality.md for code tasks)
 4. Ranks by priority: Critical → High → Medium
 5. Agent loads only what's needed (lazy loading)

@@ -92,12 +92,12 @@ OpenCode provides specialized, in-process subagents. Spawn them to keep the main
 
 - **Codebase Exploration (`explore`)**: Use before touching unfamiliar files. Finds files by pattern, searches keywords, maps structures. Do not spam raw `grep` or large file reads in the main thread.
 - **Deep Technical Research (`researcher` / `Researcher`)**: Offload reading documentation, graphify queries, API analysis, and architecture exploration. Runs in read-only mode and returns crisp synthesized findings.
-- **Code Implementation (`coder-agent`)**: Hand off atomic, well-specified coding tasks. The subagent writes the code, iterates on syntax, and reports completion without polluting the main turn history.
-- **E2E Test Engineering (`test-engineer`)**: Delegate E2E verification of complex features and the repeatable artifact that proves them; no unit-test-first step.
-- **Independent Code Review (`reviewer` / `CodeReviewer`)**: Spin up dedicated reviewer agents to audit diffs, check security, verify conventions, and catch logic flaws before finalizing work.
-- **Typecheck & Build Validation (`build-agent`)**: Delegate compilation, linting, or type verification.
-- **Documentation (`doc-writer` / `documentation`)**: Authoring docs, ADRs, READMEs, or practical manuals.
-- **Parallel Batch Execution (`batch-executor` / `general` with `background: true`)**: Fan out multiple independent tasks in parallel rather than running them sequentially.
+- **Code Implementation (`general`)**: Hand off atomic, well-specified coding tasks. The subagent writes the code, iterates on syntax, and reports completion without polluting the main turn history.
+- **E2E Test Engineering (`general`)**: Delegate E2E verification of complex features and the repeatable artifact that proves them; no unit-test-first step.
+- **Independent Code Review (`general`)**: Spin up dedicated reviewer agents to audit diffs, check security, verify conventions, and catch logic flaws before finalizing work.
+- **Typecheck & Build Validation (`general`)**: Delegate compilation, linting, or type verification.
+- **Documentation (`general`)**: Authoring docs, ADRs, READMEs, or practical manuals.
+- **Parallel Batch Execution (`general` with `background: true`)**: Fan out multiple independent tasks in parallel rather than running them sequentially.
 
 ### When to Use T3 Code Orchestrated Agents (`t3-code` tools)
 
@@ -120,9 +120,9 @@ Leverage T3 Code orchestration when tasks require app-owned lifecycle, cross-pro
 |---|---|---|---|
 | Exploring unfamiliar codebase / symbols | OpenCode Subagent | `explore` (`subagent`) | Avoids dumping large file searches into main context |
 | Researching docs, libraries, APIs | OpenCode Subagent | `researcher` / `general` | Read-only, focused research without context bloat |
-| Implementing discrete feature/ticket | OpenCode Subagent or T3 | `coder-agent` / `delegate_task` | Keeps coding iterations isolated; reports clean intent |
-| E2E verification & artifacts | OpenCode Subagent | `test-engineer` | Verifies complex features end-to-end and produces a repeatable artifact |
-| Code review & quality gate | OpenCode Subagent | `reviewer` / `CodeReviewer` | Independent, unbiased review against standards |
+| Implementing discrete feature/ticket | OpenCode Subagent or T3 | `general` / `delegate_task` | Keeps coding iterations isolated; reports clean intent |
+| E2E verification & artifacts | OpenCode Subagent | `general` | Verifies complex features end-to-end and produces a repeatable artifact |
+| Code review & quality gate | OpenCode Subagent | `general` | Independent, unbiased review against standards |
 | Multi-model task delegation | T3 Orchestration | `delegate_task` | Optimal model selection per problem difficulty |
 | Independent PR branch / stack | T3 Orchestration | `t3_thread_launch` | Dedicated git worktree, isolated lifecycle |
 | Background / Recurring jobs | T3 Orchestration | `schedule_task` | Persistent app scheduler without holding current thread |
@@ -202,7 +202,7 @@ When a wayfinder map exists and you want to process all tickets in one session:
 2. **Phase 1 (HITL):** Prototype, grilling, and HITL-task tickets are processed with the human present. Agent assists; human decides.
 3. **Phase 2 (AFK):** Once all HITL tickets are resolved, autonomous agents run research and task tickets unattended.
 4. Each ticket gets its own agent dispatch with full context from the map.
-5. Code changes trigger a CodeReviewer sub-agent before recording resolution.
+5. Code changes trigger a `general` review sub-agent before recording resolution.
 6. Human may leave after Phase 1; Phase 2 runs to completion.
 
 **Pattern:**

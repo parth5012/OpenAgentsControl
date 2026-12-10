@@ -34,7 +34,7 @@ When wayfinder map exists want process all tickets one session:
  **Phase 1 (HITL):** prototype/grilling/HITL-task tickets processed human present. Agent assists, human decides.
  **Phase 2 (AFK):** once all HITL tickets resolved, autonomous agents run research/task tickets unattended.
 3. Each ticket gets own agent dispatch full context map
-4. Code changes trigger CodeReviewer sub-agent before recording resolution
+4. Code changes trigger a `general` review sub-agent before recording resolution
 5. Human leave after Phase 1 Phase 2 runs completion
 
 **Pattern:**
@@ -61,10 +61,10 @@ Create atomic commits for every project — one logical change per commit, never
 - **OpenCode Subagents**:
   - Codebase exploration: delegate to `explore` subagent.
   - Research & graphify inspection: delegate to `researcher` / `general`.
-  - Coding & implementation: delegate isolated tasks to `coder-agent`.
-  - TDD & test writing: delegate to `test-engineer`.
-  - Code reviews: delegate to `reviewer` / `CodeReviewer`.
-  - Build/typechecks: delegate to `build-agent`.
+  - Coding & implementation: delegate isolated tasks to `general`.
+  - TDD & test writing: delegate to `general`.
+  - Code reviews: delegate to `general`.
+  - Build/typechecks: delegate to `general`.
   - Batching: run independent subtasks in parallel (`background: true`).
 - **T3 Code Orchestration**:
   - Cross-model / tiered intelligence: use `delegate_task` across provider/model capabilities.

@@ -12,47 +12,6 @@
   "components": {
     "agents": [
       {
-        "id": "system-builder",
-        "name": "OpenSystemBuilder",
-        "type": "agent",
-        "path": ".opencode/agent/meta/system-builder.md",
-        "description": "Generates complete context-aware AI systems from user requirements",
-        "tags": [
-          "system-generation",
-          "architecture",
-          "orchestration",
-          "meta"
-        ],
-        "dependencies": [
-          "subagent:domain-analyzer",
-          "subagent:agent-generator",
-          "subagent:context-organizer",
-          "subagent:workflow-designer",
-          "subagent:command-creator"
-        ],
-        "category": "meta"
-      },
-      {
-        "id": "technical-writer",
-        "name": "OpenTechnicalWriter",
-        "type": "agent",
-        "path": ".opencode/agent/content/technical-writer.md",
-        "description": "Expert in documentation, API docs, and technical communication",
-        "tags": [],
-        "dependencies": [],
-        "category": "content"
-      },
-      {
-        "id": "copywriter",
-        "name": "OpenCopywriter",
-        "type": "agent",
-        "path": ".opencode/agent/content/copywriter.md",
-        "description": "Expert in persuasive writing, marketing copy, and brand messaging",
-        "tags": [],
-        "dependencies": [],
-        "category": "content"
-      },
-      {
         "id": "data-analyst",
         "name": "OpenDataAnalyst",
         "type": "agent",
@@ -75,16 +34,6 @@
         "category": "standard"
       },
       {
-        "id": "repo-manager",
-        "name": "OpenRepoManager",
-        "type": "agent",
-        "path": ".opencode/agent/meta/repo-manager.md",
-        "description": "Meta agent for managing OpenAgents Control repository development with context-aware planning, task breakdown, and automatic documentation",
-        "tags": [],
-        "dependencies": [],
-        "category": "meta"
-      },
-      {
         "id": "opencoder",
         "name": "OpenCoder",
         "type": "agent",
@@ -96,13 +45,6 @@
           "implementation"
         ],
         "dependencies": [
-          "subagent:documentation",
-          "subagent:coder-agent",
-          "subagent:tester",
-          "subagent:reviewer",
-          "subagent:build-agent",
-          "subagent:contextscout",
-          "subagent:externalscout",
           "context:standards-code",
           "context:task-delegation-basics",
           "context:component-planning",
@@ -122,10 +64,6 @@
           "primary"
         ],
         "dependencies": [
-          "subagent:task-manager",
-          "subagent:documentation",
-          "subagent:contextscout",
-          "subagent:externalscout",
           "context:standards-code",
           "context:standards-docs",
           "context:standards-tests",
@@ -137,20 +75,6 @@
       }
     ],
     "subagents": [
-      {
-        "id": "task-manager",
-        "name": "TaskManager",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/core/task-manager.md",
-        "description": "Breaks down complex features into small, verifiable subtasks",
-        "tags": [
-          "planning",
-          "organization",
-          "task-management"
-        ],
-        "dependencies": [],
-        "category": "essential"
-      },
       {
         "id": "image-specialist",
         "name": "Image Specialist",
@@ -166,76 +90,6 @@
           "tool:gemini"
         ],
         "category": "utils"
-      },
-      {
-        "id": "reviewer",
-        "name": "CodeReviewer",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/code/reviewer.md",
-        "description": "Performs code review with security and quality checks",
-        "tags": [
-          "review",
-          "security",
-          "quality"
-        ],
-        "dependencies": [],
-        "category": "standard"
-      },
-      {
-        "id": "tester",
-        "name": "TestEngineer",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/code/test-engineer.md",
-        "description": "Writes unit and integration tests",
-        "tags": [
-          "testing",
-          "tdd",
-          "quality"
-        ],
-        "dependencies": [],
-        "category": "standard"
-      },
-      {
-        "id": "documentation",
-        "name": "DocWriter",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/core/documentation.md",
-        "description": "Creates and updates documentation",
-        "tags": [
-          "docs",
-          "documentation",
-          "writing"
-        ],
-        "dependencies": [],
-        "category": "essential"
-      },
-      {
-        "id": "coder-agent",
-        "name": "CoderAgent",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/code/coder-agent.md",
-        "description": "Executes coding subtasks in sequence",
-        "tags": [
-          "coding",
-          "implementation",
-          "execution"
-        ],
-        "dependencies": [],
-        "category": "standard"
-      },
-      {
-        "id": "build-agent",
-        "name": "BuildAgent",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/code/build-agent.md",
-        "description": "Type checks and validates builds",
-        "tags": [
-          "build",
-          "validation",
-          "type-checking"
-        ],
-        "dependencies": [],
-        "category": "standard"
       },
       {
         "id": "frontend-specialist",
@@ -330,70 +184,6 @@
         "category": "meta"
       },
       {
-        "id": "contextscout",
-        "name": "ContextScout",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/core/contextscout.md",
-        "version": "5.1.0",
-        "description": "Get accurate context FIRST before diving deep—save time, energy, and avoid rework. ContextScout intelligently discovers and retrieves the exact context files you need with precise file paths and line ranges, so you start with the right information instead of guessing. Optimized for multi-model compatibility (Claude, Gemini, GPT-4) with 20% token reduction.",
-        "tags": [
-          "context",
-          "search",
-          "discovery",
-          "navigation",
-          "subagent",
-          "optimized"
-        ],
-        "dependencies": [
-          "command:check-context-deps",
-          "context:registry-dependencies",
-          "context:context-system",
-          "context:mvi",
-          "context:structure",
-          "context:workflows",
-          "subagent:externalscout",
-          "context:root-navigation",
-          "context:context-paths-config"
-        ],
-        "category": "core"
-      },
-      {
-        "id": "externalscout",
-        "name": "ExternalScout",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/core/externalscout.md",
-        "version": "2.0.0",
-        "description": "Fetches live, version-specific documentation for external libraries and frameworks using Context7 and other sources. Optimized with 42% token reduction and enhanced references to prompt engineering and context system docs.",
-        "tags": [
-          "external-docs",
-          "libraries",
-          "frameworks",
-          "context7",
-          "subagent",
-          "optimized"
-        ],
-        "dependencies": [
-          "skill:context7",
-          "context:context-system"
-        ],
-        "category": "core"
-      },
-      {
-        "id": "context-retriever",
-        "name": "Context Retriever",
-        "type": "subagent",
-        "path": ".opencode/agent/subagents/core/context-retriever.md",
-        "description": "Generic context search and retrieval specialist for finding relevant context files, standards, and guides in any repository",
-        "tags": [
-          "context",
-          "search",
-          "retrieval",
-          "subagent"
-        ],
-        "dependencies": [],
-        "category": "core"
-      },
-      {
         "id": "simple-responder",
         "name": "Simple Responder",
         "type": "subagent",
@@ -461,8 +251,7 @@
           "harvest"
         ],
         "dependencies": [
-          "subagent:context-organizer",
-          "subagent:contextscout"
+          "subagent:context-organizer"
         ],
         "category": "essential"
       },
@@ -554,9 +343,7 @@
           "architecture",
           "meta"
         ],
-        "dependencies": [
-          "agent:system-builder"
-        ],
+        "dependencies": [],
         "category": "meta"
       },
       {
@@ -783,7 +570,7 @@
         "name": "Context Manager",
         "type": "skill",
         "path": ".opencode/skills/context-manager/SKILL.md",
-        "description": "Comprehensive context management with 8 operations: discover, fetch, harvest, extract, compress, organize, cleanup, and process. Integrates with ContextScout and ExternalScout with lazy loading and clear guidance.",
+        "description": "Comprehensive context management with 8 operations: discover, fetch, harvest, extract, compress, organize, cleanup, and process. Integrates with explore and general with lazy loading and clear guidance.",
         "tags": [
           "context-management",
           "discovery",
@@ -792,10 +579,7 @@
           "external-docs",
           "lazy-loading"
         ],
-        "dependencies": [
-          "subagent:contextscout",
-          "subagent:externalscout"
-        ],
+        "dependencies": [],
         "category": "essential",
         "files": [
           ".opencode/skills/context-manager/SKILL.md",
@@ -3141,7 +2925,7 @@
         "name": "Root Navigation",
         "type": "context",
         "path": ".opencode/context/navigation.md",
-        "description": "CRITICAL: Root navigation file for context discovery - ContextScout starts here",
+        "description": "CRITICAL: Root navigation file for context discovery - explore starts here",
         "tags": [
           "navigation",
           "root",
@@ -3203,9 +2987,6 @@
       "description": "Minimal starter kit - universal agent with core subagents. Great for learning the system or lightweight tasks. Upgrade to Developer or Business for full features.",
       "components": [
         "agent:openagent",
-        "subagent:task-manager",
-        "subagent:contextscout",
-        "subagent:documentation",
         "skill:task-management",
         "command:context",
         "command:add-context",
@@ -3236,15 +3017,8 @@
       "components": [
         "agent:openagent",
         "agent:opencoder",
-        "subagent:task-manager",
         "subagent:frontend-specialist",
         "subagent:devops-specialist",
-        "subagent:documentation",
-        "subagent:coder-agent",
-        "subagent:reviewer",
-        "subagent:tester",
-        "subagent:build-agent",
-        "subagent:contextscout",
         "skill:task-management",
         "command:commit",
         "command:test",
@@ -3282,12 +3056,7 @@
       "description": "Business process automation, content creation, and visual workflows. Includes image generation, notifications, and documentation tools.",
       "components": [
         "agent:openagent",
-        "agent:copywriter",
-        "agent:technical-writer",
         "agent:data-analyst",
-        "subagent:task-manager",
-        "subagent:contextscout",
-        "subagent:documentation",
         "subagent:image-specialist",
         "skill:task-management",
         "command:context",
@@ -3315,18 +3084,9 @@
         "agent:openagent",
         "agent:opencoder",
         "agent:eval-runner",
-        "agent:copywriter",
-        "agent:technical-writer",
         "agent:data-analyst",
-        "subagent:task-manager",
         "subagent:frontend-specialist",
         "subagent:devops-specialist",
-        "subagent:documentation",
-        "subagent:coder-agent",
-        "subagent:reviewer",
-        "subagent:tester",
-        "subagent:build-agent",
-        "subagent:contextscout",
         "skill:task-management",
         "subagent:image-specialist",
         "command:test",
@@ -3370,23 +3130,11 @@
       "components": [
         "agent:openagent",
         "agent:opencoder",
-        "agent:system-builder",
-        "agent:repo-manager",
         "agent:eval-runner",
-        "agent:copywriter",
-        "agent:technical-writer",
         "agent:data-analyst",
-        "subagent:task-manager",
         "subagent:frontend-specialist",
         "subagent:devops-specialist",
-        "subagent:documentation",
-        "subagent:coder-agent",
-        "subagent:reviewer",
-        "subagent:tester",
-        "subagent:build-agent",
         "subagent:image-specialist",
-        "subagent:context-retriever",
-        "subagent:contextscout",
         "skill:task-management",
         "subagent:domain-analyzer",
         "subagent:agent-generator",

@@ -55,17 +55,17 @@ const result = createContextIndex('auth-system', {
 
 ## Stage 1: Architecture Analysis
 
-### Step 2: Get Context for ArchitectureAnalyzer
+### Step 2: Get Context for general
 
 ```typescript
 import { getContextForAgent } from './.opencode/skill/task-management/scripts/context-index';
 
-const archContext = getContextForAgent('auth-system', 'ArchitectureAnalyzer');
+const archContext = getContextForAgent('auth-system', 'general');
 
 // Returns:
 {
   feature: "auth-system",
-  agentType: "ArchitectureAnalyzer",
+  agentType: "general",
   contextFiles: [
     "(example: .opencode/context/architecture/ddd-patterns.md)"
   ],
@@ -78,17 +78,17 @@ const archContext = getContextForAgent('auth-system', 'ArchitectureAnalyzer');
 }
 ```
 
-**Key Point:** ArchitectureAnalyzer gets ONLY:
+**Key Point:** general gets ONLY:
 - Architecture patterns context
 - Reference files to analyze
 - NO story mapping guide (not needed yet)
 - NO previous agent outputs (it's first)
 
-### Step 3: Delegate to ArchitectureAnalyzer
+### Step 3: Delegate to general
 
 ```typescript
 task(
-  subagent_type="ArchitectureAnalyzer",
+  subagent_type="general",
   description="Analyze authentication system architecture",
   prompt=`
     Analyze the architecture for implementing JWT authentication.
@@ -110,12 +110,12 @@ task(
 );
 ```
 
-### Step 4: ArchitectureAnalyzer Completes → Update Index
+### Step 4: general Completes → Update Index
 
 ```typescript
 import { addAgentOutput } from './.opencode/skill/task-management/scripts/context-index';
 
-// Read ArchitectureAnalyzer output
+// Read general output
 const archOutput = JSON.parse(
   fs.readFileSync('.tmp/architecture/auth-system/contexts.json', 'utf-8')
 );
@@ -123,7 +123,7 @@ const archOutput = JSON.parse(
 // Update index with output path and metadata
 addAgentOutput(
   'auth-system',
-  'ArchitectureAnalyzer',
+  'general',
   '.tmp/architecture/auth-system/contexts.json',
   {
     boundedContext: archOutput.primary_context,  // "authentication"
@@ -138,7 +138,7 @@ addAgentOutput(
 {
   "feature": "auth-system",
   "agents": {
-    "ArchitectureAnalyzer": {
+    "general": {
       "outputs": [".tmp/architecture/auth-system/contexts.json"],
       "metadata": {
         "boundedContext": "authentication",
@@ -156,15 +156,15 @@ addAgentOutput(
 
 ## Stage 2: Story Mapping
 
-### Step 5: Get Context for StoryMapper
+### Step 5: Get Context for general
 
 ```typescript
-const storyContext = getContextForAgent('auth-system', 'StoryMapper');
+const storyContext = getContextForAgent('auth-system', 'general');
 
 // Returns:
 {
   feature: "auth-system",
-  agentType: "StoryMapper",
+  agentType: "general",
   contextFiles: [
     "(example: .opencode/context/core/story-mapping/guide.md)"
   ],
@@ -180,17 +180,17 @@ const storyContext = getContextForAgent('auth-system', 'StoryMapper');
 }
 ```
 
-**Key Point:** StoryMapper gets:
+**Key Point:** general gets:
 - Story mapping guide (filtered from contextFiles)
-- ArchitectureAnalyzer output path (NOT full content)
-- Metadata from ArchitectureAnalyzer (small, useful data)
+- general output path (NOT full content)
+- Metadata from general (small, useful data)
 - NO reference files (doesn't need source code)
 
-### Step 6: Delegate to StoryMapper
+### Step 6: Delegate to general
 
 ```typescript
 task(
-  subagent_type="StoryMapper",
+  subagent_type="general",
   description="Create user story map for authentication",
   prompt=`
     Create a user story map for JWT authentication system.
@@ -201,7 +201,7 @@ task(
     Previous agent outputs to read:
     - ${storyContext.agentOutputs[0]}
     
-    Metadata from ArchitectureAnalyzer:
+    Metadata from general:
     - Bounded Context: ${storyContext.metadata.boundedContext}
     - Module: ${storyContext.metadata.module}
     
@@ -215,7 +215,7 @@ task(
 );
 ```
 
-### Step 7: StoryMapper Completes → Update Index
+### Step 7: general Completes → Update Index
 
 ```typescript
 const storyOutput = JSON.parse(
@@ -224,7 +224,7 @@ const storyOutput = JSON.parse(
 
 addAgentOutput(
   'auth-system',
-  'StoryMapper',
+  'general',
   '.tmp/story-maps/auth-system/map.json',
   {
     verticalSlice: storyOutput.primary_slice,  // "user-login"
@@ -237,15 +237,15 @@ addAgentOutput(
 
 ## Stage 3: Prioritization
 
-### Step 8: Get Context for PrioritizationEngine
+### Step 8: Get Context for general
 
 ```typescript
-const prioContext = getContextForAgent('auth-system', 'PrioritizationEngine');
+const prioContext = getContextForAgent('auth-system', 'general');
 
 // Returns:
 {
   feature: "auth-system",
-  agentType: "PrioritizationEngine",
+  agentType: "general",
   contextFiles: [],  // No prioritization context file in index
   referenceFiles: [],
   agentOutputs: [
@@ -258,16 +258,16 @@ const prioContext = getContextForAgent('auth-system', 'PrioritizationEngine');
 }
 ```
 
-**Key Point:** PrioritizationEngine gets:
-- StoryMapper output path (to read stories)
-- Metadata from StoryMapper
-- NO ArchitectureAnalyzer output (not needed)
+**Key Point:** general gets:
+- general output path (to read stories)
+- Metadata from general
+- NO general output (not needed)
 
-### Step 9: Delegate to PrioritizationEngine
+### Step 9: Delegate to general
 
 ```typescript
 task(
-  subagent_type="PrioritizationEngine",
+  subagent_type="general",
   description="Prioritize authentication stories",
   prompt=`
     Prioritize user stories for authentication system.
@@ -287,7 +287,7 @@ task(
 );
 ```
 
-### Step 10: PrioritizationEngine Completes → Update Index
+### Step 10: general Completes → Update Index
 
 ```typescript
 const prioOutput = JSON.parse(
@@ -296,7 +296,7 @@ const prioOutput = JSON.parse(
 
 addAgentOutput(
   'auth-system',
-  'PrioritizationEngine',
+  'general',
   '.tmp/planning/auth-system/prioritized.json',
   {
     releaseSlice: prioOutput.release_slice,  // "v1.0.0"
@@ -309,15 +309,15 @@ addAgentOutput(
 
 ## Stage 4: Task Breakdown
 
-### Step 11: Get Context for TaskManager
+### Step 11: Get Context for general
 
 ```typescript
-const taskContext = getContextForAgent('auth-system', 'TaskManager');
+const taskContext = getContextForAgent('auth-system', 'general');
 
 // Returns:
 {
   feature: "auth-system",
-  agentType: "TaskManager",
+  agentType: "general",
   contextFiles: [
     ".opencode/context/core/standards/code-quality.md"
   ],
@@ -328,15 +328,15 @@ const taskContext = getContextForAgent('auth-system', 'TaskManager');
     ".tmp/planning/auth-system/prioritized.json"
   ],
   metadata: {
-    ArchitectureAnalyzer: {
+    general: {
       boundedContext: "authentication",
       module: "auth-service"
     },
-    StoryMapper: {
+    general: {
       verticalSlice: "user-login",
       storyCount: 8
     },
-    PrioritizationEngine: {
+    general: {
       releaseSlice: "v1.0.0",
       avgRiceScore: 6750
     }
@@ -344,16 +344,16 @@ const taskContext = getContextForAgent('auth-system', 'TaskManager');
 }
 ```
 
-**Key Point:** TaskManager gets:
+**Key Point:** general gets:
 - ALL previous agent outputs (needs full picture)
 - Metadata from ALL agents (for task.json population)
 - Coding standards (for subtask context_files)
 
-### Step 12: Delegate to TaskManager
+### Step 12: Delegate to general
 
 ```typescript
 task(
-  subagent_type="TaskManager",
+  subagent_type="general",
   description="Break down authentication into subtasks",
   prompt=`
     Create task breakdown for JWT authentication system.
@@ -377,12 +377,12 @@ task(
 );
 ```
 
-### Step 13: TaskManager Completes → Update Index
+### Step 13: general Completes → Update Index
 
 ```typescript
 addAgentOutput(
   'auth-system',
-  'TaskManager',
+  'general',
   '.tmp/tasks/auth-system/task.json',
   {
     subtaskCount: 5,
@@ -395,15 +395,15 @@ addAgentOutput(
 
 ## Stage 5: Implementation
 
-### Step 14: Get Context for CoderAgent
+### Step 14: Get Context for general
 
 ```typescript
-const coderContext = getContextForAgent('auth-system', 'CoderAgent');
+const coderContext = getContextForAgent('auth-system', 'general');
 
 // Returns:
 {
   feature: "auth-system",
-  agentType: "CoderAgent",
+  agentType: "general",
   contextFiles: [
     ".opencode/context/core/standards/code-quality.md",
     "(example: .opencode/context/security/auth-patterns.md)"
@@ -416,12 +416,11 @@ const coderContext = getContextForAgent('auth-system', 'CoderAgent');
 }
 ```
 
-**Key Point:** CoderAgent gets:
+**Key Point:** general gets:
 - Coding standards and security patterns
-- TaskManager output (task.json)
 - NO architecture/story/priority outputs (not needed for coding)
 
-### Step 15: Delegate to CoderAgent (for each subtask)
+### Step 15: Delegate to general (for each subtask)
 
 ```typescript
 // Read task.json to get subtask list
@@ -434,7 +433,7 @@ for (let seq = 1; seq <= taskJson.subtask_count; seq++) {
   const subtaskPath = `.tmp/tasks/auth-system/subtask_${seq.toString().padStart(2, '0')}.json`;
   
   task(
-    subagent_type="CoderAgent",
+    subagent_type="general",
     description=`Implement subtask ${seq}`,
     prompt=`
       Implement the subtask defined in: ${subtaskPath}
@@ -453,7 +452,7 @@ for (let seq = 1; seq <= taskJson.subtask_count; seq++) {
 
 ## Summary: What Each Agent Received
 
-### ArchitectureAnalyzer
+### general
 ```
 Context Files: 1 (architecture patterns)
 Reference Files: 2 (existing code)
@@ -461,23 +460,23 @@ Agent Outputs: 0
 Total Files to Read: 3
 ```
 
-### StoryMapper
+### general
 ```
 Context Files: 1 (story mapping guide)
 Reference Files: 0
-Agent Outputs: 1 (ArchitectureAnalyzer)
+Agent Outputs: 1 (general)
 Total Files to Read: 2
 ```
 
-### PrioritizationEngine
+### general
 ```
 Context Files: 0
 Reference Files: 0
-Agent Outputs: 1 (StoryMapper)
+Agent Outputs: 1 (general)
 Total Files to Read: 1
 ```
 
-### TaskManager
+### general
 ```
 Context Files: 1 (code quality standards)
 Reference Files: 0
@@ -485,11 +484,11 @@ Agent Outputs: 3 (all previous agents)
 Total Files to Read: 4
 ```
 
-### CoderAgent
+### general
 ```
 Context Files: 2 (code quality + security)
 Reference Files: 0
-Agent Outputs: 1 (TaskManager - subtask JSON)
+Agent Outputs: 1 (general - subtask JSON)
 Total Files to Read: 3
 ```
 
@@ -515,11 +514,11 @@ Total: 15+ files, 5000+ lines per agent
 
 **Each agent receives:**
 ```
-ArchitectureAnalyzer: 3 files
-StoryMapper: 2 files
-PrioritizationEngine: 1 file
-TaskManager: 4 files
-CoderAgent: 3 files
+general: 3 files
+general: 2 files
+general: 1 file
+general: 4 files
+general: 3 files
 
 Average: 2.6 files per agent
 ```
@@ -564,11 +563,11 @@ createContextIndex(feature, { contextFiles, referenceFiles });
 
 // 2. For each agent in pipeline
 const agentTypes = [
-  'ArchitectureAnalyzer',
-  'StoryMapper',
-  'PrioritizationEngine',
-  'TaskManager',
-  'CoderAgent'
+  'general',
+  'general',
+  'general',
+  'general',
+  'general'
 ];
 
 for (const agentType of agentTypes) {
