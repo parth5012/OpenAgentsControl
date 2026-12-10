@@ -6,7 +6,6 @@
 name: OpenTechnicalWriter
 description: "Expert in documentation, API docs, and technical communication"
 mode: primary
-model: omniroute/gemini-3.5
 temperature: 0.2
 ---
 

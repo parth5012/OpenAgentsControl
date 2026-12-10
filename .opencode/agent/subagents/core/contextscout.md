@@ -2,7 +2,6 @@
 name: ContextScout
 description: Discovers and recommends context files from .opencode/context/ ranked by priority. Suggests ExternalScout when a framework/library is mentioned but not found internally.
 mode: subagent
-model: omniroute/fast
 permission:
   read:
     "*": "allow"

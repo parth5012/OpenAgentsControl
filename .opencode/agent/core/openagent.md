@@ -2,7 +2,6 @@
 name: OpenAgent
 description: "Universal agent for answering queries, executing tasks, and coordinating workflows across any domain"
 mode: primary
-model: omniroute/agy
 temperature: 0.2
 permission:
   question: "allow"

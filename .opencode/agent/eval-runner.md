@@ -8,7 +8,6 @@ type: utility
 version: 1.0.0
 author: opencode
 mode: subagent
-model: omniroute/claude
 temperature: 0.2
 ---
 

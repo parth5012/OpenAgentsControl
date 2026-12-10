@@ -69,7 +69,7 @@ Implement feature X according to the spec:
   isolation: "worktree",
   target: {
     providerInstanceId: "opencode",
-    model: "omniroute/claude-sonnet-4-6" // or model discovered via capabilities
+    model: "<provider-id>/<model-id>" // or model discovered via orchestrator_capabilities
   },
   clientRequestId: "feature-x-build-v1"
 });

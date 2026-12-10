@@ -2,7 +2,6 @@
 name: ContractManager
 description: API contract management specialist enabling parallel development through contract-first design with OpenAPI/Swagger support
 mode: subagent
-model: omniroute/gemini-2.5
 temperature: 0.1
 permission:
   bash:

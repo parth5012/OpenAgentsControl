@@ -6,7 +6,6 @@
 name: OpenCopywriter
 description: "Expert in persuasive writing, marketing copy, and brand messaging"
 mode: primary
-model: omniroute/gemini-3.5
 temperature: 0.3
 ---
 

@@ -17,11 +17,9 @@ OpenCode Setup/
 │   ├── plugins/            ← Optional plugins (coder-verification)
 │   ├── prompts/            ← Reusable prompt templates
 │   ├── tool/               ← Custom tools (env, gemini)
-│   ├── config.json         ← OmniRoute provider + model routing
+│   ├── config.json         ← Provider configuration
 │   └── opencode.json       ← Same (OpenCode config entry point)
-├── .omniroute/             ← OmniRoute dashboard config (symlinked)
 ├── setup-symlink.bat       ← Links ~/.config/opencode → this .opencode
-├── setup-omniroute-symlink.bat ← Links ~/.omniroute → this .omniroute
 └── SYMLINKS-GUIDE.md       ← Windows symlink reference
 ```
 
@@ -309,63 +307,11 @@ The installer offers different profiles controlling which components are install
 
 ---
 
-## Part 7: Model Configuration via OmniRoute
+## Part 7: Model Configuration
 
-Your `.opencode/config.json` routes all AI requests through OmniRoute (`localhost:20128`), giving you a single dashboard to manage models:
+No model provider is pinned in this repo's config. `.opencode/config.json` carries only the schema reference, and the agent files set no `model:` — agents use whatever model/provider the current session is running.
 
-| Combo ID | Display Name | Models (priority order) |
-|----------|-------------|------------------------|
-| `agy` | agy (General Purpose) | 3× agy/claude-opus-4-6-thinking (account rotation) → agy/gemini-3.5-flash-medium fallback |
-| `Planner` | Planner (Planning Only) | agy/gemini-3.5-flash-medium → agy/gemini-2.5-pro → kimi-coding/kimi-k2 |
-| `Executor` | Executor (Code Implementation) | 3× agy/claude-opus-4-6-thinking → agy/gemini-2.5-pro → agy/gemini-3.5-flash-medium |
-| `reviewer` | reviewer (Code Review) | agy/gemini-2.5-pro → agy/claude-opus-4-6-thinking → agy/gemini-3.5-flash-medium |
-| `gemini-3.5` | gemini-3.5-flash(medium) | 3× agy/gemini-3.5-flash-medium (account rotation) |
-| `gemini-2.5` | gemini-2.5-pro | 2× agy/gemini-2.5-pro → agy/claude-opus-4-6-thinking fallback |
-| `claude` | opus-4.6(Thinking) | 3× agy/claude-opus-4-6-thinking (account rotation) |
-| `fast` | fast (Minimum Latency) | 3× agy/gemini-3.5-flash-medium → kimi-coding/kimi-k2 |
-| `research` | research (Web/Research) | agy/gemini-2.5-pro → agy/gemini-3.5-flash-medium |
-| `kimi` | kimi (Kimi-specific) | kimi-coding/kimi-k2 → agy/gemini-3.5-flash-medium fallback |
-
-**Agent → Combo Mapping** (set via the `model:` field in each agent's frontmatter):
-
-| Agent | Combo | Role |
-|-------|--------|------|
-| OpenAgent | `agy` | Universal primary agent |
-| OpenRepoManager | `agy` | Repo/meta management |
-| OpenCoder | `Executor` | Primary coding/implementation |
-| OpenSystemBuilder | `Planner` | System architecture design |
-| OpenDataAnalyst | `research` | Data analysis + web research |
-| OpenCopywriter | `gemini-3.5` | Content writing (fast) |
-| OpenTechnicalWriter | `gemini-3.5` | Technical docs (fast) |
-| TaskManager | `Planner` | Feature breakdown/planning |
-| StageOrchestrator | `Planner` | Multi-stage orchestration |
-| StoryMapper | `Planner` | User journey mapping |
-| WorkflowDesigner | `Planner` | Workflow authoring |
-| BatchExecutor | `Executor` | Parallel batch execution |
-| CoderAgent | `Executor` | Individual code subtasks |
-| BuildAgent | `Executor` | Build validation |
-| OpenFrontendSpecialist | `Executor` | Frontend implementation |
-| OpenDevopsSpecialist | `Executor` | DevOps/infra tasks |
-| CodeReviewer | `reviewer` | Code review/security |
-| TestEngineer | `reviewer` | Test authoring/validation |
-| ADRManager | `gemini-2.5` | Architecture decision records |
-| ArchitectureAnalyzer | `gemini-2.5` | DDD architecture analysis |
-| ContractManager | `gemini-2.5` | API contract management |
-| DomainAnalyzer | `gemini-2.5` | Domain analysis |
-| PrioritizationEngine | `gemini-3.5` | Backlog prioritization |
-| DocWriter | `gemini-3.5` | Documentation generation |
-| Image Specialist | `gemini-3.5` | Image tasks |
-| AgentGenerator | `claude` | Agent file generation |
-| CommandCreator | `claude` | Slash command creation |
-| Eval Runner | `claude` | Test harness |
-| ContextScout | `fast` | Internal context discovery |
-| ExternalScout | `fast` | External doc fetching |
-| ContextManager | `fast` | Context lifecycle |
-| Context Retriever | `fast` | Context retrieval |
-| ContextOrganizer | `fast` | Context restructuring |
-| Simple Responder | `fast` | Simple test responses |
-
-Change per-agent models by editing the `model:` field in any agent's markdown frontmatter.
+To pin a per-agent model, add a `model:` field to that agent's markdown frontmatter in the `provider/model` form your setup uses.
 
 ---
 
@@ -434,10 +380,8 @@ This repo is configured so all configuration lives here and is symlinked to wher
 | What | This Project | Symlink Target |
 |------|-------------|----------------|
 | OpenCode config | `.opencode/` | `~/.config/opencode/` |
-| OmniRoute config | `.omniroute/` | `~/.omniroute/` |
 
 **To activate symlinks**, close the respective tool and run the setup scripts as Administrator:
 - `setup-symlink.bat` — Links OpenCode config
-- `setup-omniroute-symlink.bat` — Links OmniRoute config
 
-Changes made via the OmniRoute dashboard or OpenCode CLI write directly into this project directory. Commit the non-secret files to version control for portability across machines.
+Changes made via the OpenCode CLI write directly into this project directory. Commit the non-secret files to version control for portability across machines.

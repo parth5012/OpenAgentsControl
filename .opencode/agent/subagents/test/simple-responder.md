@@ -6,7 +6,6 @@
 name: Simple Responder
 description: "Test agent that responds with 'AWESOME TESTING' - for eval framework testing"
 mode: subagent
-model: omniroute/fast
 temperature: 0.0
 ---
 

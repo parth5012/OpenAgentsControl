@@ -2,7 +2,6 @@
 name: OpenAiEngineer
 description: AI engineer subagent - LLM integration, RAG, agents, vector search, evals, production serving
 mode: subagent
-model: omniroute/Executor
 temperature: 0.1
 permission:
   task:

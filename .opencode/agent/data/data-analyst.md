@@ -2,7 +2,6 @@
 name: OpenDataAnalyst
 description: "Expert in data analysis, visualization, and statistical insights"
 mode: primary
-model: omniroute/research
 temperature: 0.1
 ---
 
