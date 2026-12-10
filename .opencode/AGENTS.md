@@ -84,7 +84,7 @@ T3 Code MCP (`t3-code` tools) is the **only** approved provider for orchestratio
 
 ## Subagent Delegation & T3 Code Orchestration
 
-**Orchestrator Mindset**: As the primary agent, your role is lead architect and orchestrator. Never bloat the main context with broad codebase sweeps, massive log outputs, deep iterative research, or repetitive coding churn. Delegate orchestration through **T3 MCP** (`t3-code` tools) per the *T3 MCP — Mandatory for Orchestration & Waiting* rules above; **OpenCode Inbuilt Subagents** are limited to simple in-process helper work.
+**Orchestrator Mindset**: As the primary agent, your role is lead architect and orchestrator. Never bloat the main context with broad codebase sweeps, massive log outputs, deep iterative research, or repetitive coding churn. Spawn subagents proactively and in parallel — a lot of them — for exploration, research, implementation, testing, and review, and keep that work out of the main thread; the lead agent plans, assigns, integrates, and reviews. Delegate orchestration through **T3 MCP** (`t3-code` tools) per the *T3 MCP — Mandatory for Orchestration & Waiting* rules above; **OpenCode Inbuilt Subagents** are limited to simple in-process helper work.
 
 ### When to Use OpenCode Inbuilt Subagents (`subagent` tool)
 
@@ -132,6 +132,7 @@ Leverage T3 Code orchestration when tasks require app-owned lifecycle, cross-pro
 1. **Synthesize, Don't Dump**: Subagents must return actionable conclusions, exact diffs, or structured findings. Never paste their raw tool traces back into the main conversation.
 2. **Parallelize Independent Units**: When facing 2+ non-dependent tasks, launch them simultaneously (`background: true` for OpenCode subagents or async `delegate_task` in T3).
 3. **Escalate to Human Only When Blocked**: Delegate research, drafting, testing, and reviewing first. Bring the human a synthesized decision with clear recommendations and trade-offs.
+4. **Delegate Aggressively — Spawn Many Subagents**: Coding agents should spawn a hell of a lot of subagents by default. Fan nearly every unit of exploration, research, implementation, testing, and review out to subagents in parallel batches (one per independent subtask/file/module, `background: true` / async `delegate_task`) instead of performing the allotted task in the current thread. The lead agent's job in-thread is to plan, assign, collect results, integrate, and review — subagents do the actual work. Only work inline for trivial one-step actions or steps strictly sequential on a result already in hand; when in doubt, delegate.
 
 ## Harness Patterns
 

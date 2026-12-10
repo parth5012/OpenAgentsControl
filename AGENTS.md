@@ -58,6 +58,7 @@ Create atomic commits for every project — one logical change per commit, never
 ## Subagent Delegation & T3 Orchestration
 
 - **Orchestrator Role**: Never pollute main context with broad searches, heavy file reading, or repetitive code loops. Proactively delegate.
+- **Delegate aggressively — spawn lots of subagents**: coding agents must fan work out to many subagents running in parallel (one per independent subtask, file, or module) instead of performing the allotted task in the current thread. The lead agent plans, assigns, integrates, and reviews; subagents explore, research, implement, test, and review. Work inline only for trivial one-step actions or steps strictly sequential on a result already in hand.
 - **OpenCode Subagents**:
   - Codebase exploration: delegate to `explore` subagent.
   - Research & graphify inspection: delegate to `explore` / `general`.
